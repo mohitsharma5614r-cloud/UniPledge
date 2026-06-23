@@ -83,7 +83,7 @@ export default function Footer() {
               <span className="text-xs font-semibold text-white/80">Collaborated with Microsoft Startups</span>
             </div>
             <p className="text-xs" style={{ color: 'var(--text-tertiary)' }}>
-              &copy; 2025 UniPledge. All rights reserved.
+              &copy; 2026 UniPledge. All rights reserved.
             </p>
           </div>
           <div className="flex gap-4">
