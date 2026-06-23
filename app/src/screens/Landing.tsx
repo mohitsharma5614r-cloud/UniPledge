@@ -88,13 +88,13 @@ export default function Landing() {
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="h-24 rounded-xl border bg-white dark:bg-zinc-900 p-4" style={{ borderColor: 'var(--border)' }}>
-                    <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-1">Scholarships Found</p>
-                    <p className="text-2xl font-bold">12 Matches</p>
+                  <div className="min-h-[6rem] rounded-xl border bg-white dark:bg-zinc-900 p-3 sm:p-4 flex flex-col justify-center" style={{ borderColor: 'var(--border)' }}>
+                    <p className="text-[10px] sm:text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-1 leading-tight">Scholarships Found</p>
+                    <p className="text-lg sm:text-2xl font-bold">12 Matches</p>
                   </div>
-                  <div className="h-24 rounded-xl border bg-white dark:bg-zinc-900 p-4" style={{ borderColor: 'var(--border)' }}>
-                    <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-1">Visa Success</p>
-                    <p className="text-2xl font-bold text-emerald-500">98%</p>
+                  <div className="min-h-[6rem] rounded-xl border bg-white dark:bg-zinc-900 p-3 sm:p-4 flex flex-col justify-center" style={{ borderColor: 'var(--border)' }}>
+                    <p className="text-[10px] sm:text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-1 leading-tight">Visa Success</p>
+                    <p className="text-lg sm:text-2xl font-bold text-emerald-500">98%</p>
                   </div>
                 </div>
               </div>
