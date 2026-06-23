@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Search, ArrowRight, BookOpen, Globe2, ShieldCheck, Zap, ChevronRight, GraduationCap, Users, FileText, Check, Star } from 'lucide-react';
 import { universities } from '@/data/universities';
 
-const fadeUp = {
+const fadeUp: any = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }
 };

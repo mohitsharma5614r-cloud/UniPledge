@@ -8,8 +8,8 @@ import { useAuth } from '@/context/AuthContext';
 import { collection, query, where, orderBy, limit, getDocs } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 
-const container = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
-const item = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100 } } };
+const container: any = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
+const item: any = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100 } } };
 
 export default function Dashboard() {
   const { userProfile, aiDossier, applications, bookmarks } = useAppStore();
