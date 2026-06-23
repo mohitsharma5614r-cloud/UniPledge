@@ -2408,17 +2408,37 @@ export const universities: University[] = [
       {
         id: 'p11', name: 'B.Sc. Mathematics & Computer Science', category: 'Science', tuition: 15000, duration: '3 Years', language: 'English',
         detailedInfo: {
-          applicationSteps: [
-            { step: 1, title: 'Online Application', description: 'Submit your application directly on the portal.' },
-            { step: 2, title: 'Written Exams/Interviews', description: 'Highly selective entrance exams (Maths, Physics).' },
-            { step: 3, title: 'Final Admission', description: 'Receive your offer and start the Campus France process.' }
+          applicationInfo: {
+            portalName: 'École Polytechnique Portal',
+            portalUrl: 'https://programmes.polytechnique.edu/en',
+            applicationFee: '€95',
+            deadlines: [
+              { intake: 'Fall Admission', date: 'January' }
+            ],
+            steps: [
+              { step: 1, title: 'Online Application', description: 'Submit your application directly on the portal.' },
+              { step: 2, title: 'Written Exams/Interviews', description: 'Highly selective entrance exams (Maths, Physics).' },
+              { step: 3, title: 'Final Admission', description: 'Receive your offer and start the Campus France process.' }
+            ]
+          },
+          requiredDocuments: [
+            { name: 'Transcripts', notes: 'Top grades in Math/Physics required', isMandatory: true },
+            { name: 'Two Reference Letters', notes: 'Academic references', isMandatory: true },
+            { name: 'Motivation Letter', notes: 'Focus on scientific curiosity', isMandatory: true },
+            { name: 'Passport', notes: 'Valid ID', isMandatory: true }
           ],
-          requiredDocuments: ['Transcripts', 'Two Reference Letters', 'Motivation Letter', 'Passport'],
           scholarships: [
-            { name: 'Excellence Scholarship', chance: 'Competitive', description: 'Up to €4,000 per year based on academic merit.' }
+            { name: 'Excellence Scholarship', amount: 'Up to €4,000', chance: 'Competitive', description: 'Up to €4,000 per year based on academic merit.' }
           ],
           visaProcess: {
-            steps: ['Campus France registration', 'France-Visas application', 'VFS appointment'],
+            cost: '€50',
+            processingTime: '2 - 4 weeks',
+            financialProofRequired: '€615/month',
+            steps: [
+              { step: 1, title: 'Campus France', description: 'Registration' },
+              { step: 2, title: 'France-Visas', description: 'Online Application' },
+              { step: 3, title: 'VFS appointment', description: 'Submit biometrics' }
+            ],
             tips: ['Highlighting your admission to a Grande École significantly boosts visa approval chances.']
           }
         }
