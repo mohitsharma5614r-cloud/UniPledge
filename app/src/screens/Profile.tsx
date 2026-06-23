@@ -10,8 +10,8 @@ import {
   Edit3
 } from 'lucide-react';
 
-const container = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
-const item = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100 } } };
+const container: any = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
+const item: any = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100 } } };
 
 export default function Profile() {
   const { userProfile, aiDossier } = useAppStore();

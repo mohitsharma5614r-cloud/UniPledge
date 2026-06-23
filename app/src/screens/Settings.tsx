@@ -229,7 +229,7 @@ export default function Settings() {
                     {isUnlocked && (
                       <div className="mt-8">
                         <h3 className="text-sm font-bold uppercase tracking-wider mb-4" style={{ color: 'var(--text-tertiary)' }}>Payment History</h3>
-                        <div className="border rounded-xl divide-y" style={{ borderColor: 'var(--border)', borderColorBottom: 'var(--border)' }}>
+                        <div className="border rounded-xl divide-y" style={{ borderColor: 'var(--border)', borderBottomColor: 'var(--border)' }}>
                           <div className="p-4 flex justify-between items-center bg-white dark:bg-zinc-900/50 rounded-t-xl">
                             <div>
                               <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>PRO Lifetime Unlock</p>

@@ -36,7 +36,7 @@ export default function VisaSimulator() {
   const currentQ = questions[currentQIndex];
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setInterval>;
     if (stage === 'recording') {
       interval = setInterval(() => setRecordingTime((t) => t + 1), 1000);
     }

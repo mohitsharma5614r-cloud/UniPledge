@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { UserProfile, ChatMessage, CommunityPost, Application } from '@/types';
+import type { UserProfile, ChatMessage, CommunityPost, Application, AIDossier } from '@/types';
 
 interface AppState {
   currentScreen: string;
