@@ -1,0 +1,1546 @@
+import type { Scholarship } from '@/types';
+
+export const scholarships: Scholarship[] = [
+  {
+    id: '1', name: 'DSU Toscana', amount: 'Up to €7,655/yr', amountValue: 7655,
+    description: 'Full regional scholarship for students at Univ of Florence, Pisa, and Siena. Covers cash, meals, and dorm.',
+    deadline: '2025-09-06 (Expected)', requiredDocs: ['ISEE Parificato', 'Legalized Income', 'Apostilled Property Docs'],
+    previousWinners: 4500, acceptanceRate: 85, eligibility: 'eligible', matchPercent: 87,
+    country: 'Italy',
+    eligibleUniversities: ['University of Florence', 'University of Pisa', 'University of Siena', 'Scuola Normale Superiore'],
+    eligibleCourses: ['All Masters', 'All Bachelors', 'Computer Science', 'Engineering', 'Business', 'Architecture'],
+    financialBreakdown: [
+      { label: 'Cash Stipend (Non-Resident)', amount: '€3,355/yr', type: 'upfront' },
+      { label: 'Accommodation Value', amount: '€3,000/yr', type: 'waiver' },
+      { label: 'Canteen Meals (2/day)', amount: '€1,300/yr', type: 'waiver' }
+    ],
+    consultantSecret: 'CRITICAL: First-year bachelor/master students get the scholarship based PURELY on their ISEE Parificato value (must be under €26,306 for 2025). Your grades do not matter for the 1st year! However, to keep the money, you MUST pass at least 20 ECTS credits by August 10th of your first year. If you fail, they will revoke the scholarship and ask you to return the cash.',
+    applicationSteps: [
+      { step: 1, title: 'Gather Income Documents (Jan-May)', description: 'Collect family income, bank balance (on Dec 31 of previous year), and property documents (in sq meters).' },
+      { step: 2, title: 'Apostille & Legalization (June)', description: 'Translate all documents into Italian via a sworn translator and get them apostilled/legalized by the Italian Embassy/Consulate in your home country.' },
+      { step: 3, title: 'Get ISEE Parificato (July)', description: 'Send legalized documents to an Italian CAAF (e.g., CGIL, CISL) or use online services to calculate your ISEE Parificato. Do not wait for visa!' },
+      { step: 4, title: 'Apply on DSU Portal (August)', description: 'Submit your ISEE protocol number on the DSU Toscana portal. You must select "Non-Resident" to get the maximum cash amount if you are renting.', link: 'https://www.dsu.toscana.it/' },
+      { step: 5, title: 'Open Italian Bank Account', description: 'To receive the cash disbursement in December, you must open an Italian bank account (Intesa Sanpaolo or Unicredit) with an Italian IBAN.' }
+    ],
+    documentChecklist: [{ name: 'Passport & Italian Tax Code (Codice Fiscale)', consultantTip: 'You must get your official Codice Fiscale from the Italian Embassy during your visa process or via the Agenzia delle Entrate.', isMandatory: true },{ name: 'Family Composition Certificate', consultantTip: 'Official government document listing all members living in your household as of Dec 31st of the previous calendar year.', isMandatory: true },{ name: 'Income Certificate (Gross Income)', consultantTip: 'Italian law requires the income of the ENTIRE family unit (both parents). If only your father works, you must submit his ITRs/salary slips AND an official government Unemployment/Zero-Income Certificate for your mother. If parents are legally divorced/separated, you only need the documents of the parent you live with (must provide divorce decree).', isMandatory: true },{ name: 'Property/Real Estate Certificate (in Square Meters)', consultantTip: 'Official document proving the ownership of any houses/land. It MUST explicitly state the area in square meters. If your family rents, provide the rental agreement. If your family owns NOTHING, you must provide a \'Certificate of Non-Ownership\' from your local municipality.', isMandatory: true },{ name: 'Bank Balance & Statement (as of Dec 31st)', consultantTip: 'A bank letter stating the exact balance as of Dec 31st for accounts held by the parents in the family unit. If a parent has no bank account, a formal declaration may be needed.', isMandatory: true },{ name: 'Translation & Legalization (CRITICAL)', consultantTip: 'ALL the above documents MUST be translated into Italian by a sworn translator AND legalized (Apostille) by the Ministry of Foreign Affairs or the Italian Embassy. Unlegalized documents will be instantly rejected.', isMandatory: true },{ name: 'Registered Rental Contract in Italy (Contratto di Locazione)', consultantTip: 'If you do not get a university dorm, you MUST provide a registered rental contract in your university\'s region by Nov/Dec to receive the \'Away-from-home\' (Non-Resident) cash stipend. Airbnbs do not count.', isMandatory: false }],
+    timeline: [
+      { date: 'July 10', event: 'Application Opens' },
+      { date: 'September 6', event: 'Application Deadline' },
+      { date: 'October 31', event: 'Provisional Rankings Published' },
+      { date: 'Late December', event: 'First Installment Disbursed (50%)' },
+      { date: 'Late June', event: 'Second Installment Disbursed (50%)' }
+    ],
+    maintenanceRules: [
+      'Year 1: Must pass 20 ECTS credits by August 10th to keep the money.',
+      'Year 2: Must pass 80 ECTS credits to renew for the second year.',
+      'Bonus: An extra 15 "Bonus Credits" can be used across your degree if you fall short.'
+    ],
+    disbursementMethod: 'Bank transfer strictly to an Italian IBAN (e.g., Intesa Sanpaolo XME, Buddybank, or a prepaid card with IBAN like PostePay Evolution).'
+  },
+  {
+    id: '2', name: 'Veneto Scholarship (ESU)', amount: 'Up to €7,013/yr', amountValue: 7013,
+    description: 'Regional funding for Univ of Padua, Verona, and Ca\' Foscari Venice. Highly dependent on ISEE.',
+    deadline: '2025-08-30', requiredDocs: ['ISEE Parificato', 'Admission Letter', 'Passport'],
+    previousWinners: 2800, acceptanceRate: 65, eligibility: 'eligible', matchPercent: 78,
+    country: 'Italy',
+    eligibleUniversities: ['University of Padua', 'Ca\' Foscari University of Venice', 'University of Verona'],
+    eligibleCourses: ['All Masters', 'All Bachelors', 'Computer Science', 'Data Science', 'Business', 'Psychology'],
+    financialBreakdown: [
+      { label: 'Off-site Student Cash', amount: '€3,513/yr', type: 'upfront' },
+      { label: 'Housing Value', amount: '€2,500/yr', type: 'waiver' },
+      { label: 'Free Meals', amount: '€1,000/yr', type: 'waiver' }
+    ],
+    consultantSecret: 'Unlike Tuscany, Veneto factors in your academic merit (30%) alongside your ISEE (70%) for first-year master\'s students. Also, the Veneto region often runs out of funds. You might be declared "Eligible but not beneficiary" (Idoneo non beneficiario), meaning you get free tuition and meals, but NO cash until more regional funds are unlocked in Spring.',
+    applicationSteps: [
+      { step: 1, title: 'Legalize Financials', description: 'Same process as all Italian regional scholarships: get income/property docs legalized.' },
+      { step: 2, title: 'Request ISEE Parificato at CAF', description: 'Padua provides a specific list of affiliated CAF offices (like CAF CISL Veneto). Use their specific portal.' },
+      { step: 3, title: 'Apply via UNIWEB', description: 'Padua students must apply through the UNIWEB portal, not a separate ESU portal.', link: 'https://uniweb.unipd.it/' }
+    ],
+    documentChecklist: [{ name: 'Passport & Italian Tax Code (Codice Fiscale)', consultantTip: 'You must get your official Codice Fiscale from the Italian Embassy during your visa process or via the Agenzia delle Entrate.', isMandatory: true },{ name: 'Family Composition Certificate', consultantTip: 'Official government document listing all members living in your household as of Dec 31st of the previous calendar year.', isMandatory: true },{ name: 'Income Certificate (Gross Income)', consultantTip: 'Italian law requires the income of the ENTIRE family unit (both parents). If only your father works, you must submit his ITRs/salary slips AND an official government Unemployment/Zero-Income Certificate for your mother. If parents are legally divorced/separated, you only need the documents of the parent you live with (must provide divorce decree).', isMandatory: true },{ name: 'Property/Real Estate Certificate (in Square Meters)', consultantTip: 'Official document proving the ownership of any houses/land. It MUST explicitly state the area in square meters. If your family rents, provide the rental agreement. If your family owns NOTHING, you must provide a \'Certificate of Non-Ownership\' from your local municipality.', isMandatory: true },{ name: 'Bank Balance & Statement (as of Dec 31st)', consultantTip: 'A bank letter stating the exact balance as of Dec 31st for accounts held by the parents in the family unit. If a parent has no bank account, a formal declaration may be needed.', isMandatory: true },{ name: 'Translation & Legalization (CRITICAL)', consultantTip: 'ALL the above documents MUST be translated into Italian by a sworn translator AND legalized (Apostille) by the Ministry of Foreign Affairs or the Italian Embassy. Unlegalized documents will be instantly rejected.', isMandatory: true },{ name: 'Registered Rental Contract in Italy (Contratto di Locazione)', consultantTip: 'If you do not get a university dorm, you MUST provide a registered rental contract in your university\'s region by Nov/Dec to receive the \'Away-from-home\' (Non-Resident) cash stipend. Airbnbs do not count.', isMandatory: false }],
+    timeline: [
+      { date: 'Mid July', event: 'UNIWEB Application Opens' },
+      { date: 'August 30', event: 'Application Deadline' },
+      { date: 'November 15', event: 'Deadline to submit Rental Contract' },
+      { date: 'December', event: 'First Installment (if funds are available)' }
+    ],
+    maintenanceRules: [
+      'Year 1: 20 ECTS by August 10th.',
+      'Year 2: 80 ECTS by August 10th.',
+      'Failure to meet first-year credits will trigger an automatic debt collection procedure from the university.'
+    ],
+    disbursementMethod: 'Direct deposit into an Italian bank account. The University of Padua often issues a student ID card that doubles as a prepaid FlashUp Studio card with an IBAN.'
+  },
+  {
+    id: '3', name: 'Lazio DiSCo', amount: 'Up to €6,656/yr', amountValue: 6656,
+    description: 'Regional scholarship for Sapienza, Tor Vergata, and Roma Tre. Vital for living in Rome.',
+    deadline: '2025-07-20 (Expected)', requiredDocs: ['ISEE Parificato', 'Codice Fiscale', 'Legalized Docs'],
+    previousWinners: 4100, acceptanceRate: 72, eligibility: 'eligible', matchPercent: 82,
+    country: 'Italy',
+    eligibleUniversities: ['Sapienza University of Rome', 'Tor Vergata', 'Roma Tre University'],
+    eligibleCourses: ['All Masters', 'All Bachelors', 'Artificial Intelligence', 'Architecture', 'Economics'],
+    financialBreakdown: [
+      { label: 'Cash Stipend', amount: '€6,656/yr', type: 'upfront' },
+      { label: 'Tuition Waiver', amount: 'Full Exemption', type: 'waiver' }
+    ],
+    consultantSecret: 'Lazio DiSCo has the earliest deadline in Italy (usually July). You MUST apply even if you haven\'t received your visa or admission yet. Furthermore, Lazio DiSCo pays the first installment very late (often late December). You must have enough personal savings to survive in Rome from September to December.',
+    applicationSteps: [
+      { step: 1, title: 'Pre-register on DiSCo Portal', description: 'You can register using just your passport and temporary Codice Fiscale.', link: 'http://www.laziodisco.it/' },
+      { step: 2, title: 'Submit Application (July)', description: 'Fill out the online application before the July deadline. You can upload the ISEE later.' },
+      { step: 3, title: 'Submit Legalized Documents (December)', description: 'Lazio requires you to physically mail or hand-deliver your legalized consular documents to their Rome office by December.' }
+    ],
+    documentChecklist: [{ name: 'Passport & Italian Tax Code (Codice Fiscale)', consultantTip: 'You must get your official Codice Fiscale from the Italian Embassy during your visa process or via the Agenzia delle Entrate.', isMandatory: true },{ name: 'Family Composition Certificate', consultantTip: 'Official government document listing all members living in your household as of Dec 31st of the previous calendar year.', isMandatory: true },{ name: 'Income Certificate (Gross Income)', consultantTip: 'Italian law requires the income of the ENTIRE family unit (both parents). If only your father works, you must submit his ITRs/salary slips AND an official government Unemployment/Zero-Income Certificate for your mother. If parents are legally divorced/separated, you only need the documents of the parent you live with (must provide divorce decree).', isMandatory: true },{ name: 'Property/Real Estate Certificate (in Square Meters)', consultantTip: 'Official document proving the ownership of any houses/land. It MUST explicitly state the area in square meters. If your family rents, provide the rental agreement. If your family owns NOTHING, you must provide a \'Certificate of Non-Ownership\' from your local municipality.', isMandatory: true },{ name: 'Bank Balance & Statement (as of Dec 31st)', consultantTip: 'A bank letter stating the exact balance as of Dec 31st for accounts held by the parents in the family unit. If a parent has no bank account, a formal declaration may be needed.', isMandatory: true },{ name: 'Translation & Legalization (CRITICAL)', consultantTip: 'ALL the above documents MUST be translated into Italian by a sworn translator AND legalized (Apostille) by the Ministry of Foreign Affairs or the Italian Embassy. Unlegalized documents will be instantly rejected.', isMandatory: true },{ name: 'Registered Rental Contract in Italy (Contratto di Locazione)', consultantTip: 'If you do not get a university dorm, you MUST provide a registered rental contract in your university\'s region by Nov/Dec to receive the \'Away-from-home\' (Non-Resident) cash stipend. Airbnbs do not count.', isMandatory: false }],
+    timeline: [
+      { date: 'June', event: 'Bando (Call for applications) published' },
+      { date: 'July 20', event: 'Application Deadline (Very Early!)' },
+      { date: 'October', event: 'Rankings Published' },
+      { date: 'Late December', event: 'First Installment Paid' }
+    ],
+    maintenanceRules: [
+      'First year: 20 ECTS required to retain the scholarship.',
+      'Second year: 80 ECTS.',
+      'Strict verification of original legalized documents; failure to mail them results in immediate cancellation.'
+    ],
+    disbursementMethod: 'Wire transfer to a SEPA bank account. Italian bank account is highly recommended.'
+  },
+  {
+    id: '4', name: 'MAECI (Invest Your Talent)', amount: '€8,100/yr', amountValue: 8100,
+    description: 'Prestigious Italian government scholarship covering tuition, €900/month stipend, and an internship.',
+    deadline: '2025-03-01', requiredDocs: ['Transcript', 'IELTS Score', 'SOP', 'Video Introduction'],
+    previousWinners: 300, acceptanceRate: 8, eligibility: 'maybe', matchPercent: 45,
+    country: 'Italy',
+    eligibleUniversities: ['Politecnico di Milano', 'Politecnico di Torino', 'Bocconi', 'Luiss', 'Padua', 'Sapienza'],
+    eligibleCourses: ['Engineering', 'Advanced Technologies', 'Architecture', 'Design', 'Economics', 'Management'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: '€900/mo', type: 'monthly' },
+      { label: 'Tuition Fee', amount: 'Full Waiver', type: 'waiver' }
+    ],
+    consultantSecret: 'IYT is highly competitive. The secret weapon is the 1-minute video introduction. Do not just read your SOP. Talk about how your specific engineering/business skills will foster trade relations between Italy and your home country. That is the true goal of MAECI.',
+    applicationSteps: [
+      { step: 1, title: 'Check University Eligibility', description: 'Only specific English-taught Master\'s degrees at specific universities are part of the IYT program.' },
+      { step: 2, title: 'Apply for Admission', description: 'You must apply for university admission FIRST.' },
+      { step: 3, title: 'Submit IYT Application', description: 'Apply on the Invest Your Talent in Italy portal with your application receipt.', link: 'https://investyourtalentapplication.esteri.it/' }
+    ],
+    documentChecklist: [
+      { name: '1-Minute Video', consultantTip: 'Keep it professional, well-lit, and focus heavily on Italy-Home Country economic/academic relations.', isMandatory: true },
+      { name: 'Academic Transcript', consultantTip: 'GPA must be very high.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'January', event: 'Call opens' },
+      { date: 'March 1', event: 'Application Deadline' },
+      { date: 'June', event: 'Winners Announced' },
+      { date: 'October', event: 'Monthly payments begin' }
+    ],
+    maintenanceRules: [
+      'You must pass all exams on time with excellent grades.',
+      'You MUST complete a 3-month full-time internship at an Italian company (the program will help match you).'
+    ],
+    disbursementMethod: 'Paid monthly (€900) directly to an Italian bank account. Usually processed every 2-3 months in bulk.'
+  },
+  {
+    id: '5', name: 'EDISU Piemonte', amount: 'Up to €7,222/yr', amountValue: 7222,
+    description: 'Regional scholarship for Politecnico di Torino and Univ of Turin.',
+    deadline: '2025-08-25', requiredDocs: ['ISEE Parificato', 'Transcript', 'Rental Contract'],
+    previousWinners: 3500, acceptanceRate: 65, eligibility: 'eligible', matchPercent: 80,
+    country: 'Italy',
+    eligibleUniversities: ['Politecnico di Torino', 'University of Turin', 'University of Eastern Piedmont'],
+    eligibleCourses: ['All Masters', 'All Bachelors', 'Engineering', 'Architecture', 'Computer Science'],
+    financialBreakdown: [
+      { label: 'Cash Stipend', amount: '€3,611/yr', type: 'upfront' },
+      { label: 'Housing Value (if won)', amount: '€2,500/yr', type: 'waiver' }
+    ],
+    consultantSecret: 'For PoliTo students: EDISU prioritizes housing for first-year students, but they almost never have enough rooms. If you don\'t get a dorm, you must secure a private registered rental contract in Turin by November 15th to get the "Off-site" cash. If you stay in an Airbnb, you will be downgraded to "Commuter" status (€3,598/yr).',
+    applicationSteps: [
+      { step: 1, title: 'CAF ISEE Calculation', description: 'Use an authorized CAF in Turin (e.g., CAF CISL Torino).' },
+      { step: 2, title: 'EDISU Portal Application', description: 'Submit the application online and declare if you are applying for housing.', link: 'https://www.edisu.piemonte.it/' },
+      { step: 3, title: 'Submit Lease Agreement', description: 'Upload your "Contratto di Locazione Registrato" before the November deadline.' }
+    ],
+    documentChecklist: [{ name: 'Passport & Italian Tax Code (Codice Fiscale)', consultantTip: 'You must get your official Codice Fiscale from the Italian Embassy during your visa process or via the Agenzia delle Entrate.', isMandatory: true },{ name: 'Family Composition Certificate', consultantTip: 'Official government document listing all members living in your household as of Dec 31st of the previous calendar year.', isMandatory: true },{ name: 'Income Certificate (Gross Income)', consultantTip: 'Italian law requires the income of the ENTIRE family unit (both parents). If only your father works, you must submit his ITRs/salary slips AND an official government Unemployment/Zero-Income Certificate for your mother. If parents are legally divorced/separated, you only need the documents of the parent you live with (must provide divorce decree).', isMandatory: true },{ name: 'Property/Real Estate Certificate (in Square Meters)', consultantTip: 'Official document proving the ownership of any houses/land. It MUST explicitly state the area in square meters. If your family rents, provide the rental agreement. If your family owns NOTHING, you must provide a \'Certificate of Non-Ownership\' from your local municipality.', isMandatory: true },{ name: 'Bank Balance & Statement (as of Dec 31st)', consultantTip: 'A bank letter stating the exact balance as of Dec 31st for accounts held by the parents in the family unit. If a parent has no bank account, a formal declaration may be needed.', isMandatory: true },{ name: 'Translation & Legalization (CRITICAL)', consultantTip: 'ALL the above documents MUST be translated into Italian by a sworn translator AND legalized (Apostille) by the Ministry of Foreign Affairs or the Italian Embassy. Unlegalized documents will be instantly rejected.', isMandatory: true },{ name: 'Registered Rental Contract in Italy (Contratto di Locazione)', consultantTip: 'If you do not get a university dorm, you MUST provide a registered rental contract in your university\'s region by Nov/Dec to receive the \'Away-from-home\' (Non-Resident) cash stipend. Airbnbs do not count.', isMandatory: false }],
+    timeline: [
+      { date: 'July', event: 'Application Opens' },
+      { date: 'August 25', event: 'Application Deadline' },
+      { date: 'November 15', event: 'Rental Contract Deadline' },
+      { date: 'Late December', event: 'First Payment' }
+    ],
+    maintenanceRules: [
+      'Year 1: 20 ECTS required by August 10th.',
+      'Failure to meet this triggers immediate debt collection and blocks university graduation.'
+    ],
+    disbursementMethod: 'Bank transfer to an Italian IBAN.'
+  },
+  {
+    id: '6', name: 'DAAD EPOS Scholarship', amount: '€11,208/yr', amountValue: 11208,
+    description: 'Prestigious German scholarship for development-related postgraduate courses.',
+    deadline: '2025-09-30 (Varies by Univ)', requiredDocs: ['Europass CV', 'Employer Ref', 'DAAD Form'],
+    previousWinners: 2000, acceptanceRate: 15, eligibility: 'maybe', matchPercent: 52,
+    country: 'Germany',
+    eligibleUniversities: ['RWTH Aachen', 'TU Berlin', 'University of Bonn', 'TU Munich (Specific Programs)'],
+    eligibleCourses: ['Development Economics', 'Engineering', 'Public Health', 'Environmental Science', 'Mathematics'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: '€934/mo', type: 'monthly' },
+      { label: 'Flight Allowance', amount: '€1,000', type: 'upfront' },
+      { label: 'Health Insurance', amount: 'Covered', type: 'waiver' }
+    ],
+    consultantSecret: 'DAAD EPOS strictly requires exactly TWO YEARS of relevant professional work experience. If you have 1 year and 11 months, you will be rejected automatically. Your employer reference letter must explicitly state your dates of employment to the exact day.',
+    applicationSteps: [
+      { step: 1, title: 'Find EPOS Program', description: 'You can only apply to courses listed in the official DAAD EPOS brochure.' },
+      { step: 2, title: 'Prepare DAAD Forms', description: 'Download the DAAD application form. Must be hand-signed with the current date.' },
+      { step: 3, title: 'Apply via University', description: 'Do NOT send documents to DAAD. You apply directly to the specific university coordinator.' }
+    ],
+    documentChecklist: [{ name: 'Hand-signed DAAD Application Form', consultantTip: 'Must be downloaded from the DAAD portal, filled out, and physically hand-signed with the current date.', isMandatory: true },{ name: 'Hand-signed Europass CV', consultantTip: 'Must use the official European Europass format. MUST be hand-signed and dated on the last page. Any other CV format is instantly rejected.', isMandatory: true },{ name: 'Hand-signed Letter of Motivation (Max 2 pages)', consultantTip: 'Must explicitly detail why you chose the specific EPOS program and how it relates to development issues in your home country.', isMandatory: true },{ name: 'Employer Reference Letter', consultantTip: 'MUST be on company letterhead, hand-signed, and stamped. It MUST state your exact role and dates of employment (DAAD strictly requires exactly 2 years of professional experience).', isMandatory: true },{ name: 'Certificate of Employment', consultantTip: 'Official proof of your current employment status. Some programs require a guarantee of re-employment after your return.', isMandatory: true },{ name: 'Academic Transcripts & Degree Certificate', consultantTip: 'Certified copies with English/German translations.', isMandatory: true },{ name: 'English/German Language Certificate', consultantTip: 'IELTS (usually 6.0+) or German test scores, depending on the program language.', isMandatory: true }],
+    timeline: [
+      { date: 'Varies', event: 'Depends entirely on the specific university program.' },
+      { date: 'September - December', event: 'Typical deadlines for the next year\'s intake.' },
+      { date: 'February', event: 'Selection results announced.' }
+    ],
+    maintenanceRules: [
+      'Maintain standard academic progress.',
+      'Must complete a mandatory German language course (often funded by DAAD prior to the start of the master\'s).'
+    ],
+    disbursementMethod: 'Monthly direct deposits into a German bank account (e.g., Sparkasse, N26, Deutsche Bank).'
+  },
+  {
+    id: '7', name: 'Erasmus Mundus Joint Masters (EMJM)', amount: '€24,000/yr', amountValue: 24000,
+    description: 'The holy grail of European scholarships. Full ride to study in 2+ European countries.',
+    deadline: '2025-01-15', requiredDocs: ['Transcript', 'IELTS', 'SOP', '2 LORs', 'Proof of Residence'],
+    previousWinners: 2750, acceptanceRate: 5, eligibility: 'not-eligible', matchPercent: 15,
+    country: 'Europe (Multiple)',
+    eligibleUniversities: ['Sorbonne', 'PoliMi', 'KU Leuven', 'KTH Royal', 'And hundreds more in consortiums'],
+    eligibleCourses: ['Joint Masters', 'Data Science', 'Materials Engineering', 'Marine Biology', 'Public Policy'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: '€1,400/mo', type: 'monthly' },
+      { label: 'Tuition Fees', amount: 'Full Waiver', type: 'waiver' }
+    ],
+    consultantSecret: 'Erasmus Mundus evaluates your "Proof of Residence" very strictly to ensure geographic diversity (they cannot give all scholarships to one nationality). Provide a highly compelling Motivation Letter that connects your past research to the specific consortium\'s goals. Publish a research paper if possible—it acts as a massive multiplier for your application score.',
+    applicationSteps: [
+      { step: 1, title: 'Browse EMJM Catalogue', description: 'Find up to 3 programs that match your bachelor\'s degree perfectly.', link: 'https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en' },
+      { step: 2, title: 'Prepare Documents', description: 'Each program has a different consortium website and different document requirements.' },
+      { step: 3, title: 'Submit Application', description: 'Apply directly on the consortium\'s website by January.' }
+    ],
+    documentChecklist: [{ name: 'Proof of Residence (CRITICAL)', consultantTip: 'Must be issued within 12 months of the deadline. Usually a certificate from your municipality, employer, or university. EMJM uses this to ensure geographic diversity quotas. If invalid, you are instantly disqualified.', isMandatory: true },{ name: 'Curriculum Vitae (Europass format)', consultantTip: 'Highly recommended to use the Europass format.', isMandatory: true },{ name: 'Motivation Letter', consultantTip: 'Tailor it to the specific consortium. Explain why you want to study in the exact 2 or 3 countries the program operates in.', isMandatory: true },{ name: 'Two Recommendation Letters', consultantTip: 'From professors or employers.', isMandatory: true },{ name: 'English Language Certificate', consultantTip: 'Usually IELTS 6.5+ or TOEFL equivalent.', isMandatory: true },{ name: 'Academic Transcripts & Diploma', consultantTip: 'Original and translated copies.', isMandatory: true }],
+    timeline: [
+      { date: 'October', event: 'Catalogue Updated and Applications Open' },
+      { date: 'Jan - Feb', event: 'Deadlines (varies by consortium)' },
+      { date: 'April', event: 'Selection results and main list published' },
+      { date: 'September', event: 'Program starts and first stipend paid' }
+    ],
+    maintenanceRules: [
+      'You must successfully pass all modules in the mobility path.',
+      'You must not hold any other EU-funded scholarship concurrently.'
+    ],
+    disbursementMethod: 'Usually paid via a pre-loaded bank card provided by the consortium or directly into a European SEPA bank account you open upon arrival.'
+  },
+  {
+    id: '8', name: 'ER.GO Scholarship', amount: '€7,000/yr', amountValue: 7000,
+    description: 'Regional scholarship for Emilia-Romagna (University of Bologna, Parma, Modena).',
+    deadline: '2025-09-04', requiredDocs: ['Legalized Income', 'Codice Fiscale'],
+    previousWinners: 3500, acceptanceRate: 75, eligibility: 'eligible', matchPercent: 85,
+    country: 'Italy',
+    eligibleUniversities: ['University of Bologna', 'University of Parma', 'University of Modena and Reggio Emilia', 'University of Ferrara'],
+    eligibleCourses: ['All Masters', 'All Bachelors', 'Data Science', 'Automotive Engineering', 'Architecture'],
+    financialBreakdown: [
+      { label: 'Cash Stipend', amount: '€3,500/yr', type: 'upfront' },
+      { label: 'Tuition Exemption', amount: 'Full Exemption', type: 'waiver' }
+    ],
+    consultantSecret: 'ER.GO is one of the strictest regions regarding document translation. If you are from India, Pakistan, or Bangladesh, ER.GO absolutely REQUIRES the income translation to be done by the Italian Embassy itself (Legalization + Translation). Do not use local translators, they will reject your application in November, leaving you to pay full tuition.',
+    applicationSteps: [
+      { step: 1, title: 'Consular Legalization', description: 'Get all family financial documents legalized strictly by the Italian Embassy.' },
+      { step: 2, title: 'ER.GO Portal', description: 'Register on the ER.GO Dossier Utente portal.', link: 'https://www.er-go.it/' },
+      { step: 3, title: 'Submit Economic Benefits Form', description: 'Complete the online application and upload the legalized dossier.' }
+    ],
+    documentChecklist: [{ name: 'Passport & Italian Tax Code (Codice Fiscale)', consultantTip: 'You must get your official Codice Fiscale from the Italian Embassy during your visa process or via the Agenzia delle Entrate.', isMandatory: true },{ name: 'Family Composition Certificate', consultantTip: 'Official government document listing all members living in your household as of Dec 31st of the previous calendar year.', isMandatory: true },{ name: 'Income Certificate (Gross Income)', consultantTip: 'Italian law requires the income of the ENTIRE family unit (both parents). If only your father works, you must submit his ITRs/salary slips AND an official government Unemployment/Zero-Income Certificate for your mother. If parents are legally divorced/separated, you only need the documents of the parent you live with (must provide divorce decree).', isMandatory: true },{ name: 'Property/Real Estate Certificate (in Square Meters)', consultantTip: 'Official document proving the ownership of any houses/land. It MUST explicitly state the area in square meters. If your family rents, provide the rental agreement. If your family owns NOTHING, you must provide a \'Certificate of Non-Ownership\' from your local municipality.', isMandatory: true },{ name: 'Bank Balance & Statement (as of Dec 31st)', consultantTip: 'A bank letter stating the exact balance as of Dec 31st for accounts held by the parents in the family unit. If a parent has no bank account, a formal declaration may be needed.', isMandatory: true },{ name: 'Translation & Legalization (CRITICAL)', consultantTip: 'ALL the above documents MUST be translated into Italian by a sworn translator AND legalized (Apostille) by the Ministry of Foreign Affairs or the Italian Embassy. Unlegalized documents will be instantly rejected.', isMandatory: true },{ name: 'Registered Rental Contract in Italy (Contratto di Locazione)', consultantTip: 'If you do not get a university dorm, you MUST provide a registered rental contract in your university\'s region by Nov/Dec to receive the \'Away-from-home\' (Non-Resident) cash stipend. Airbnbs do not count.', isMandatory: false }],
+    timeline: [
+      { date: 'July', event: 'Application Opens' },
+      { date: 'September 4', event: 'Application Deadline' },
+      { date: 'Late October', event: 'Rankings Published' },
+      { date: 'Late December', event: 'First Payment' }
+    ],
+    maintenanceRules: [
+      'Year 1: 20 ECTS required by August 10th.',
+      'Uncertified translations lead to automatic revocation of the scholarship.'
+    ],
+    disbursementMethod: 'Bank transfer strictly to an Italian IBAN.'
+  }
+,
+
+  {
+    id: '9', name: 'Fulbright Foreign Student Program', amount: 'Full Ride (Tuition + Living)', amountValue: 60000,
+    description: 'The most prestigious US government scholarship covering full tuition, airfare, living stipend, and health insurance.',
+    deadline: '2025-05-15 (Varies by country)', requiredDocs: ['GRE/TOEFL', 'SOP', 'Personal Statement', '3 LORs'],
+    previousWinners: 4000, acceptanceRate: 3, eligibility: 'maybe', matchPercent: 25,
+    country: 'USA',
+    eligibleUniversities: ['All US Universities (Placed by Fulbright)'],
+    eligibleCourses: ['All Masters', 'All PhDs', 'Engineering', 'Humanities', 'Public Policy', 'Data Science'],
+    financialBreakdown: [
+      { label: 'Living Stipend', amount: '~$1,500 - $2,500/mo', type: 'monthly' },
+      { label: 'Tuition Fee', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Airfare & Health', amount: 'Covered', type: 'upfront' }
+    ],
+    consultantSecret: 'Fulbright requires a strict 2-year home-country physical presence requirement (J-1 Visa Section 212(e)). You MUST return to your home country for 2 years after graduating before you can apply for an H-1B or Green Card. Also, you do NOT apply to universities yourself; the Institute of International Education (IIE) places you based on your profile.',
+    applicationSteps: [
+      { step: 1, title: 'Find Country Deadline', description: 'Deadlines vary wildly depending on your home country (between Feb and Oct).' },
+      { step: 2, title: 'Submit Initial Application', description: 'Requires an extensive Personal Statement detailing your leadership potential and cultural ambassador capabilities.' },
+      { step: 3, title: 'Embassy Interview', description: 'Shortlisted candidates are interviewed by a panel at the US Embassy.', link: 'https://foreign.fulbrightonline.org/' }
+    ],
+    documentChecklist: [{ name: 'Study/Research Objective (SOP)', consultantTip: 'Must clearly outline what you plan to study and EXACTLY how it will benefit your home country upon your mandatory return. Be highly specific.', isMandatory: true },{ name: 'Personal Statement', consultantTip: 'A narrative essay detailing your personal history, family background, influences, and what drives you. Focus on resilience and cultural ambassadorship.', isMandatory: true },{ name: 'Three Letters of Recommendation', consultantTip: 'At least one academic and one professional. They must attest to your leadership potential.', isMandatory: true },{ name: 'Official Academic Transcripts', consultantTip: 'Include diplomas and mark sheets from all post-secondary institutions.', isMandatory: true },{ name: 'GRE/GMAT and TOEFL/IELTS Scores', consultantTip: 'Required by almost all US universities for placement. Fulbright may provide a voucher to take these tests if you pass the initial stage.', isMandatory: true },{ name: 'Writing Sample', consultantTip: 'Required mostly for PhD or Humanities/Arts Master\'s applicants.', isMandatory: false }],
+    timeline: [
+      { date: 'March - May', event: 'Application Deadlines' },
+      { date: 'August - October', event: 'Interviews at US Embassy' },
+      { date: 'Next Fall', event: 'Depart for the US' }
+    ],
+    maintenanceRules: [
+      'Maintain excellent academic standing.',
+      'Must act as a cultural ambassador.'
+    ],
+    disbursementMethod: 'Direct deposit via IIE.'
+  },
+  {
+    id: '10', name: 'Chevening Scholarship', amount: 'Full Ride (Tuition + Living)', amountValue: 35000,
+    description: 'UK Government’s global scholarship program for outstanding emerging leaders to pursue a one-year Master’s.',
+    deadline: '2024-11-05 (Reopens Aug 2025)', requiredDocs: ['Unconditional Offer', '4 Essays', '2 LORs'],
+    previousWinners: 1500, acceptanceRate: 2, eligibility: 'maybe', matchPercent: 30,
+    country: 'UK',
+    eligibleUniversities: ['Oxford', 'Cambridge', 'Imperial College', 'UCL', 'LSE', 'All UK Universities'],
+    eligibleCourses: ['All 1-Year Masters', 'Public Policy', 'Law', 'Engineering', 'Economics'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: '£1,300 - £1,600/mo', type: 'monthly' },
+      { label: 'Tuition Exemption', amount: 'Full Exemption', type: 'waiver' }
+    ],
+    consultantSecret: 'Chevening is purely about LEADERSHIP and NETWORKING. Your 4 essays (Leadership, Networking, Studying in the UK, Career Plan) make or break the application. You must prove exactly how you will lead change in your home country. Like Fulbright, there is a mandatory 2-year return requirement.',
+    applicationSteps: [
+      { step: 1, title: 'Apply via Chevening Portal', description: 'Submit your 4 essays. You must select 3 eligible UK Master\'s courses.' },
+      { step: 2, title: 'Apply to UK Universities', description: 'You must apply independently to your 3 chosen courses and secure an unconditional offer by July.' },
+      { step: 3, title: 'Embassy Interview', description: 'If shortlisted, you will interview at the British High Commission.' }
+    ],
+    documentChecklist: [{ name: 'Valid Passport/National ID', consultantTip: 'Must be valid for the duration of the scholarship.', isMandatory: true },{ name: 'University Transcripts and Degree Certificates', consultantTip: 'Original copies, translated to English if necessary.', isMandatory: true },{ name: 'Three Chosen Master\'s Course Choices', consultantTip: 'You must select three eligible UK Master\'s courses. You cannot change these later!', isMandatory: true },{ name: 'Two Reference Letters (Professional/Academic)', consultantTip: 'Must be written in English. They should specifically address your leadership and networking skills, not just academic ability.', isMandatory: true },{ name: 'Four Chevening Essays (500 words each)', consultantTip: 'Leadership & Influence, Networking, Studying in the UK, and Career Plan. Use the STAR framework (Situation, Task, Action, Result) for the leadership essay.', isMandatory: true },{ name: 'Unconditional Offer Letter from UK University', consultantTip: 'You must secure at least one unconditional offer from your three course choices by mid-July.', isMandatory: true }],
+    timeline: [
+      { date: 'August', event: 'Applications Open' },
+      { date: 'November', event: 'Applications Close' },
+      { date: 'Feb - April', event: 'Interviews' },
+      { date: 'June', event: 'Final Results' }
+    ],
+    maintenanceRules: [
+      'Pass the 1-year Master\'s degree.',
+      'Return to home country for 2 years immediately after.'
+    ],
+    disbursementMethod: 'Monthly direct debit to a UK bank account.'
+  },
+  {
+    id: '11', name: 'Vanier Canada Graduate Scholarships', amount: 'CAD $50,000/yr', amountValue: 50000,
+    description: 'Canada’s most prestigious PhD scholarship, designed to attract world-class doctoral students.',
+    deadline: '2025-10-30', requiredDocs: ['Research Proposal', 'Leadership Statement', 'Transcripts'],
+    previousWinners: 166, acceptanceRate: 1, eligibility: 'not-eligible', matchPercent: 10,
+    country: 'Canada',
+    eligibleUniversities: ['University of Toronto', 'UBC', 'McGill', 'University of Waterloo'],
+    eligibleCourses: ['PhD Programs only', 'Health Research', 'Natural Sciences', 'Engineering'],
+    financialBreakdown: [
+      { label: 'Stipend', amount: 'CAD $50,000/yr for 3 years', type: 'upfront' }
+    ],
+    consultantSecret: 'You cannot apply directly to the Vanier CGS. You must be NOMINATED by the Canadian university you are applying to. Therefore, you must contact potential supervisors 6-8 months in advance and convince them that your research profile is worthy of a Vanier nomination.',
+    applicationSteps: [
+      { step: 1, title: 'Find a Supervisor', description: 'Secure support from a faculty member at a Canadian university with a Vanier quota.' },
+      { step: 2, title: 'Internal Nomination', description: 'Complete the internal university application. The university selects the best to forward to the national committee.' },
+      { step: 3, title: 'Final Review', description: 'The tri-agency committee reviews nominees.' }
+    ],
+    documentChecklist: [
+      { name: 'Personal Leadership Statement', consultantTip: 'They look for "academic excellence, research potential, and leadership". Your leadership narrative must be as strong as your publications.', isMandatory: true },
+      { name: 'Research Proposal', consultantTip: 'Maximum 2 pages detailing the exact methodology and impact of your PhD.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'Summer', event: 'Contact Supervisors' },
+      { date: 'September', event: 'Internal University Deadlines' },
+      { date: 'November', event: 'National Deadline' },
+      { date: 'April', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'Maintain outstanding progress in PhD research.',
+      'Live in Canada for the duration of the scholarship.'
+    ],
+    disbursementMethod: 'Administered via the university\'s graduate funding office.'
+  },
+  {
+    id: '12', name: 'Swiss Government Excellence Scholarships', amount: 'CHF 1,920/mo', amountValue: 23000,
+    description: 'Promotes international exchange and research cooperation between Switzerland and over 180 other countries.',
+    deadline: '2025-11-30 (Varies by country)', requiredDocs: ['Research Proposal', 'Host Professor Letter', 'CV'],
+    previousWinners: 350, acceptanceRate: 5, eligibility: 'maybe', matchPercent: 40,
+    country: 'Switzerland',
+    eligibleUniversities: ['ETH Zurich', 'EPFL', 'University of Zurich', 'University of Geneva'],
+    eligibleCourses: ['PhD', 'Postdocs', 'Research Fellowships', 'Arts Masters (specific countries)'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: 'CHF 1,920/mo', type: 'monthly' },
+      { label: 'Health Insurance', amount: 'Covered', type: 'waiver' }
+    ],
+    consultantSecret: 'This scholarship is primarily for PhDs and Researchers, NOT for standard Master\'s degrees (except for Arts students). The absolute most critical document is the "Letter of Invitation" from a Swiss professor who agrees to host and supervise your research.',
+    applicationSteps: [
+      { step: 1, title: 'Contact a Swiss Professor', description: 'You must secure a host professor willing to supervise your research BEFORE applying.' },
+      { step: 2, title: 'Obtain Application Package', description: 'You must email the Swiss Embassy in your home country to get the official application forms.' },
+      { step: 3, title: 'Submit Physical Dossier', description: 'Applications must often be submitted physically in duplicate to the Swiss Embassy.' }
+    ],
+    documentChecklist: [
+      { name: 'Invitation Letter from Host Professor', consultantTip: 'Must be on official university letterhead stating they will provide lab space and supervision.', isMandatory: true },
+      { name: 'Research Proposal', consultantTip: 'Must use the official FCS proposal form (max 5 pages).', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'August', event: 'Call for Proposals opens' },
+      { date: 'Oct - Dec', event: 'Submission Deadlines at Embassies' },
+      { date: 'May', event: 'Final Selection by FCS' }
+    ],
+    maintenanceRules: [
+      'Research progress must be satisfactory.',
+      'Must reside in Switzerland.'
+    ],
+    disbursementMethod: 'Paid monthly into a Swiss bank account.'
+  },
+  {
+    id: '13', name: 'Australia Awards Scholarships', amount: 'Full Ride (Tuition + Living)', amountValue: 45000,
+    description: 'Funded by the Australian Government to contribute to the development needs of partner countries.',
+    deadline: '2025-04-30', requiredDocs: ['OAS Application', 'Birth Certificate', 'English Score'],
+    previousWinners: 1000, acceptanceRate: 5, eligibility: 'maybe', matchPercent: 35,
+    country: 'Australia',
+    eligibleUniversities: ['University of Melbourne', 'UNSW', 'University of Sydney', 'Monash University'],
+    eligibleCourses: ['Masters', 'Bachelors (some countries)', 'Agriculture', 'Public Health', 'Education'],
+    financialBreakdown: [
+      { label: 'CLE (Contribution to Living Exp)', amount: 'AUD $30,000/yr', type: 'monthly' },
+      { label: 'Tuition Exemption', amount: 'Full Exemption', type: 'waiver' }
+    ],
+    consultantSecret: 'Like Fulbright and Chevening, the Australia Awards mandate a 2-year return home policy. The key to winning is aligning your proposed study explicitly with the bilateral development goals between Australia and your home country (e.g., climate change, gender equality, health).',
+    applicationSteps: [
+      { step: 1, title: 'Check Country Eligibility', description: 'Available mostly to developing nations in the Indo-Pacific, Africa, and Middle East.' },
+      { step: 2, title: 'Apply via OASIS', description: 'Submit via the Online Australia Scholarships Information System.' },
+      { step: 3, title: 'Interview', description: 'Shortlisted candidates attend an interview and writing test.' }
+    ],
+    documentChecklist: [
+      { name: 'Development Impact Plan', consultantTip: 'Must clearly outline how you will use the skills to develop your home country.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'February 1', event: 'Applications Open' },
+      { date: 'April 30', event: 'Applications Close' },
+      { date: 'June - July', event: 'Interviews' },
+      { date: 'August', event: 'Results' }
+    ],
+    maintenanceRules: [
+      'Maintain satisfactory academic progress.',
+      'Return home for 2 years post-graduation.'
+    ],
+    disbursementMethod: 'Fortnightly direct deposit.'
+  }
+
+,
+
+  {
+    id: '14', name: 'Eiffel Excellence Scholarship', amount: '€1,181/mo + Flights', amountValue: 14172,
+    description: 'Prestigious French government scholarship to attract top foreign students for Master\'s and PhD programs.',
+    deadline: '2025-01-10', requiredDocs: ['Academic Excellence Proof', 'Motivation Letter', 'Language Certificate'],
+    previousWinners: 350, acceptanceRate: 6, eligibility: 'maybe', matchPercent: 40,
+    country: 'France',
+    eligibleUniversities: ['Sciences Po', 'Sorbonne', 'Ecole Polytechnique', 'All French Universities'],
+    eligibleCourses: ['Engineering', 'Management', 'Law', 'Political Science'],
+    financialBreakdown: [
+      { label: 'Monthly Allowance', amount: '€1,181/mo', type: 'monthly' },
+      { label: 'International Return Flight', amount: 'Covered', type: 'upfront' },
+      { label: 'Health Insurance', amount: 'Campus France Coverage', type: 'waiver' }
+    ],
+    consultantSecret: 'You CANNOT apply for the Eiffel Scholarship directly. Your chosen French university must nominate you. If you apply to two different French universities and they BOTH nominate you for the Eiffel Scholarship, you will be instantly disqualified! Pick one university to back you.',
+    applicationSteps: [
+      { step: 1, title: 'Apply to a French University', description: 'Apply early (Oct/Nov) and explicitly tell the admissions office you want to be nominated for Eiffel.' },
+      { step: 2, title: 'University Nomination', description: 'The university reviews your profile and submits the application to Campus France on your behalf.' },
+      { step: 3, title: 'Campus France Evaluation', description: 'Jury evaluates based purely on academic excellence (top 10% of class minimum).' }
+    ],
+    documentChecklist: [
+      { name: 'Transcripts & Ranking', consultantTip: 'If your university does not provide a ranking, get a signed letter from the Dean stating you are in the top X% of your cohort. This is crucial for Eiffel.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'October', event: 'Contact French universities for nomination' },
+      { date: 'January 10', event: 'Campus France Deadline' },
+      { date: 'April', event: 'Results published' }
+    ],
+    maintenanceRules: ['Must maintain full-time enrollment.'],
+    disbursementMethod: 'Managed by Campus France via a French bank account.'
+  },
+  {
+    id: '15', name: 'Knight-Hennessy Scholars', amount: 'Full Ride to Stanford', amountValue: 90000,
+    description: 'A fully endowed graduate fellowship at Stanford University aiming to develop a multidisciplinary community of global leaders.',
+    deadline: '2024-10-09 (Reopens Summer 2025)', requiredDocs: ['Stanford Grad Application', 'KHS Application', 'Video Story'],
+    previousWinners: 90, acceptanceRate: 1, eligibility: 'not-eligible', matchPercent: 5,
+    country: 'USA',
+    eligibleUniversities: ['Stanford University'],
+    eligibleCourses: ['All Graduate Degrees (JD, MA, MBA, MD, MFA, MS, PhD)'],
+    financialBreakdown: [
+      { label: 'Tuition & Fees', amount: 'Full Coverage', type: 'waiver' },
+      { label: 'Living & Academic Stipend', amount: '~$40,000/yr', type: 'upfront' },
+      { label: 'Travel Ticket', amount: '1 Annual Trip Home', type: 'upfront' }
+    ],
+    consultantSecret: 'You must submit TWO separate applications: one to the specific Stanford degree program, and one to Knight-Hennessy. If Stanford rejects your degree application, your KHS application is automatically dead. The KHS "Video Story" (where you teach the committee something in 2 minutes) is where most applicants fail by being too academic instead of showing personality.',
+    applicationSteps: [
+      { step: 1, title: 'Apply to KHS', description: 'Submit the separate Knight-Hennessy application by October.' },
+      { step: 2, title: 'Apply to Stanford Degree', description: 'Submit the standard graduate application to your chosen department.' },
+      { step: 3, title: 'Immersion Weekend', description: 'Finalists are invited to Stanford for an intense weekend of interviews and group activities.' }
+    ],
+    documentChecklist: [
+      { name: 'Connect the Dots Essay', consultantTip: 'They want to know exactly how your past experiences connect to your future goals of driving global change.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'October', event: 'KHS Deadline' },
+      { date: 'January', event: 'Finalist Notifications' },
+      { date: 'March', event: 'Immersion Weekend' }
+    ],
+    maintenanceRules: ['Must remain in good academic standing and participate in KHS leadership programming.'],
+    disbursementMethod: 'Administered by Stanford University Financial Aid Office.'
+  },
+  {
+    id: '16', name: 'MEXT Scholarship (Monbukagakusho)', amount: '¥144,000/mo + Flights', amountValue: 12000,
+    description: 'Funded by the Japanese Government for international students. Covers everything and requires no prior Japanese language skills.',
+    deadline: '2025-05-30 (Embassy Track)', requiredDocs: ['Research Proposal', 'Medical Certificate', 'Field of Study form'],
+    previousWinners: 5000, acceptanceRate: 10, eligibility: 'maybe', matchPercent: 35,
+    country: 'Japan',
+    eligibleUniversities: ['University of Tokyo', 'Kyoto University', 'Osaka University', 'Tohoku University'],
+    eligibleCourses: ['All Masters', 'All PhDs', 'Undergraduate (Separate Track)'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: '¥144,000/mo', type: 'monthly' },
+      { label: 'Tuition Exemption', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Airfare', amount: 'Round-trip covered', type: 'upfront' }
+    ],
+    consultantSecret: 'The "Embassy Track" requires you to pass written exams at the Japanese Embassy in your home country (English and sometimes Japanese/Math). If you pass, you get a "Preliminary Certificate" and MUST contact Japanese professors to secure a Letter of Provisional Acceptance. Do NOT mass email professors before passing the embassy stage.',
+    applicationSteps: [
+      { step: 1, title: 'Embassy Application', description: 'Submit hard copies of documents to your local Japanese embassy.' },
+      { step: 2, title: 'Written Exams & Interview', description: 'Take exams at the embassy. Past papers are available online.' },
+      { step: 3, title: 'Contact Universities', description: 'If you pass, contact professors to get maximum 2 Letters of Provisional Acceptance.' }
+    ],
+    documentChecklist: [
+      { name: 'Placement Preference Form', consultantTip: 'You must list 3 universities. Pick at least one lower-ranked National University to maximize chances.', isMandatory: true },
+      { name: 'Research Plan', consultantTip: 'Japanese professors love highly detailed methodology. Do not be vague.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'May', event: 'Application opens at Embassy' },
+      { date: 'June/July', event: 'Exams and Interviews' },
+      { date: 'August', event: 'Contact Japanese Universities' },
+      { date: 'April or October (Next Year)', event: 'Arrival in Japan' }
+    ],
+    maintenanceRules: ['Must pass a mandatory 6-month Japanese language preparatory course upon arrival.'],
+    disbursementMethod: 'Paid monthly via Japan Post Bank (Yucho).'
+  },
+  {
+    id: '17', name: 'Commonwealth Master’s Scholarships', amount: 'Full Ride (Tuition + Living)', amountValue: 30000,
+    description: 'For candidates from eligible lower and upper middle income Commonwealth countries to study in the UK.',
+    deadline: '2024-10-15 (Reopens Sept 2025)', requiredDocs: ['Nominating Agency Proof', 'References', 'Transcripts'],
+    previousWinners: 800, acceptanceRate: 4, eligibility: 'maybe', matchPercent: 20,
+    country: 'UK',
+    eligibleUniversities: ['All UK Universities participating in the scheme'],
+    eligibleCourses: ['Science & Tech', 'Health Systems', 'Global Prosperity', 'Peace & Governance'],
+    financialBreakdown: [
+      { label: 'Stipend', amount: '£1,347/mo (£1,652 in London)', type: 'monthly' },
+      { label: 'Tuition', amount: 'Full Waiver', type: 'waiver' },
+      { label: 'Warm Clothing Allowance', amount: 'Once upon arrival', type: 'upfront' }
+    ],
+    consultantSecret: 'You must apply through a Nominating Agency in your home country (e.g., the Ministry of Education) OR selected NGOs. They act as gatekeepers. If your country\'s agency doesn\'t nominate you, the UK commission won\'t even see your application.',
+    applicationSteps: [
+      { step: 1, title: 'Check Agency Deadlines', description: 'Your national nominating agency may have a deadline WEEKS before the official UK portal deadline.' },
+      { step: 2, title: 'Apply to UK Portal', description: 'Submit the application on the CSC system.' },
+      { step: 3, title: 'Apply to Universities', description: 'Secure admission to UK universities simultaneously.' }
+    ],
+    documentChecklist: [
+      { name: 'Development Impact Essay', consultantTip: 'You must map your study strictly to the UN Sustainable Development Goals (SDGs).', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'September', event: 'Portal Opens' },
+      { date: 'October', event: 'Portal Closes' },
+      { date: 'March', event: 'Nominations Sent to UK' }
+    ],
+    maintenanceRules: ['Must return to your home country immediately after the scholarship ends.'],
+    disbursementMethod: 'Directly to a UK bank account.'
+  },
+  {
+    id: '18', name: 'Swedish Institute Scholarships (SISGP)', amount: 'SEK 12,000/mo', amountValue: 15000,
+    description: 'Aimed at global professionals to pursue a Master\'s in Sweden and become future leaders.',
+    deadline: '2025-02-28', requiredDocs: ['Proof of Work Experience', 'CV', 'Motivation Letter'],
+    previousWinners: 300, acceptanceRate: 6, eligibility: 'maybe', matchPercent: 45,
+    country: 'Sweden',
+    eligibleUniversities: ['KTH', 'Chalmers', 'Lund', 'Uppsala', 'Karolinska'],
+    eligibleCourses: ['Engineering', 'Sustainability', 'Public Health', 'IT'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: 'SEK 12,000/mo', type: 'monthly' },
+      { label: 'Tuition Exemption', amount: 'Full Waiver', type: 'waiver' }
+    ],
+    consultantSecret: 'This scholarship requires exactly 3,000 hours of documented work experience prior to the application deadline. Internships count, but you MUST use the strict Swedish Institute Work Experience Form signed and stamped by your employer. Custom letters are instantly rejected.',
+    applicationSteps: [
+      { step: 1, title: 'Apply via UniversityAdmissions.se', description: 'Submit your master application and pay the application fee by mid-January.' },
+      { step: 2, title: 'Apply to SISGP', description: 'Apply for the scholarship in February using your university application number.' }
+    ],
+    documentChecklist: [
+      { name: 'SI Work Experience Form', consultantTip: 'Mandatory template. Get HR to stamp and sign it physically.', isMandatory: true },
+      { name: 'SI Reference Form', consultantTip: 'Must use the official template. One academic, one professional.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'January 15', event: 'University Application Deadline' },
+      { date: 'February', event: 'SI Scholarship Portal Open' },
+      { date: 'April', event: 'Admissions & Scholarship Results' }
+    ],
+    maintenanceRules: ['Maintain academic progress.'],
+    disbursementMethod: 'Paid into a Swedish bank account via the university.'
+  }
+
+,
+
+  {
+    id: '19', name: 'DAAD Helmut-Schmidt-Programme', amount: '€934/mo + Flights', amountValue: 12000,
+    description: 'German scholarship for future leaders in Public Policy and Good Governance. Covers full master\'s degrees.',
+    deadline: '2025-07-31', requiredDocs: ['DAAD Form', 'Motivation Letter', 'Work Certificate'],
+    previousWinners: 800, acceptanceRate: 15, eligibility: 'eligible', matchPercent: 88,
+    country: 'Germany',
+    eligibleUniversities: ['Hertie School', 'University of Passau', 'University of Duisburg-Essen', 'Osnabrück University'],
+    eligibleCourses: ['Public Policy', 'Development Studies', 'Governance', 'Economics'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: '€934/mo', type: 'monthly' },
+      { label: 'Tuition Waiver', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Travel & Health', amount: 'Covered', type: 'upfront' }
+    ],
+    consultantSecret: 'You do not need to apply to the university separately! The application for the Helmut-Schmidt-Programme IS the university application. You can apply to a maximum of TWO universities from the list, and you must rank them clearly in your DAAD form.',
+    applicationSteps: [
+      { step: 1, title: 'Select Courses', description: 'Choose up to 2 master\'s courses from the official DAAD Helmut-Schmidt list.' },
+      { step: 2, title: 'Prepare Documents', description: 'Write a single motivation letter explaining your course choices and how they tie to good governance.' },
+      { step: 3, title: 'Submit to Universities', description: 'Send your complete DAAD application directly to the two universities, not to DAAD itself.' }
+    ],
+    documentChecklist: [
+      { name: 'Single Motivation Letter', consultantTip: 'If you apply to two courses, do NOT write two letters. Write ONE letter explaining why Course 1 is your first priority and Course 2 is your backup.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'June', event: 'Applications Open' },
+      { date: 'July 31', event: 'Application Deadline' },
+      { date: 'December', event: 'Interviews & Results' }
+    ],
+    maintenanceRules: ['Must attend a mandatory 6-month German language course before the master\'s starts.'],
+    disbursementMethod: 'Monthly transfer to a German bank account.'
+  },
+  {
+    id: '20', name: 'Manaaki New Zealand Scholarships', amount: 'Full Ride (Tuition + Living)', amountValue: 40000,
+    description: 'Fully funded by the New Zealand government to build leaders in developing nations.',
+    deadline: '2025-02-28', requiredDocs: ['Academic Records', 'Proof of Citizenship', 'English Score'],
+    previousWinners: 1200, acceptanceRate: 8, eligibility: 'maybe', matchPercent: 45,
+    country: 'New Zealand',
+    eligibleUniversities: ['University of Auckland', 'Massey University', 'University of Otago', 'Victoria University of Wellington'],
+    eligibleCourses: ['Climate Change', 'Agriculture', 'Renewable Energy', 'Disaster Risk Management'],
+    financialBreakdown: [
+      { label: 'Living Allowance', amount: 'NZ$531/week', type: 'monthly' },
+      { label: 'Establishment Allowance', amount: 'NZ$3,000', type: 'upfront' },
+      { label: 'Tuition', amount: 'Full Exemption', type: 'waiver' }
+    ],
+    consultantSecret: 'Similar to Australia Awards, Manaaki heavily favors applicants who have at least 1-2 years of work experience in sectors relevant to their home country\'s developmental needs (like agriculture or renewable energy). Pure IT or Business applications are rarely selected unless tied to national development.',
+    applicationSteps: [
+      { step: 1, title: 'Eligibility Test', description: 'Complete the online portal questionnaire to confirm your country is eligible.' },
+      { step: 2, title: 'Submit Application', description: 'Apply via the MFAT portal. No need for a university offer letter at this stage.' },
+      { step: 3, title: 'Psychometric Testing', description: 'Shortlisted candidates must pass an online cognitive and personality test.' }
+    ],
+    documentChecklist: [
+      { name: 'Development Essays', consultantTip: 'Focus intensely on the "Reintegration Plan" - how you will use the degree back home.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'February', event: 'Portal Opens & Closes' },
+      { date: 'April', event: 'Psychometric Tests' },
+      { date: 'June', event: 'Interviews' }
+    ],
+    maintenanceRules: ['Strict 2-year return home requirement post-graduation.'],
+    disbursementMethod: 'Fortnightly living allowance.'
+  },
+  {
+    id: '21', name: 'GREAT Scholarships', amount: '£10,000 Minimum', amountValue: 10000,
+    description: 'Co-funded by the UK government and UK universities to offer significant tuition discounts for Master\'s students.',
+    deadline: '2025-05-31 (Varies by Univ)', requiredDocs: ['University Offer Letter', 'GREAT Scholarship Essay'],
+    previousWinners: 300, acceptanceRate: 35, eligibility: 'eligible', matchPercent: 92,
+    country: 'UK',
+    eligibleUniversities: ['University of Edinburgh', 'University of Manchester', 'Aston University', 'University of York'],
+    eligibleCourses: ['All 1-Year Masters', 'Business', 'Law', 'Engineering', 'Arts'],
+    financialBreakdown: [
+      { label: 'Tuition Discount', amount: '£10,000', type: 'waiver' }
+    ],
+    consultantSecret: 'Unlike Chevening, GREAT Scholarships are specific to participating universities and countries. For example, the "GREAT Scholarship India" at the University of York will only have 2-3 spots. You MUST hold an offer of admission from the specific university before you can apply for their GREAT scholarship.',
+    applicationSteps: [
+      { step: 1, title: 'Find Participating Universities', description: 'Check the British Council website for the list of universities offering GREAT scholarships for your nationality.' },
+      { step: 2, title: 'Get Admission', description: 'Apply to the university and receive a conditional/unconditional offer.' },
+      { step: 3, title: 'Apply to the University Funding Portal', description: 'Submit the specific GREAT scholarship essay via the university\'s internal portal.' }
+    ],
+    documentChecklist: [
+      { name: 'GREAT Essay', consultantTip: 'You must explain how you will act as an ambassador for the UK and your home country. Emphasize cultural exchange.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'January', event: 'University Applications' },
+      { date: 'April - May', event: 'GREAT Scholarship Deadlines' },
+      { date: 'June', event: 'Decisions Released' }
+    ],
+    maintenanceRules: ['Act as an alumni ambassador for the British Council.'],
+    disbursementMethod: 'Direct deduction from the total tuition fee invoice.'
+  },
+  {
+    id: '22', name: 'Bocconi Merit and International Awards', amount: 'Full Tuition Waiver', amountValue: 16500,
+    description: 'Merit-based scholarships for outstanding international students enrolling in Bachelor\'s or Master\'s programs at Bocconi.',
+    deadline: '2025-01-25 (Early Session)', requiredDocs: ['GMAT/GRE/Bocconi Test', 'GPA', 'CV'],
+    previousWinners: 500, acceptanceRate: 15, eligibility: 'maybe', matchPercent: 60,
+    country: 'Italy',
+    eligibleUniversities: ['Bocconi University'],
+    eligibleCourses: ['Finance', 'Economics', 'Management', 'Data Science'],
+    financialBreakdown: [
+      { label: 'Merit Award', amount: '100% Tuition Waiver', type: 'waiver' },
+      { label: 'International Award', amount: '50% Tuition Waiver', type: 'waiver' }
+    ],
+    consultantSecret: 'You do NOT submit a separate application for Bocconi Merit Awards! You are automatically evaluated when you apply for admission. The absolute biggest factor is your GMAT/GRE score (or the online Bocconi test). A stellar GMAT (700+) almost guarantees an award regardless of extracurriculars.',
+    applicationSteps: [
+      { step: 1, title: 'Take Standardized Tests', description: 'Crush the GMAT, GRE, or the proprietary Bocconi online test.' },
+      { step: 2, title: 'Submit Admission App', description: 'Apply during the Early, Winter, or Spring sessions.' },
+      { step: 3, title: 'Automatic Consideration', description: 'Wait for the admission result, which will include the scholarship offer if selected.' }
+    ],
+    documentChecklist: [
+      { name: 'GMAT/GRE Score', consultantTip: 'This is a strict numbers game. High test score + High GPA = Merit Award.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'November', event: 'Early Session Deadline' },
+      { date: 'January', event: 'Winter Session Deadline' },
+      { date: 'April', event: 'Spring Session Deadline' }
+    ],
+    maintenanceRules: ['Must maintain a specified minimum GPA and credit threshold each academic year to renew the waiver.'],
+    disbursementMethod: 'Applied automatically to your tuition invoice.'
+  },
+  {
+    id: '23', name: 'AAUW International Fellowships', amount: '$20,000 - $50,000', amountValue: 30000,
+    description: 'For women pursuing full-time graduate or postdoctoral study in the US who are not US citizens or permanent residents.',
+    deadline: '2024-11-15 (Reopens Aug 2025)', requiredDocs: ['Transcripts', 'Proof of Degree', 'Recommendations'],
+    previousWinners: 250, acceptanceRate: 10, eligibility: 'eligible', matchPercent: 85,
+    country: 'USA',
+    eligibleUniversities: ['All US Universities'],
+    eligibleCourses: ['All Masters', 'All PhDs', 'Postdoctoral Research'],
+    financialBreakdown: [
+      { label: 'Master\'s/First Professional', amount: '$20,000', type: 'upfront' },
+      { label: 'Doctoral', amount: '$25,000', type: 'upfront' },
+      { label: 'Postdoctoral', amount: '$50,000', type: 'upfront' }
+    ],
+    consultantSecret: 'The AAUW fellowship places a massive premium on your commitment to the empowerment of women and girls. If your SOP does not explicitly detail how your degree will help you advance women\'s issues in your home country, you will not win, even with a 4.0 GPA.',
+    applicationSteps: [
+      { step: 1, title: 'Pass Eligibility Quiz', description: 'Must be a non-US citizen woman intending to return to her home country.' },
+      { step: 2, title: 'Submit Application', description: 'Complete the AAUW portal application before applying to US universities.' }
+    ],
+    documentChecklist: [
+      { name: 'Empowerment Essay', consultantTip: 'Demonstrate past actions. What have you ALREADY done to support women in your community?', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'August 1', event: 'Application Opens' },
+      { date: 'November 15', event: 'Application Deadline' },
+      { date: 'April', event: 'Notifications Sent' }
+    ],
+    maintenanceRules: ['Return to home country to pursue a professional career.'],
+    disbursementMethod: 'Lump sum or divided payments sent directly to the student.'
+  }
+
+,
+
+  {
+    id: '24', name: 'Global Korea Scholarship (GKS)', amount: '₩1,000,000/mo + Flights', amountValue: 15000,
+    description: 'South Korean government scholarship for international students. Covers full tuition, language training, and living expenses.',
+    deadline: '2025-03-15 (Embassy Track)', requiredDocs: ['Apostilled Transcripts', 'Personal Statement', 'Study Plan'],
+    previousWinners: 1300, acceptanceRate: 12, eligibility: 'eligible', matchPercent: 86,
+    country: 'South Korea',
+    eligibleUniversities: ['Seoul National University', 'KAIST', 'Korea University', 'Yonsei University', 'Many regional universities'],
+    eligibleCourses: ['All Masters', 'All PhDs', 'Undergraduate'],
+    financialBreakdown: [
+      { label: 'Living Allowance', amount: '₩1,000,000/mo', type: 'monthly' },
+      { label: 'Language Training', amount: 'Fully Covered (1 Year)', type: 'waiver' },
+      { label: 'Airfare', amount: 'Round-trip covered', type: 'upfront' }
+    ],
+    consultantSecret: 'GKS has two tracks: Embassy and University. The Embassy track lets you pick 3 universities, but is brutally competitive. The University track forces you to pick ONE university, but if you choose a regional (non-Seoul) university, your chances of winning skyrocket because the government is actively trying to populate regional tech hubs.',
+    applicationSteps: [
+      { step: 1, title: 'Choose Track', description: 'Decide between Embassy Track (March) or University Track (April).' },
+      { step: 2, title: 'Apostille Documents', description: 'Every single academic document must be apostilled or consular legalized. No exceptions.' },
+      { step: 3, title: 'Submit Application', description: 'Submit physical hard copies to the Embassy or directly to the Korean university.' }
+    ],
+    documentChecklist: [
+      { name: 'Study Plan', consultantTip: 'Koreans value extreme detail. Your study plan must outline your exact academic goals, month by month, and your post-graduation career path.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'February', event: 'Guidelines Released' },
+      { date: 'March', event: 'Embassy Track Deadline' },
+      { date: 'April', event: 'University Track Deadline' }
+    ],
+    maintenanceRules: ['Must pass TOPIK Level 3 after 1 year of language training to begin your actual degree.'],
+    disbursementMethod: 'Paid monthly to a Korean bank account (e.g., Woori, Hana).'
+  },
+  {
+    id: '25', name: 'SINGA (Singapore Intl. Graduate Award)', amount: 'S$2,200/mo', amountValue: 20000,
+    description: 'Fully funded PhD scholarship for international students doing research in Science and Engineering in Singapore.',
+    deadline: '2024-12-01 (Reopens June 2025)', requiredDocs: ['2 LORs', 'Transcripts', 'GRE (Optional but recommended)'],
+    previousWinners: 240, acceptanceRate: 8, eligibility: 'eligible', matchPercent: 82,
+    country: 'Singapore',
+    eligibleUniversities: ['A*STAR', 'NUS', 'NTU', 'SUTD', 'SMU'],
+    eligibleCourses: ['Biomedical Sciences', 'Computing', 'Engineering', 'Physical Sciences'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: 'S$2,200 (S$2,700 after passing qualifier)', type: 'monthly' },
+      { label: 'Tuition Fees', amount: 'Full Subsidy (4 Years)', type: 'waiver' },
+      { label: 'Settling-in Allowance', amount: 'S$1,000', type: 'upfront' }
+    ],
+    consultantSecret: 'While GRE is "optional", almost all Indian/Chinese successful applicants have a 320+ GRE score. The real secret is A*STAR. If you align your research proposal precisely with an A*STAR Research Institute\'s ongoing projects and mention specific A*STAR supervisors, your application gets fast-tracked.',
+    applicationSteps: [
+      { step: 1, title: 'Browse A*STAR Supervisors', description: 'Find a supervisor whose research perfectly matches yours.' },
+      { step: 2, title: 'Submit Application', description: 'Apply via the SINGA portal.' },
+      { step: 3, title: 'Interview', description: 'Technical and panel interviews are notoriously rigorous. Prepare to defend every line of your research proposal.' }
+    ],
+    documentChecklist: [
+      { name: 'Bachelor/Master Transcripts', consultantTip: 'Must be officially translated to English.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'June', event: 'January Intake Application Opens' },
+      { date: 'December', event: 'August Intake Application Opens' },
+      { date: '2 Months After', event: 'Shortlisting & Interviews' }
+    ],
+    maintenanceRules: ['Must pass the PhD Qualifying Exam (QE) within 18 months to keep the scholarship and increase the stipend.'],
+    disbursementMethod: 'Paid monthly.'
+  },
+  {
+    id: '26', name: 'Gates Cambridge Scholarship', amount: 'Full Ride (Tuition + £20,000/yr)', amountValue: 65000,
+    description: 'Bill & Melinda Gates Foundation scholarship for outstanding applicants outside the UK to pursue a postgraduate degree at Cambridge.',
+    deadline: '2024-12-05 (Reopens Sept 2025)', requiredDocs: ['Cambridge Admission App', 'Gates Statement', 'Reference Letter'],
+    previousWinners: 80, acceptanceRate: 1, eligibility: 'maybe', matchPercent: 40,
+    country: 'UK',
+    eligibleUniversities: ['University of Cambridge'],
+    eligibleCourses: ['All PhDs', 'Most Masters (excluding MBAs)'],
+    financialBreakdown: [
+      { label: 'Maintenance Allowance', amount: '£20,000/yr', type: 'monthly' },
+      { label: 'Tuition Fee', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Family Allowance', amount: 'Up to £15,612 for 2+ children', type: 'monthly' }
+    ],
+    consultantSecret: 'Gates Cambridge does NOT care about your academic brilliance alone—they expect that as a baseline. The ONLY thing that separates winners from losers is the "Commitment to Improving the Lives of Others". Your Gates Statement must read like a philanthropic manifesto, not an academic resume.',
+    applicationSteps: [
+      { step: 1, title: 'Apply to Cambridge', description: 'Apply via the University\'s Graduate Application Portal.' },
+      { step: 2, title: 'Complete Gates Section', description: 'Check the box to be considered for Gates and upload the 3000-character statement.' },
+      { step: 3, title: 'Department Nomination', description: 'Your academic department must rank you #1 or #2 and nominate you to the Gates Trust.' }
+    ],
+    documentChecklist: [
+      { name: 'Gates Reference', consultantTip: 'This is NOT an academic reference. It must be from someone who can speak exclusively to your leadership and commitment to helping others.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'September', event: 'Applications Open' },
+      { date: 'October (USA) / Dec (Rest of World)', event: 'Deadlines' },
+      { date: 'March', event: 'Interviews' }
+    ],
+    maintenanceRules: ['Maintain academic excellence.'],
+    disbursementMethod: 'Paid quarterly.'
+  },
+  {
+    id: '27', name: 'McCall MacBain Scholarships', amount: 'Full Ride (Tuition + CAD 2,000/mo)', amountValue: 45000,
+    description: 'Canada\'s first comprehensive leadership-driven scholarship for Master\'s and professional degrees at McGill University.',
+    deadline: '2024-08-21 (Reopens June 2025)', requiredDocs: ['Comprehensive Application', '4 References', 'CV'],
+    previousWinners: 30, acceptanceRate: 2, eligibility: 'eligible', matchPercent: 75,
+    country: 'Canada',
+    eligibleUniversities: ['McGill University'],
+    eligibleCourses: ['All Masters', 'Law (BCL/JD)', 'Medicine (MDCM)'],
+    financialBreakdown: [
+      { label: 'Living Stipend', amount: 'CAD 2,000/mo', type: 'monthly' },
+      { label: 'Tuition', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Relocation Grant', amount: 'Covered', type: 'upfront' }
+    ],
+    consultantSecret: 'This is the "Rhodes Scholarship of Canada". They care heavily about sustained, grinding community service. A 2-week volunteering trip to Africa won\'t cut it. They want to see 3-4 years of continuous leadership in a local, unglamorous community project.',
+    applicationSteps: [
+      { step: 1, title: 'Apply for the Scholarship First', description: 'Unlike most scholarships, you apply for the McCall MacBain before you even apply to McGill.' },
+      { step: 2, title: 'Regional Interviews', description: 'Shortlisted candidates go through blind regional interviews.' },
+      { step: 3, title: 'Final Interviews in Montreal', description: 'Top 90 finalists are flown to Montreal for an intense final interview weekend.' }
+    ],
+    documentChecklist: [
+      { name: '4 Reference Letters', consultantTip: '2 Academic, 1 Community Service, 1 Professional. Do not use generic academic letters for the community service one.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'June', event: 'Application Opens' },
+      { date: 'August', event: 'Deadline for International Students' },
+      { date: 'March', event: 'Final Interviews' }
+    ],
+    maintenanceRules: ['Mandatory participation in the McCall MacBain leadership program.'],
+    disbursementMethod: 'Direct deposit.'
+  },
+  {
+    id: '28', name: 'EIT InnoEnergy Master\'s School', amount: 'Up to €15,000/yr', amountValue: 15000,
+    description: 'Funded by the EU, this program focuses on sustainable energy. Students study in two different European universities.',
+    deadline: '2025-03-01', requiredDocs: ['Motivation Letter', 'Transcripts', 'English Score'],
+    previousWinners: 400, acceptanceRate: 25, eligibility: 'eligible', matchPercent: 90,
+    country: 'Europe (Multiple)',
+    eligibleUniversities: ['KTH', 'UPC Barcelona', 'Grenoble INP', 'KU Leuven', 'IST Lisbon'],
+    eligibleCourses: ['Renewable Energy', 'Smart Cities', 'Nuclear Energy', 'Energy Transition'],
+    financialBreakdown: [
+      { label: 'Tuition Waiver', amount: 'Partial to Full', type: 'waiver' },
+      { label: 'Living Stipend (Top Tier)', amount: '€750/mo', type: 'monthly' }
+    ],
+    consultantSecret: 'EIT InnoEnergy is heavily entrepreneurial. Your motivation letter should read like a startup pitch. Talk about how you want to invent a clean-tech product or launch a sustainable energy startup. Pure academics often get rejected here in favor of business-minded engineers.',
+    applicationSteps: [
+      { step: 1, title: 'Choose Programs', description: 'Select 2 energy master\'s programs.' },
+      { step: 2, title: 'Submit Application', description: 'Apply via the centralized EIT portal.' },
+      { step: 3, title: 'Challenge Assessment', description: 'Sometimes involves completing an online cognitive or engineering challenge.' }
+    ],
+    documentChecklist: [
+      { name: 'Entrepreneurial Essay', consultantTip: 'Pitch a solution to the European energy crisis.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'September', event: 'Round 1 Opens' },
+      { date: 'March', event: 'Final Round Closes' },
+      { date: 'May', event: 'Final Results' }
+    ],
+    maintenanceRules: ['Must complete innovation and entrepreneurship modules.'],
+    disbursementMethod: 'Direct deposit to a European bank account.'
+  }
+
+,
+
+  {
+    id: '29', name: 'Clarendon Fund Scholarships', amount: 'Full Tuition + £18,622/yr', amountValue: 50000,
+    description: 'Oxford University\'s most prestigious graduate scholarship, awarded purely on academic excellence and potential.',
+    deadline: '2024-12-01 / 2025-01-05 (Course Dependent)', requiredDocs: ['Oxford Grad Application', 'Outstanding Transcripts'],
+    previousWinners: 200, acceptanceRate: 1, eligibility: 'not-eligible', matchPercent: 15,
+    country: 'UK',
+    eligibleUniversities: ['University of Oxford'],
+    eligibleCourses: ['All Masters', 'All PhDs'],
+    financialBreakdown: [
+      { label: 'Living Stipend', amount: '£18,622/yr', type: 'monthly' },
+      { label: 'Tuition & College Fees', amount: 'Full Exemption', type: 'waiver' }
+    ],
+    consultantSecret: 'There is NO separate application for Clarendon. If you apply for your Oxford course by the January deadline, you are automatically considered. However, the secret is your departmental ranking. Your specific academic department at Oxford must rank you in the top 1-2% of their applicant pool to nominate you to the Clarendon committee.',
+    applicationSteps: [
+      { step: 1, title: 'Apply to Oxford', description: 'Submit your graduate application before the December or January deadline.' },
+      { step: 2, title: 'Department Evaluation', description: 'Your department evaluates and scores your application.' },
+      { step: 3, title: 'Clarendon Panel', description: 'The central university panel reviews departmental nominees and makes final offers in April.' }
+    ],
+    documentChecklist: [
+      { name: 'Research Proposal/SOP', consultantTip: 'Must be absolutely flawless academically. Clarendon does not care as much about extracurriculars or leadership compared to Chevening or Gates; they want pure academic titans.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'January', event: 'Oxford Application Deadline' },
+      { date: 'Feb - March', event: 'Departmental Nominations' },
+      { date: 'Late April', event: 'Offers Sent Out' }
+    ],
+    maintenanceRules: ['Maintain exceptional academic progress.'],
+    disbursementMethod: 'Managed directly by your Oxford College.'
+  },
+  {
+    id: '30', name: 'Schwarzman Scholars', amount: 'Full Ride at Tsinghua', amountValue: 40000,
+    description: 'Designed to build a global community of future leaders who will serve to deepen understanding between China and the rest of the world.',
+    deadline: '2024-09-12 (Reopens April 2025)', requiredDocs: ['Leadership Essay', 'Current Affairs Essay', '3 LORs', 'Video'],
+    previousWinners: 150, acceptanceRate: 3, eligibility: 'maybe', matchPercent: 45,
+    country: 'China',
+    eligibleUniversities: ['Tsinghua University'],
+    eligibleCourses: ['Master of Global Affairs'],
+    financialBreakdown: [
+      { label: 'Tuition & Room', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Personal Stipend', amount: '$4,000', type: 'upfront' },
+      { label: 'Travel & Laptop', amount: 'Covered', type: 'upfront' }
+    ],
+    consultantSecret: 'This is the "Rhodes Scholarship of the 21st Century". They want extremely charismatic leaders. Your essays must tackle a massive global issue and explain how understanding China is the key to solving it. If your profile is just "I am good at math," you will be rejected immediately.',
+    applicationSteps: [
+      { step: 1, title: 'Submit Application', description: 'Includes a Resume, 2 Essays, 3 Letters of Rec, and a short intro video.' },
+      { step: 2, title: 'Regional Interviews', description: 'Shortlisted candidates attend a highly intense interview panel in London, Beijing, or NYC.' }
+    ],
+    documentChecklist: [
+      { name: 'Current Affairs Essay', consultantTip: 'You must analyze a complex global issue, take a strong stance, and offer a viable solution. Do not sit on the fence.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'April', event: 'Applications Open' },
+      { date: 'September', event: 'Applications Close' },
+      { date: 'Oct - Nov', event: 'Interview Panels' }
+    ],
+    maintenanceRules: ['Mandatory participation in deep-dive study tours across China.'],
+    disbursementMethod: 'Provided directly by Schwarzman College.'
+  },
+  {
+    id: '31', name: 'Australian Government RTP', amount: 'AUD 32,192/yr', amountValue: 32000,
+    description: 'Research Training Program provides block grants to higher education providers to support both domestic and overseas students undertaking Research Doctorate and Research Masters degrees.',
+    deadline: '2025-08-31 (Varies by Univ)', requiredDocs: ['Research Proposal', 'Supervisor Acceptance', 'Publications'],
+    previousWinners: 1000, acceptanceRate: 15, eligibility: 'eligible', matchPercent: 88,
+    country: 'Australia',
+    eligibleUniversities: ['Group of Eight (Go8)', 'All Australian Universities'],
+    eligibleCourses: ['Research Masters', 'PhDs'],
+    financialBreakdown: [
+      { label: 'Base Stipend', amount: 'AUD 32,192/yr', type: 'monthly' },
+      { label: 'Tuition Fee Offset', amount: 'Full Waiver', type: 'waiver' },
+      { label: 'OSHC Allowance', amount: 'Covered', type: 'upfront' }
+    ],
+    consultantSecret: 'To win an RTP as an international student, having an Australian supervisor explicitly "champion" your application is the absolute key. If they want you in their lab, they will push the university committee to allocate an RTP slot to you. Prior publications (even one) boost your score by 50%.',
+    applicationSteps: [
+      { step: 1, title: 'Find a Supervisor', description: 'Reach out to Australian academics with a customized research pitch.' },
+      { step: 2, title: 'Expression of Interest (EOI)', description: 'Many unis require you to pass an EOI phase before formally applying.' },
+      { step: 3, title: 'Formal Application', description: 'Apply for admission and the RTP scholarship simultaneously.' }
+    ],
+    documentChecklist: [
+      { name: 'Evidence of Publications', consultantTip: 'Include DOIs of any published papers, even if you are just a co-author.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'July - August', event: 'Main Scholarship Round for International Students' },
+      { date: 'October', event: 'Offers Released' }
+    ],
+    maintenanceRules: ['Must pass annual progress reviews.'],
+    disbursementMethod: 'Fortnightly payments to an Australian bank account.'
+  },
+  {
+    id: '32', name: 'Holland Scholarship (NL Scholarship)', amount: '€5,000', amountValue: 5000,
+    description: 'Financed by the Dutch Ministry of Education for international students from outside the EEA who want to do their bachelor\'s or master\'s in the Netherlands.',
+    deadline: '2025-02-01 / 2025-05-01', requiredDocs: ['University Application', 'Motivation Letter'],
+    previousWinners: 800, acceptanceRate: 40, eligibility: 'eligible', matchPercent: 95,
+    country: 'Netherlands',
+    eligibleUniversities: ['TU Delft', 'University of Amsterdam', 'Erasmus University', 'Leiden University', 'Utrecht University'],
+    eligibleCourses: ['All Bachelors', 'All Masters'],
+    financialBreakdown: [
+      { label: 'One-time Grant', amount: '€5,000', type: 'upfront' }
+    ],
+    consultantSecret: 'This is NOT a full-ride scholarship, but it is one of the easiest "top-up" grants to win if you have decent grades. The secret is that you can stack this with university-specific scholarships (like the Amsterdam Merit Scholarship) to effectively create your own full ride.',
+    applicationSteps: [
+      { step: 1, title: 'Check University Participation', description: 'Not every Dutch university participates. Verify on StudyInNL.org.' },
+      { step: 2, title: 'Apply to University', description: 'Submit your regular degree application via Studielink.' },
+      { step: 3, title: 'Apply for Scholarship', description: 'Follow your specific university\'s internal procedure for the NL Scholarship.' }
+    ],
+    documentChecklist: [
+      { name: 'Motivation Letter', consultantTip: 'Highlight why the Dutch approach to education (Problem-Based Learning) fits your style.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'February 1', event: 'Early Deadline' },
+      { date: 'May 1', event: 'Late Deadline' },
+      { date: 'June', event: 'Decisions' }
+    ],
+    maintenanceRules: ['None. It is a one-time payment for your first year.'],
+    disbursementMethod: 'Paid into your Dutch bank account after you arrive and open one.'
+  },
+  {
+    id: '33', name: 'GOI-IES (Government of Ireland)', amount: '€10,000 + Full Tuition', amountValue: 25000,
+    description: 'Prestigious national scholarship to study for one year in Ireland at Bachelor, Master, or PhD level.',
+    deadline: '2025-03-13', requiredDocs: ['University Offer', '2 Reference Letters', 'Personal Statement'],
+    previousWinners: 60, acceptanceRate: 5, eligibility: 'eligible', matchPercent: 80,
+    country: 'Ireland',
+    eligibleUniversities: ['Trinity College Dublin', 'UCD', 'University of Galway', 'UCC'],
+    eligibleCourses: ['All 1-Year Masters', 'Final Year of Bachelor', '1 Year of PhD'],
+    financialBreakdown: [
+      { label: 'Living Stipend', amount: '€10,000', type: 'upfront' },
+      { label: 'Tuition Fee', amount: 'Full Waiver for 1 Year', type: 'waiver' }
+    ],
+    consultantSecret: 'You MUST have an offer (conditional or unconditional) from an Irish university before applying. The judging panel deeply cares about your "Extracurricular" profile. You need to prove how you will act as a cultural ambassador connecting Ireland to your home country. This is almost more important than your GPA.',
+    applicationSteps: [
+      { step: 1, title: 'Secure an Offer', description: 'Apply to an Irish university early (Nov-Jan) to get your offer letter.' },
+      { step: 2, title: 'Submit HEA Portal Application', description: 'Fill out the Higher Education Authority online application.' }
+    ],
+    documentChecklist: [
+      { name: 'Personal Statement', consultantTip: 'Must dedicate a significant portion to explaining how you will promote links with Ireland post-graduation.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'December', event: 'Call Opens' },
+      { date: 'March 13', event: 'Application Deadline' },
+      { date: 'June', event: 'Results Announced' }
+    ],
+    maintenanceRules: ['Must act as an International Ambassador for Ireland.'],
+    disbursementMethod: '€10,000 paid directly to you through the Higher Education Institution in two installments.'
+  }
+
+,
+
+  {
+    id: '34', name: 'Rhodes Scholarship', amount: 'Full Ride to Oxford', amountValue: 70000,
+    description: 'The oldest and perhaps most prestigious international scholarship program in the world, enabling outstanding young people from around the world to study at the University of Oxford.',
+    deadline: '2024-08-01 (Varies by region)', requiredDocs: ['Personal Statement', 'Academic Statement', '5-8 LORs', 'CV'],
+    previousWinners: 100, acceptanceRate: 0.7, eligibility: 'not-eligible', matchPercent: 5,
+    country: 'UK',
+    eligibleUniversities: ['University of Oxford'],
+    eligibleCourses: ['Any full-time postgraduate degree at Oxford'],
+    financialBreakdown: [
+      { label: 'Living Stipend', amount: '£19,092/yr', type: 'monthly' },
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Flights & Visa', amount: 'Covered', type: 'upfront' }
+    ],
+    consultantSecret: 'Rhodes requires 5 to 8 letters of recommendation. Let that sink in. Your academic brilliance is assumed. They are strictly looking for "truth, courage, devotion to duty, sympathy for and protection of the weak." You must have a demonstrable track record of fighting for a cause.',
+    applicationSteps: [
+      { step: 1, title: 'Check Constituency', description: 'You must apply through your specific country\'s Rhodes constituency (e.g., Rhodes India, Rhodes USA).' },
+      { step: 2, title: 'Institutional Endorsement', description: 'Your undergraduate university must officially endorse you.' },
+      { step: 3, title: 'Final Interview', description: 'An infamous dinner/cocktail party followed by a gruelling panel interview the next day.' }
+    ],
+    documentChecklist: [
+      { name: 'Personal Statement (1000 words)', consultantTip: 'You must write this entirely on your own without editing help from anyone else. It must weave your academic goals with your moral compass.', isMandatory: true },
+      { name: 'Academic Statement of Study', consultantTip: 'Details exactly why Oxford is the ONLY place you can achieve your academic goals.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'June', event: 'Applications Open' },
+      { date: 'August - October', event: 'Constituency Deadlines' },
+      { date: 'November', event: 'Final Interviews' }
+    ],
+    maintenanceRules: ['Must remain in good academic and disciplinary standing at Oxford.'],
+    disbursementMethod: 'Managed by the Rhodes Trust.'
+  },
+  {
+    id: '35', name: 'ETH Zurich Excellence Scholarship', amount: 'CHF 12,000/semester', amountValue: 25000,
+    description: 'Supports outstanding students who wish to pursue a Master\'s degree at ETH Zurich.',
+    deadline: '2024-12-15', requiredDocs: ['Pre-Proposal for Master Thesis', '2 LORs', 'Outstanding Transcript'],
+    previousWinners: 60, acceptanceRate: 2, eligibility: 'maybe', matchPercent: 35,
+    country: 'Switzerland',
+    eligibleUniversities: ['ETH Zurich'],
+    eligibleCourses: ['All Masters at ETH Zurich'],
+    financialBreakdown: [
+      { label: 'Living & Study Grant', amount: 'CHF 12,000/semester', type: 'monthly' },
+      { label: 'Tuition Fee', amount: 'Full Waiver', type: 'waiver' }
+    ],
+    consultantSecret: 'ETH Zurich is ruthlessly academic. The ESOP requires you to submit a "Pre-Proposal for your Master\'s Thesis" BEFORE you even start the degree. You must pitch a novel research idea that aligns perfectly with a specific ETH lab.',
+    applicationSteps: [
+      { step: 1, title: 'Apply to ETH Master', description: 'Submit your regular master\'s application via eApply.' },
+      { step: 2, title: 'Submit ESOP Documents', description: 'Upload the scholarship application form and your thesis pre-proposal.' }
+    ],
+    documentChecklist: [
+      { name: 'Master Thesis Pre-Proposal', consultantTip: 'Must be highly technical. Use LaTeX, cite recent papers from ETH professors, and propose a viable methodology.', isMandatory: true },
+      { name: 'Top 10% Proof', consultantTip: 'You must have a Bachelor\'s grade placing you in the top 10% of your class.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'November', event: 'Application Opens' },
+      { date: 'December 15', event: 'Application Deadline' },
+      { date: 'March', event: 'Decisions Communicated' }
+    ],
+    maintenanceRules: ['Must remain in the top tier of students during the Master\'s program.'],
+    disbursementMethod: 'Paid per semester directly to your Swiss bank account.'
+  },
+  {
+    id: '36', name: 'Danish Government Scholarships', amount: 'Full Tuition + Stipend', amountValue: 22000,
+    description: 'For highly qualified non-EU/EEA students to study Master\'s degrees at Danish universities.',
+    deadline: '2025-01-15 / 2025-09-01 (Varies)', requiredDocs: ['University Application', 'High GPA'],
+    previousWinners: 200, acceptanceRate: 15, eligibility: 'eligible', matchPercent: 85,
+    country: 'Denmark',
+    eligibleUniversities: ['University of Copenhagen', 'Aarhus University', 'DTU', 'Aalborg University'],
+    eligibleCourses: ['Engineering', 'IT', 'Life Sciences', 'Business'],
+    financialBreakdown: [
+      { label: 'Tuition Waiver', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Living Grant', amount: 'DKK 6,000 - 8,000/mo (Varies by Uni)', type: 'monthly' }
+    ],
+    consultantSecret: 'You do not apply for this scholarship directly! Every single non-EU applicant who applies for a Master\'s degree in Denmark is automatically considered. The university selects the absolute best applicants and offers them the scholarship alongside their admission letter.',
+    applicationSteps: [
+      { step: 1, title: 'Apply for Admission', description: 'Apply early via the Danish national admissions portal or university portals.' },
+      { step: 2, title: 'Wait for Evaluation', description: 'The admissions committee ranks all non-EU applicants based purely on academic merit.' }
+    ],
+    documentChecklist: [
+      { name: 'Flawless Academic Transcript', consultantTip: 'Since there is no separate essay or interview, your GPA and the prestige of your undergraduate university are the ONLY things that matter.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'January', event: 'Deadline for Autumn Intake' },
+      { date: 'March - April', event: 'Scholarship Offers Released' }
+    ],
+    maintenanceRules: ['Must pass all 30 ECTS credits each semester.'],
+    disbursementMethod: 'Living grant paid monthly via a Danish NemKonto.'
+  },
+  {
+    id: '37', name: 'Boustany Foundation MBA Scholarship', amount: '$102,200', amountValue: 102200,
+    description: 'Granted once every two years for an outstanding student to attend the Harvard Business School MBA.',
+    deadline: '2025-05-31', requiredDocs: ['Harvard Admission Offer', 'CV', 'Photo', 'GMAT Score'],
+    previousWinners: 1, acceptanceRate: 0.1, eligibility: 'not-eligible', matchPercent: 2,
+    country: 'USA',
+    eligibleUniversities: ['Harvard University (HBS)'],
+    eligibleCourses: ['MBA'],
+    financialBreakdown: [
+      { label: 'Tuition Grant', amount: '$102,200 ($51,100/yr)', type: 'upfront' },
+      { label: 'Travel & Accommodation', amount: 'Covered for Internship', type: 'upfront' }
+    ],
+    consultantSecret: 'You MUST secure admission to the Harvard MBA first. The Boustany Foundation looks for individuals who want to make a profound impact on humanity, not just make money on Wall Street. The catch? You must complete a 2-month unpaid internship with the Foundation in Monaco.',
+    applicationSteps: [
+      { step: 1, title: 'Get into Harvard Business School', description: 'Apply in Round 1 or Round 2 and secure an offer of admission.' },
+      { step: 2, title: 'Send Dossier to Boustany', description: 'Email your CV, HBS acceptance letter, and GMAT scores to the Foundation.' },
+      { step: 3, title: 'Foundation Interview', description: 'Finalists are invited to an interview with the Foundation board.' }
+    ],
+    documentChecklist: [
+      { name: 'HBS Admission Letter', consultantTip: 'Cannot apply without it.', isMandatory: true },
+      { name: 'GMAT Score', consultantTip: 'Usually expecting 740+ for serious consideration.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'Sep / Jan', event: 'HBS Admission Rounds' },
+      { date: 'May 31', event: 'Scholarship Deadline' },
+      { date: 'June', event: 'Interview and Selection' }
+    ],
+    maintenanceRules: ['Must complete a 2-month unpaid internship with the Foundation.'],
+    disbursementMethod: 'Paid directly to Harvard University.'
+  },
+  {
+    id: '38', name: 'VLIR-UOS Scholarship Program', amount: 'Full Tuition + €1,400/mo', amountValue: 25000,
+    description: 'Belgian government scholarship for students from 29 eligible countries in Africa, Asia, and Latin America to pursue training or Master\'s programs in Flanders.',
+    deadline: '2025-02-01 (Varies by Course)', requiredDocs: ['Motivation', 'Proof of Citizenship', 'Professional Exp'],
+    previousWinners: 130, acceptanceRate: 10, eligibility: 'eligible', matchPercent: 88,
+    country: 'Belgium',
+    eligibleUniversities: ['KU Leuven', 'Ghent University', 'University of Antwerp', 'VUB', 'Hasselt University'],
+    eligibleCourses: ['Water Resources', 'Rural Development', 'Epidemiology', 'Marine Science'],
+    financialBreakdown: [
+      { label: 'Living Allowance', amount: '€1,400/mo', type: 'monthly' },
+      { label: 'Tuition Fee', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Flights & Insurance', amount: 'Fully Covered', type: 'upfront' }
+    ],
+    consultantSecret: 'This scholarship is strictly for DEVELOPMENT impact. If you apply for a standard Data Science degree to get a job at Google, you will be rejected. You must apply for the specific "ICP" (International Course Programmes) that solve global south challenges, like Water Management or Epidemiology.',
+    applicationSteps: [
+      { step: 1, title: 'Check Eligible Master Programmes (ICPs)', description: 'Find the list of 15 approved ICP master\'s degrees on the VLIR-UOS website.' },
+      { step: 2, title: 'Apply via University', description: 'Apply to the specific Belgian university for the ICP course. Explicitly state you are applying for VLIR-UOS.' },
+      { step: 3, title: 'University Selection', description: 'The university selects the top candidates and forwards them to VLIR-UOS for final approval.' }
+    ],
+    documentChecklist: [
+      { name: 'Professional Experience Evidence', consultantTip: 'Preference is given to candidates employed in academic, government, or NGO sectors in their home country.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'October', event: 'Applications Open at Universities' },
+      { date: 'Feb - March', event: 'University Deadlines' },
+      { date: 'June', event: 'Final Selection by VLIR-UOS' }
+    ],
+    maintenanceRules: ['Must return to home country and implement development projects.'],
+    disbursementMethod: 'Paid monthly by the host university.'
+  }
+
+,
+
+  {
+    id: '39', name: 'Marshall Scholarship', amount: 'Full Ride + Living Expenses', amountValue: 50000,
+    description: 'Highly competitive scholarship for young Americans of high ability to study for a degree in the United Kingdom.',
+    deadline: '2024-09-24', requiredDocs: ['University Endorsement', '4 LORs', 'Personal Statement'],
+    previousWinners: 50, acceptanceRate: 3, eligibility: 'maybe', matchPercent: 20,
+    country: 'UK',
+    eligibleUniversities: ['All UK Universities'],
+    eligibleCourses: ['All Masters', 'All PhDs'],
+    financialBreakdown: [
+      { label: 'Living Stipend', amount: '£1,136/mo', type: 'monthly' },
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Travel & Books', amount: 'Covered', type: 'upfront' }
+    ],
+    consultantSecret: 'Unlike Rhodes which focuses on Oxford, Marshall lets you choose any UK university. The secret is "Ambassadorial Potential." You must explicitly outline how you will strengthen the special relationship between the US and the UK throughout your career. If your essay reads like a purely academic pursuit, you will lose to someone who pitches a diplomatic or cultural vision.',
+    applicationSteps: [
+      { step: 1, title: 'Institutional Endorsement', description: 'You cannot apply directly. Your US university must endorse you through a highly selective internal process.' },
+      { step: 2, title: 'Submit Application', description: 'Includes a personal statement and a specific essay on your proposed academic programme in the UK.' },
+      { step: 3, title: 'Regional Interviews', description: 'Shortlisted candidates face a grueling 30-minute interview with a panel of experts.' }
+    ],
+    documentChecklist: [
+      { name: 'Four Letters of Recommendation', consultantTip: 'Two must be academic. At least one must specifically address your leadership and ambassadorial potential.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'Late Spring', event: 'Internal University Deadlines' },
+      { date: 'September', event: 'National Deadline' },
+      { date: 'November', event: 'Interviews' }
+    ],
+    maintenanceRules: ['Maintain academic excellence.'],
+    disbursementMethod: 'Administered by the Marshall Aid Commemoration Commission.'
+  },
+  {
+    id: '40', name: 'ADB-JSP Scholarship', amount: 'Full Ride + Health', amountValue: 35000,
+    description: 'Asian Development Bank - Japan Scholarship Program provides full scholarships for citizens of ADB\'s developing member countries.',
+    deadline: '2025-03-31 (Varies by Univ)', requiredDocs: ['Income Certificate', 'Work Experience Proof', 'Employer Endorsement'],
+    previousWinners: 140, acceptanceRate: 10, eligibility: 'eligible', matchPercent: 88,
+    country: 'Japan',
+    eligibleUniversities: ['University of Tokyo', 'Kyoto University', 'Keio University', 'Asian Institute of Technology (Thailand)'],
+    eligibleCourses: ['Economics', 'Management', 'Science & Tech', 'Environment'],
+    financialBreakdown: [
+      { label: 'Living Stipend', amount: '¥144,000/mo', type: 'monthly' },
+      { label: 'Tuition Fee', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Book Allowance', amount: 'Covered', type: 'upfront' }
+    ],
+    consultantSecret: 'The ADB-JSP requires at least 2 years of full-time professional work experience. More importantly, your income must be low, and you MUST secure a "Return to Employment" letter from your current employer stating they will re-hire you after your studies to contribute to your home country\'s development.',
+    applicationSteps: [
+      { step: 1, title: 'Apply to Partner Institution', description: 'Apply directly to the university and request consideration for the ADB-JSP.' },
+      { step: 2, title: 'Submit ADB-JSP Information Sheet', description: 'Submit the separate ADB form alongside your university application.' },
+      { step: 3, title: 'University Nomination', description: 'The university evaluates your application and sends a shortlist to the ADB for final approval.' }
+    ],
+    documentChecklist: [
+      { name: 'Income Tax Return', consultantTip: 'Must prove financial need. Both your income and your family\'s income will be scrutinized.', isMandatory: true },
+      { name: 'Employer Endorsement', consultantTip: 'Crucial document proving you will return to your home country to implement what you learned.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'Varies by Uni', event: 'Apply 6 Months Before Intake' },
+      { date: 'Varies', event: 'ADB Reviews Nominations' }
+    ],
+    maintenanceRules: ['Must return to your home country for at least 2 years after completion.'],
+    disbursementMethod: 'Managed by the host university.'
+  },
+  {
+    id: '41', name: 'Rotary Peace Fellowship', amount: 'Fully Funded (Tuition, Room & Board)', amountValue: 40000,
+    description: 'For leaders with work experience in peace and development. Fellows earn either a master’s degree or a certificate in peace and conflict studies.',
+    deadline: '2025-05-15', requiredDocs: ['Rotary Club Endorsement', 'Resume', 'Essays'],
+    previousWinners: 130, acceptanceRate: 5, eligibility: 'maybe', matchPercent: 50,
+    country: 'Global (Multiple)',
+    eligibleUniversities: ['Duke (USA)', 'ICU (Japan)', 'Uppsala (Sweden)', 'University of Bradford (UK)', 'University of Queensland (Australia)'],
+    eligibleCourses: ['Peace and Conflict Studies', 'International Development', 'Public Policy'],
+    financialBreakdown: [
+      { label: 'Room & Board', amount: 'Fully Covered', type: 'upfront' },
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Applied Field Experience', amount: 'Funded Internship', type: 'upfront' }
+    ],
+    consultantSecret: 'You cannot just apply online. You MUST be endorsed by your local Rotary Club. This means you need to start networking with Rotarians in your city months in advance. Attend their meetings, present your vision for peace, and secure their nomination. Without a strong district endorsement, the global committee won\'t even read your file.',
+    applicationSteps: [
+      { step: 1, title: 'Connect with a Local Rotary Club', description: 'Find a club in your area and ask them to sponsor your application.' },
+      { step: 2, title: 'Submit Application', description: 'Submit the online application to the Rotary Foundation by May 15.' },
+      { step: 3, title: 'District Interview', description: 'Interview with your local Rotary district for endorsement.' }
+    ],
+    documentChecklist: [
+      { name: 'Professional Experience Proof', consultantTip: 'Requires 3 years of related work experience for the Master\'s program, and 5 years for the certificate program.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'February', event: 'Application Opens' },
+      { date: 'May 15', event: 'Application Deadline' },
+      { date: 'November', event: 'Results Announced' }
+    ],
+    maintenanceRules: ['Must complete an applied field experience (internship) during the program.'],
+    disbursementMethod: 'Administered by the Rotary Foundation and the host Rotary Peace Center.'
+  },
+  {
+    id: '42', name: 'KTH Scholarship', amount: 'Full Tuition Waiver', amountValue: 30000,
+    description: 'Covers the full tuition fee for a one or two-year master\'s programme at KTH Royal Institute of Technology.',
+    deadline: '2025-01-15', requiredDocs: ['University Admissions Application', 'High GPA'],
+    previousWinners: 30, acceptanceRate: 10, eligibility: 'eligible', matchPercent: 90,
+    country: 'Sweden',
+    eligibleUniversities: ['KTH Royal Institute of Technology'],
+    eligibleCourses: ['Engineering', 'Computer Science', 'Architecture', 'Biotechnology'],
+    financialBreakdown: [
+      { label: 'Tuition Fee', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Living Stipend', amount: 'None', type: 'upfront' }
+    ],
+    consultantSecret: 'Unlike the Swedish Institute (SISGP) scholarship, the KTH Scholarship does NOT cover living expenses. However, it is purely merit-based. If your university ranking is very high (e.g., top 5% of your class at a globally recognized university), you have a massive advantage. There is no interview or separate essay.',
+    applicationSteps: [
+      { step: 1, title: 'Apply to KTH', description: 'Apply via UniversityAdmissions.se and rank KTH as your first priority.' },
+      { step: 2, title: 'Apply for Scholarship', description: 'Submit the separate scholarship application on the KTH website.' }
+    ],
+    documentChecklist: [
+      { name: 'Academic Transcript', consultantTip: 'Your GPA is the primary deciding factor. Make sure your university\'s grading scale is clearly explained.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'December', event: 'Scholarship Application Opens' },
+      { date: 'January 15', event: 'Scholarship Application Closes' },
+      { date: 'April', event: 'Results Announced' }
+    ],
+    maintenanceRules: ['Must pass your courses to keep the tuition waiver for the second year.'],
+    disbursementMethod: 'Direct deduction from the tuition fee invoice.'
+  },
+  {
+    id: '43', name: 'Pierre Elliott Trudeau Foundation Scholarship', amount: 'CAD 40,000/yr', amountValue: 40000,
+    description: 'For outstanding doctoral candidates in the humanities and social sciences who are committed to solving issues of critical importance to Canada and the world.',
+    deadline: '2024-12-01', requiredDocs: ['Research Proposal', '3 LORs', 'Leadership Essay'],
+    previousWinners: 15, acceptanceRate: 1, eligibility: 'not-eligible', matchPercent: 5,
+    country: 'Canada',
+    eligibleUniversities: ['All Canadian Universities'],
+    eligibleCourses: ['Humanities', 'Social Sciences (PhD only)'],
+    financialBreakdown: [
+      { label: 'Annual Stipend', amount: 'CAD 40,000/yr (for 3 years)', type: 'monthly' },
+      { label: 'Research/Travel Allowance', amount: 'CAD 20,000/yr', type: 'upfront' }
+    ],
+    consultantSecret: 'This is intensely focused on "Public Intellectuals." If your PhD research is purely theoretical and will only ever be read by 5 other academics, you will fail. You must prove how your research will influence public policy, media, or community action in Canada and globally.',
+    applicationSteps: [
+      { step: 1, title: 'Apply Directly', description: 'Apply directly to the Foundation. You do not need university nomination initially.' },
+      { step: 2, title: 'Group Interview', description: 'Shortlisted candidates attend a unique group interview where they must collaborate with other applicants to solve a problem.' },
+      { step: 3, title: 'Individual Interview', description: 'Final panel interview with prominent Canadian leaders.' }
+    ],
+    documentChecklist: [
+      { name: 'Leadership & Civic Engagement Essay', consultantTip: 'Focus on how you translate complex academic ideas into actionable change in your community.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'September', event: 'Application Opens' },
+      { date: 'December', event: 'Application Closes' },
+      { date: 'February', event: 'Interviews' },
+      { date: 'May', event: 'Scholars Announced' }
+    ],
+    maintenanceRules: ['Must actively participate in the Foundation\'s leadership program and events.'],
+    disbursementMethod: 'Administered by the university.'
+  }
+
+,
+  {
+    id: 'ersu-sicily', name: 'ERSU Sicily Scholarship', amount: 'Up to €6,500/yr', amountValue: 6500,
+    description: 'Regional scholarship for students studying in Sicily (Univ of Catania, Univ of Palermo, etc). Based strictly on financial need (ISEE).',
+    deadline: '2025-08-10 (Expected)', requiredDocs: ['ISEE Parificato', 'Legalized Income', 'Codice Fiscale'],
+    previousWinners: 3200, acceptanceRate: 70, eligibility: 'eligible', matchPercent: 85,
+    country: 'Italy',
+    eligibleUniversities: ['University of Catania', 'University of Palermo', 'University of Messina'],
+    eligibleCourses: ['All Masters', 'All Bachelors', 'Engineering', 'Humanities', 'Medicine'],
+    financialBreakdown: [
+      { label: 'Cash Stipend (Non-Resident)', amount: '€3,000 - €3,500/yr', type: 'upfront' },
+      { label: 'Accommodation', amount: 'Free Dorm Room', type: 'waiver' },
+      { label: 'Canteen Meals', amount: 'Free Daily Meals', type: 'waiver' },
+      { label: 'Tuition Fee Waiver', amount: 'Full Exemption', type: 'waiver' }
+    ],
+    consultantSecret: 'ERSU is very generous but the housing assignment can be slow. Apply as early as July with your ISEE Parificato. If you miss out on a dorm room, you MUST submit a formally registered rental contract (Contratto di Locazione Registrato) by late November to receive the full "Off-site" cash value. Otherwise, you get downgraded to commuter status.',
+    applicationSteps: [
+      { step: 1, title: 'Consular Legalization (Jan-May)', description: 'Legalize your family income and property documents at the Italian Embassy in your home country.' },
+      { step: 2, title: 'Obtain ISEE Parificato (July)', description: 'Calculate your ISEE Parificato through an affiliated CAF in Italy. Your ISEE must be below €24,000 for maximum benefits.' },
+      { step: 3, title: 'ERSU Online Portal (August)', description: 'Submit your application on the ERSU portal for your specific city (e.g., ERSU Catania or ERSU Palermo).' },
+      { step: 4, title: 'Upload Rental Contract (November)', description: 'If you did not get a dorm, upload your registered rental contract to get the non-resident cash grant.' }
+    ],
+    documentChecklist: [{ name: 'Passport & Italian Tax Code (Codice Fiscale)', consultantTip: 'You must get your official Codice Fiscale from the Italian Embassy during your visa process or via the Agenzia delle Entrate.', isMandatory: true },{ name: 'Family Composition Certificate', consultantTip: 'Official government document listing all members living in your household as of Dec 31st of the previous calendar year.', isMandatory: true },{ name: 'Income Certificate (Gross Income)', consultantTip: 'Italian law requires the income of the ENTIRE family unit (both parents). If only your father works, you must submit his ITRs/salary slips AND an official government Unemployment/Zero-Income Certificate for your mother. If parents are legally divorced/separated, you only need the documents of the parent you live with (must provide divorce decree).', isMandatory: true },{ name: 'Property/Real Estate Certificate (in Square Meters)', consultantTip: 'Official document proving the ownership of any houses/land. It MUST explicitly state the area in square meters. If your family rents, provide the rental agreement. If your family owns NOTHING, you must provide a \'Certificate of Non-Ownership\' from your local municipality.', isMandatory: true },{ name: 'Bank Balance & Statement (as of Dec 31st)', consultantTip: 'A bank letter stating the exact balance as of Dec 31st for accounts held by the parents in the family unit. If a parent has no bank account, a formal declaration may be needed.', isMandatory: true },{ name: 'Translation & Legalization (CRITICAL)', consultantTip: 'ALL the above documents MUST be translated into Italian by a sworn translator AND legalized (Apostille) by the Ministry of Foreign Affairs or the Italian Embassy. Unlegalized documents will be instantly rejected.', isMandatory: true },{ name: 'Registered Rental Contract in Italy (Contratto di Locazione)', consultantTip: 'If you do not get a university dorm, you MUST provide a registered rental contract in your university\'s region by Nov/Dec to receive the \'Away-from-home\' (Non-Resident) cash stipend. Airbnbs do not count.', isMandatory: false }],
+    timeline: [
+      { date: 'July', event: 'ERSU Call for Applications opens' },
+      { date: 'August 10', event: 'Application Deadline' },
+      { date: 'October', event: 'Provisional Rankings' },
+      { date: 'Late December', event: 'First Cash Installment Paid' }
+    ],
+    maintenanceRules: [
+      'Year 1: Must acquire at least 20 ECTS credits by August 10th of your first year.',
+      'If you fail to get 20 credits, the scholarship is revoked and you must repay the cash.'
+    ],
+    disbursementMethod: 'Bank transfer to an Italian IBAN (e.g., Intesa Sanpaolo, Unicredit).'
+  }
+,
+  {
+    id: 'dsu-lombardia', name: 'DSU Lombardia Scholarship', amount: 'Up to €7,655/yr', amountValue: 7655,
+    description: 'Regional scholarship for students in Lombardy (Politecnico di Milano, UniMi, Bocconi). Covers tuition, accommodation, meals, and cash stipend.',
+    deadline: '2025-08-20 (Expected)', requiredDocs: ['ISEE Parificato', 'Legalized Income', 'Codice Fiscale'],
+    previousWinners: 8000, acceptanceRate: 80, eligibility: 'eligible', matchPercent: 88,
+    country: 'Italy',
+    eligibleUniversities: ['Politecnico di Milano', 'University of Milan', 'Bocconi University', 'University of Pavia'],
+    eligibleCourses: ['All Masters', 'All Bachelors', 'Engineering', 'Architecture', 'Business'],
+    financialBreakdown: [
+      { label: 'Cash Stipend (Non-Resident)', amount: '€3,355/yr', type: 'upfront' },
+      { label: 'Accommodation Value', amount: '€3,000/yr', type: 'waiver' },
+      { label: 'Canteen Meals', amount: '€1,300/yr', type: 'waiver' }
+    ],
+    consultantSecret: 'Lombardy is notorious for having "Idoneo non beneficiario" (Eligible but not beneficiary) statuses in the first few months. You will get free tuition and meals immediately, but you might wait until spring to receive the cash if regional funds are low. You MUST have personal funds to survive the first 3-4 months in Milan (which is expensive!).',
+    applicationSteps: [
+      { step: 1, title: 'Consular Legalization', description: 'Legalize all family financial documents by June/July.' },
+      { step: 2, title: 'Obtain ISEE Parificato', description: 'Use a CAF in Milan (e.g., CAF CISL) to get your ISEE Parificato under €26,306.' },
+      { step: 3, title: 'Apply on University Portal', description: 'DSU Lombardia is applied for directly through your university\'s specific portal (e.g., PoliMi Online Services).' }
+    ],
+    documentChecklist: [{ name: 'Passport & Italian Tax Code (Codice Fiscale)', consultantTip: 'You must get your official Codice Fiscale from the Italian Embassy during your visa process or via the Agenzia delle Entrate.', isMandatory: true },{ name: 'Family Composition Certificate', consultantTip: 'Official government document listing all members living in your household as of Dec 31st of the previous calendar year.', isMandatory: true },{ name: 'Income Certificate (Gross Income)', consultantTip: 'Italian law requires the income of the ENTIRE family unit (both parents). If only your father works, you must submit his ITRs/salary slips AND an official government Unemployment/Zero-Income Certificate for your mother. If parents are legally divorced/separated, you only need the documents of the parent you live with (must provide divorce decree).', isMandatory: true },{ name: 'Property/Real Estate Certificate (in Square Meters)', consultantTip: 'Official document proving the ownership of any houses/land. It MUST explicitly state the area in square meters. If your family rents, provide the rental agreement. If your family owns NOTHING, you must provide a \'Certificate of Non-Ownership\' from your local municipality.', isMandatory: true },{ name: 'Bank Balance & Statement (as of Dec 31st)', consultantTip: 'A bank letter stating the exact balance as of Dec 31st for accounts held by the parents in the family unit. If a parent has no bank account, a formal declaration may be needed.', isMandatory: true },{ name: 'Translation & Legalization (CRITICAL)', consultantTip: 'ALL the above documents MUST be translated into Italian by a sworn translator AND legalized (Apostille) by the Ministry of Foreign Affairs or the Italian Embassy. Unlegalized documents will be instantly rejected.', isMandatory: true },{ name: 'Registered Rental Contract in Italy (Contratto di Locazione)', consultantTip: 'If you do not get a university dorm, you MUST provide a registered rental contract in your university\'s region by Nov/Dec to receive the \'Away-from-home\' (Non-Resident) cash stipend. Airbnbs do not count.', isMandatory: false }],
+    timeline: [
+      { date: 'July', event: 'Application opens via University Portal' },
+      { date: 'August 20', event: 'Deadline for application' },
+      { date: 'October', event: 'Provisional rankings published' },
+      { date: 'December', event: 'First installment paid to beneficiaries' }
+    ],
+    maintenanceRules: [
+      'Year 1: 20 ECTS by August 10th.',
+      'Bonus credits (5 in Year 1, 12 in Year 2, 15 in Year 3) can be used to meet the threshold.'
+    ],
+    disbursementMethod: 'Direct bank transfer to an Italian IBAN. Most universities provide a prepaid student card with an IBAN.'
+  },
+  {
+    id: 'goi-ies', name: 'GOI-IES (Government of Ireland)', amount: '€10,000 + Tuition Exemption', amountValue: 10000,
+    description: 'Prestigious Irish government scholarship awarded to high-caliber international students.',
+    deadline: '2025-03-15', requiredDocs: ['University Offer Letter', '2 Recommendation Letters', 'Personal Statement'],
+    previousWinners: 60, acceptanceRate: 5, eligibility: 'maybe', matchPercent: 40,
+    country: 'Ireland',
+    eligibleUniversities: ['Trinity College Dublin', 'University College Dublin (UCD)', 'University of Galway', 'UCC'],
+    eligibleCourses: ['All Masters', 'All PhDs'],
+    financialBreakdown: [
+      { label: 'Living Stipend', amount: '€10,000 for 1 year', type: 'upfront' },
+      { label: 'Tuition Fee Waiver', amount: 'Full Exemption', type: 'waiver' }
+    ],
+    consultantSecret: 'This scholarship heavily favors students who can demonstrate how they will enhance ties between Ireland and their home country. Your essays must highlight a specific Irish national interest (e.g., Ireland\'s push in Tech, MedTech, or Green Energy). You must already have a conditional or unconditional offer from an Irish university to apply.',
+    applicationSteps: [
+      { step: 1, title: 'Secure Admission', description: 'Apply early to Irish universities (Oct-Dec) to get your offer letter by February.' },
+      { step: 2, title: 'Prepare GOI-IES Application', description: 'Draft 3 essays focusing on academic excellence, societal impact, and Ireland-Home country relations.' },
+      { step: 3, title: 'Submit via HEA Portal', description: 'Submit the application online through the Higher Education Authority portal.' }
+    ],
+    documentChecklist: [{ name: 'Offer Letter from an Eligible Irish Higher Education Institution', consultantTip: 'You CANNOT apply without this. You must already have a conditional or unconditional offer letter for a Master\'s or PhD.', isMandatory: true },{ name: 'Two Reference Letters', consultantTip: 'Must attest to your academic excellence, leadership, and potential to be an ambassador for Ireland.', isMandatory: true },{ name: 'Personal Statement (3 Sections)', consultantTip: 'Must cover: 1. Academic/Professional Excellence. 2. How you will be an ambassador for Ireland. 3. How the scholarship aligns with your long-term goals and Ireland\'s strategic interests.', isMandatory: true },{ name: 'Academic Transcripts', consultantTip: 'Demonstrating a strong GPA.', isMandatory: true }],
+    timeline: [
+      { date: 'January', event: 'Call opens' },
+      { date: 'March 15', event: 'Application deadline' },
+      { date: 'June', event: 'Results announced' }
+    ],
+    maintenanceRules: [
+      'Maintain excellent academic standing during the 1-year master\'s program.'
+    ],
+    disbursementMethod: 'Managed by your host Irish university. Usually paid in two €5,000 installments.'
+  },
+  {
+    id: 'alise-liguria', name: 'ALiSEO Scholarship (Liguria)', amount: 'Up to €6,656/yr', amountValue: 6656,
+    description: 'Regional scholarship for the University of Genoa (UNIGE) and institutions in the Liguria region.',
+    deadline: '2025-08-31', requiredDocs: ['ISEE Parificato', 'Legalized Income', 'Codice Fiscale'],
+    previousWinners: 1500, acceptanceRate: 80, eligibility: 'eligible', matchPercent: 82,
+    country: 'Italy',
+    eligibleUniversities: ['University of Genoa'],
+    eligibleCourses: ['All Masters', 'All Bachelors', 'Marine Engineering', 'Robotics', 'Architecture'],
+    financialBreakdown: [
+      { label: 'Cash Stipend (Non-Resident)', amount: '€6,656/yr', type: 'upfront' },
+      { label: 'Free Meals', amount: 'One free meal per day', type: 'waiver' },
+      { label: 'Tuition Waiver', amount: 'Full Exemption', type: 'waiver' }
+    ],
+    consultantSecret: 'Genoa is famous for Robotics and Marine Engineering. ALiSEO is incredibly reliable compared to southern Italy; they rarely run out of funds. However, their CAF verification is notoriously slow. You MUST apply for the ISEE Parificato the exact day you arrive in Genoa.',
+    applicationSteps: [
+      { step: 1, title: 'Consular Legalization', description: 'Legalize all family financial documents.' },
+      { step: 2, title: 'Submit ALiSEO Form', description: 'Apply online on the ALiSEO portal before arriving in Italy.' },
+      { step: 3, title: 'Obtain ISEE Parificato in Genoa', description: 'Take your legalized documents to a CAF in Genoa to generate the ISEE.' }
+    ],
+    documentChecklist: [{ name: 'Passport & Italian Tax Code (Codice Fiscale)', consultantTip: 'You must get your official Codice Fiscale from the Italian Embassy during your visa process or via the Agenzia delle Entrate.', isMandatory: true },{ name: 'Family Composition Certificate', consultantTip: 'Official government document listing all members living in your household as of Dec 31st of the previous calendar year.', isMandatory: true },{ name: 'Income Certificate (Gross Income)', consultantTip: 'Italian law requires the income of the ENTIRE family unit (both parents). If only your father works, you must submit his ITRs/salary slips AND an official government Unemployment/Zero-Income Certificate for your mother. If parents are legally divorced/separated, you only need the documents of the parent you live with (must provide divorce decree).', isMandatory: true },{ name: 'Property/Real Estate Certificate (in Square Meters)', consultantTip: 'Official document proving the ownership of any houses/land. It MUST explicitly state the area in square meters. If your family rents, provide the rental agreement. If your family owns NOTHING, you must provide a \'Certificate of Non-Ownership\' from your local municipality.', isMandatory: true },{ name: 'Bank Balance & Statement (as of Dec 31st)', consultantTip: 'A bank letter stating the exact balance as of Dec 31st for accounts held by the parents in the family unit. If a parent has no bank account, a formal declaration may be needed.', isMandatory: true },{ name: 'Translation & Legalization (CRITICAL)', consultantTip: 'ALL the above documents MUST be translated into Italian by a sworn translator AND legalized (Apostille) by the Ministry of Foreign Affairs or the Italian Embassy. Unlegalized documents will be instantly rejected.', isMandatory: true },{ name: 'Registered Rental Contract in Italy (Contratto di Locazione)', consultantTip: 'If you do not get a university dorm, you MUST provide a registered rental contract in your university\'s region by Nov/Dec to receive the \'Away-from-home\' (Non-Resident) cash stipend. Airbnbs do not count.', isMandatory: false }],
+    timeline: [
+      { date: 'July', event: 'Application opens' },
+      { date: 'August 31', event: 'Application deadline' },
+      { date: 'December', event: 'First installment paid' }
+    ],
+    maintenanceRules: [
+      'Year 1: 20 ECTS by August 10th.'
+    ],
+    disbursementMethod: 'Bank transfer to an Italian IBAN.'
+  }
+,
+  {
+    id: 'ucd-global-excellence', name: 'UCD Global Excellence Scholarship', amount: '50% or 100% Tuition Waiver', amountValue: 12000,
+    description: 'A highly prestigious, merit-based scholarship for international (non-EU) students at University College Dublin. Covers half or full tuition.',
+    deadline: '2025-03-31', requiredDocs: ['UCD Offer Letter', 'Scholarship Essay', 'Academic Transcripts'],
+    previousWinners: 200, acceptanceRate: 15, eligibility: 'maybe', matchPercent: 65,
+    country: 'Ireland',
+    eligibleUniversities: ['University College Dublin (UCD)'],
+    eligibleCourses: ['All Masters', 'All Bachelors', 'Engineering', 'Science', 'Arts'],
+    financialBreakdown: [
+      { label: 'Tuition Fee Waiver', amount: '50% or 100%', type: 'waiver' }
+    ],
+    consultantSecret: 'You CANNOT apply for this scholarship until you have received a conditional or unconditional offer from UCD. Therefore, you must apply to UCD by December/January at the latest! Note: This scholarship strictly excludes the UCD Smurfit Graduate Business School programmes.',
+    applicationSteps: [
+      { step: 1, title: 'Apply to UCD Programme', description: 'Submit your main university application as early as possible.' },
+      { step: 2, title: 'Receive Offer', description: 'Wait to receive your official offer letter.' },
+      { step: 3, title: 'Submit Scholarship Essay', description: 'Log into your SISWeb portal and submit the separate Global Excellence application before the end of March.' }
+    ],
+    documentChecklist: [
+      { name: 'UCD Offer Letter', consultantTip: 'Must be for an eligible full-time programme. Part-time and clinical programmes are excluded.', isMandatory: true },
+      { name: 'Excellence Essay', consultantTip: 'Focus heavily on why you chose UCD specifically and how you will be a cultural ambassador for the university.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'December', event: 'Apply for academic admission' },
+      { date: 'March 31', event: 'Scholarship Application Deadline' },
+      { date: 'May', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'Must maintain a strong GPA to renew the scholarship in subsequent years (for Bachelors).'
+    ],
+    disbursementMethod: 'Directly applied as a reduction to your tuition fee invoice.'
+  },
+  {
+    id: 'tcd-global-excellence', name: 'Trinity Global Excellence Scholarship', amount: 'Up to €5,000 Waiver', amountValue: 5000,
+    description: 'Awarded to outstanding international students applying for full-time undergraduate or postgraduate programmes at Trinity College Dublin.',
+    deadline: '2025-04-01 (Rolling)', requiredDocs: ['TCD Offer Letter', '200-word Statement', 'CV'],
+    previousWinners: 350, acceptanceRate: 30, eligibility: 'eligible', matchPercent: 75,
+    country: 'Ireland',
+    eligibleUniversities: ['Trinity College Dublin'],
+    eligibleCourses: ['All Masters', 'All Bachelors', 'Computer Science', 'Business', 'Humanities'],
+    financialBreakdown: [
+      { label: 'Tuition Fee Reduction', amount: '€2,000 to €5,000', type: 'waiver' }
+    ],
+    consultantSecret: 'Trinity awards these on a rolling basis! Do not wait until the April deadline. Apply as soon as you have your offer letter in January. The 200-word statement must be incredibly concise: focus entirely on your future contribution to the Trinity alumni community.',
+    applicationSteps: [
+      { step: 1, title: 'Secure TCD Admission', description: 'Apply for your target programme.' },
+      { step: 2, title: 'Email Regional Manager', description: 'Unlike other scholarships, you often apply by emailing the Global Room or your regional Trinity representative with your documents.' }
+    ],
+    documentChecklist: [
+      { name: 'TCD Offer Letter', consultantTip: 'Must have a valid application ID.', isMandatory: true },
+      { name: '200-word Statement', consultantTip: 'Strict word limit. Focus on "How I will contribute to the Trinity community".', isMandatory: true },
+      { name: 'CV / Resume', consultantTip: 'Highlight extracurriculars and leadership.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'Rolling', event: 'Applications assessed as they arrive' },
+      { date: 'April 1', event: 'Final Deadline' }
+    ],
+    maintenanceRules: [
+      'Applicable to the first year of study only.'
+    ],
+    disbursementMethod: 'Applied to your fee bill.'
+  },
+  {
+    id: 'galway-global-achievement', name: 'University of Galway Global Achievement', amount: '€2,000 Waiver', amountValue: 2000,
+    description: 'A guaranteed €2,000 fee waiver for non-EU students who meet the academic criteria and accept their offer at the University of Galway.',
+    deadline: '2025-05-31', requiredDocs: ['Galway Offer Letter', 'Acceptance Deposit'],
+    previousWinners: 600, acceptanceRate: 90, eligibility: 'eligible', matchPercent: 95,
+    country: 'Ireland',
+    eligibleUniversities: ['University of Galway'],
+    eligibleCourses: ['All Masters', 'All Bachelors', 'Biomedical Science', 'IT'],
+    financialBreakdown: [
+      { label: 'Tuition Fee Reduction', amount: '€2,000', type: 'waiver' }
+    ],
+    consultantSecret: 'This is practically an automatic discount if you are a high-achieving non-EU student. However, to lock it in, you MUST pay your acceptance deposit (usually €1,000) within the timeframe specified on your offer letter. If you let the offer expire, you lose the scholarship.',
+    applicationSteps: [
+      { step: 1, title: 'Apply to University of Galway', description: 'Submit standard application.' },
+      { step: 2, title: 'Receive Offer & Scholarship Notification', description: 'The scholarship is usually offered simultaneously with your admission.' },
+      { step: 3, title: 'Pay Deposit', description: 'Pay the tuition deposit to secure both your seat and the scholarship.' }
+    ],
+    documentChecklist: [
+      { name: 'Galway Offer Letter', consultantTip: 'Read the terms; it usually requires acceptance within 14 days.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'Rolling', event: 'Awarded at the time of offer' }
+    ],
+    maintenanceRules: [
+      'First year of study only.'
+    ],
+    disbursementMethod: 'Fee reduction.'
+  }
+];
