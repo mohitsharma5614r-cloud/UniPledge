@@ -45,8 +45,8 @@ export interface University {
   programs?: Course[];
   image: string;
   description: string;
-  hasScholarship: boolean;
-  rating: number;
+  hasScholarship?: boolean;
+  rating?: number;
 }
 
 export interface Scholarship {
