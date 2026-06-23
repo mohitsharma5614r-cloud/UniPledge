@@ -7,7 +7,7 @@ export interface UniversityDetailedInfo {
     steps: { step: number; title: string; description: string; crucialTip?: string; link?: string }[];
   };
   requiredDocuments: { name: string; notes: string; isMandatory: boolean }[];
-  scholarships: { name: string; amount: string; deadline: string; chance: string; description: string; link?: string }[];
+  scholarships: { name: string; amount: string; deadline?: string; chance: string; description: string; link?: string }[];
   visaProcess: { 
     cost: string;
     processingTime: string;
