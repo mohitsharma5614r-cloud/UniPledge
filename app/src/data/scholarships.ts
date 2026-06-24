@@ -2220,5 +2220,104 @@ export const scholarships: Scholarship[] = [
       'Must perform 312 hours of teaching/research duties.'
     ],
     disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'nl-2', name: 'Radboud Scholarship Programme', amount: 'Partial Tuition Waiver + Visa Costs', amountValue: 12000,
+    description: 'A highly selective scholarship programme for talented, non-EEA students to study an English-taught Master’s degree program at Radboud University.',
+    deadline: '2025-02-28', requiredDocs: ['Motivation Letter', '2 Reference Letters', 'CV'],
+    previousWinners: 25, acceptanceRate: 8, eligibility: 'maybe', matchPercent: 50,
+    country: 'Netherlands',
+    eligibleUniversities: ['Radboud University'],
+    eligibleCourses: ['Most Master\'s Programs', 'Medical Biology', 'Molecular Life Sciences', 'Physics', 'Computing Science'],
+    financialBreakdown: [
+      { label: 'Tuition Waiver', amount: 'Reduces fee to €2,530', type: 'waiver' },
+      { label: 'Visa & Residence Permit', amount: 'Covered', type: 'upfront' },
+      { label: 'Health Insurance', amount: 'Covered', type: 'waiver' }
+    ],
+    consultantSecret: 'While not a full ride, the Radboud Scholarship makes studying in the Netherlands extremely affordable by reducing international tuition to the much lower EU rate. Your motivation letter must show outstanding academic excellence and a very specific alignment with the research conducted at Radboud.',
+    applicationSteps: [
+      { step: 1, title: 'Apply for Admission', description: 'Submit an application for admission to a Master\'s program in OSIRIS Application.' },
+      { step: 2, title: 'Indicate Scholarship', description: 'Indicate that you wish to apply for a Radboud Scholarship during your admission application.' }
+    ],
+    documentChecklist: [
+      { name: 'Motivation Letter', consultantTip: 'Focus heavily on academic achievements and specific research interest at Radboud.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'October', event: 'Applications Open' },
+      { date: 'February 28', event: 'Application Deadline' },
+      { date: 'Mid-April', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'Maintain good academic progress.'
+    ],
+    disbursementMethod: 'Tuition reduction and direct payment for visa/insurance.'
+  },
+  {
+    id: 'sa-1', name: 'KAUST Fellowship', amount: 'Full Ride + $20,000-$30,000/yr', amountValue: 80000,
+    description: 'One of the most generous fellowships in the world, covering full tuition, free luxury housing, medical/dental, and a massive stipend for STEM students at King Abdullah University of Science and Technology.',
+    deadline: '2025-01-11', requiredDocs: ['Statement of Purpose', '3 LORs', 'CV', 'Transcripts'],
+    previousWinners: 300, acceptanceRate: 15, eligibility: 'maybe', matchPercent: 35,
+    country: 'Saudi Arabia',
+    eligibleUniversities: ['KAUST (King Abdullah University of Science and Technology)'],
+    eligibleCourses: ['STEM Master\'s', 'STEM PhD Programs'],
+    financialBreakdown: [
+      { label: 'Living Stipend', amount: '$20,000 - $30,000/yr', type: 'monthly' },
+      { label: 'Tuition', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Housing', amount: 'Free Private Housing', type: 'waiver' },
+      { label: 'Relocation & Travel', amount: 'Annual flight + Relocation bonus', type: 'upfront' }
+    ],
+    consultantSecret: 'KAUST is swimming in funding. The admissions process includes a grueling academic interview and often a personal interview to ensure you can adapt to life on their enclosed, luxury campus. Reach out to KAUST faculty early; if a professor wants you in their lab, you will get the fellowship.',
+    applicationSteps: [
+      { step: 1, title: 'Submit Online Application', description: 'Complete the KAUST admissions application.' },
+      { step: 2, title: 'Academic Interview', description: 'If shortlisted, you will undergo a technical interview with faculty.' },
+      { step: 3, title: 'Personal Interview', description: 'A second interview to discuss your goals and cultural adaptability.' }
+    ],
+    documentChecklist: [
+      { name: 'Statement of Purpose', consultantTip: 'Must clearly articulate your research interests and how they align with KAUST\'s state-of-the-art facilities.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'October - January', event: 'Application Window' },
+      { date: 'February - March', event: 'Interviews' },
+      { date: 'April', event: 'Offers Made' }
+    ],
+    maintenanceRules: [
+      'Maintain strong academic and research performance.'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'uk-2', name: 'Gates Cambridge Scholarship', amount: 'Full Ride + £21,000/yr', amountValue: 75000,
+    description: 'Established by a donation from the Bill and Melinda Gates Foundation to fund outstanding applicants from outside the UK to pursue a postgraduate degree at the University of Cambridge.',
+    deadline: '2024-10-11 (US Citizens) / 2024-12-05 (Others)', requiredDocs: ['Gates Reference', '2 Academic References', 'Research Proposal (PhD)'],
+    previousWinners: 80, acceptanceRate: 1.5, eligibility: 'not-eligible', matchPercent: 5,
+    country: 'UK',
+    eligibleUniversities: ['University of Cambridge'],
+    eligibleCourses: ['PhD Programs', 'MPhil Programs', 'Most Master\'s Degrees'],
+    financialBreakdown: [
+      { label: 'Maintenance Allowance', amount: '£21,000/yr', type: 'monthly' },
+      { label: 'University Composition Fee', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Flights & Visa', amount: 'Covered', type: 'upfront' },
+      { label: 'Family Allowance', amount: 'Up to £11,604 for one child', type: 'monthly' }
+    ],
+    consultantSecret: 'Gates Cambridge looks for 4 criteria: Outstanding intellect, reasons for choice of course, a commitment to improving the lives of others, and leadership capacity. The "Gates Reference" is the most crucial document—it must not just talk about your grades, but explicitly detail your leadership and commitment to social impact.',
+    applicationSteps: [
+      { step: 1, title: 'Apply via Applicant Portal', description: 'Apply for your specific course, college place, and the Gates Scholarship simultaneously via the Cambridge Applicant Portal.' },
+      { step: 2, title: 'Departmental Nomination', description: 'Academic departments rank their best applicants and nominate them to the Gates Trust.' },
+      { step: 3, title: 'Gates Interview', description: 'Shortlisted candidates undergo a rigorous 25-minute interview focusing heavily on leadership and social impact.' }
+    ],
+    documentChecklist: [
+      { name: 'Gates Reference', consultantTip: 'This cannot be a generic academic reference. Your referee must specifically address your fit for the Gates criteria, especially leadership.', isMandatory: true },
+      { name: 'Gates Statement', consultantTip: 'A 3000-character essay detailing why you fit the Gates criteria.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'September', event: 'Applications Open' },
+      { date: 'December', event: 'Application Deadline (Non-US)' },
+      { date: 'Late February', event: 'Interviews' },
+      { date: 'Late March', event: 'Offers Made' }
+    ],
+    maintenanceRules: [
+      'Maintain academic excellence.'
+    ],
+    disbursementMethod: 'Quarterly direct deposit.'
   }
 ];
