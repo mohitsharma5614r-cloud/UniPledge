@@ -1735,5 +1735,102 @@ export const scholarships: Scholarship[] = [
       'Maintain satisfactory academic progress.'
     ],
     disbursementMethod: 'Fortnightly direct deposit.'
+  },
+  {
+    id: 'kr-1', name: 'Global Korea Scholarship (GKS)', amount: 'Full Ride + ₩1,000,000/mo', amountValue: 25000,
+    description: 'Fully funded scholarship by the South Korean government covering tuition, living expenses, and Korean language training.',
+    deadline: '2025-03-10', requiredDocs: ['Personal Statement', 'Study Plan', '2 LORs', 'Medical Clearance'],
+    previousWinners: 1300, acceptanceRate: 12, eligibility: 'maybe', matchPercent: 45,
+    country: 'South Korea',
+    eligibleUniversities: ['Seoul National University', 'Korea University', 'Yonsei University', 'KAIST'],
+    eligibleCourses: ['Master Programs', 'PhD Programs', 'Engineering', 'Korean Studies', 'Business'],
+    financialBreakdown: [
+      { label: 'Monthly Allowance', amount: '₩1,000,000/mo', type: 'monthly' },
+      { label: 'Tuition Exemption', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Language Course', amount: 'Fully Covered (1 Year)', type: 'waiver' },
+      { label: 'Airfare', amount: 'Round Trip', type: 'upfront' }
+    ],
+    consultantSecret: 'GKS is unique because it forces you to spend your entire first year doing intensive Korean language training before your master\'s even begins. If you don\'t pass the TOPIK Level 3 exam by the end of the year, your degree funding is canceled. Apply via the Embassy Track if your profile is strong overall, or University Track if your academic match to a specific professor is extremely high.',
+    applicationSteps: [
+      { step: 1, title: 'Choose Track', description: 'Decide between Embassy Track (apply to 3 unis) or University Track (apply to 1 uni).' },
+      { step: 2, title: 'Submit Documents', description: 'Submit physically to the Korean Embassy or directly to the University.' },
+      { step: 3, title: 'Interviews', description: 'If shortlisted, attend an interview (in English or Korean).' }
+    ],
+    documentChecklist: [
+      { name: 'Personal Statement', consultantTip: 'Highlight your interest in Korean culture and how you will bridge the gap between Korea and your home country.', isMandatory: true },
+      { name: 'Study Plan', consultantTip: 'Needs to be very detailed, covering both language study goals and academic research.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'February - March', event: 'Applications Open' },
+      { date: 'May', event: 'Interview Results' },
+      { date: 'Late June', event: 'Final Grantees Announced' }
+    ],
+    maintenanceRules: [
+      'Must achieve TOPIK Level 3 within the first year.',
+      'Must maintain a GPA of at least 2.64/4.00.'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'cn-1', name: 'Chinese Government Scholarship (CGS)', amount: 'Full Ride + ¥3,000/mo', amountValue: 20000,
+    description: 'Bilateral scholarship program for international students to study in China, covering tuition, dorm, and stipend.',
+    deadline: '2025-02-28', requiredDocs: ['Study Plan', 'Physical Exam Record', 'HSK/IELTS'],
+    previousWinners: 5000, acceptanceRate: 20, eligibility: 'maybe', matchPercent: 55,
+    country: 'China',
+    eligibleUniversities: ['Tsinghua University', 'Peking University', 'Zhejiang University', 'Shanghai Jiao Tong University'],
+    eligibleCourses: ['Medicine', 'Engineering', 'Mandarin Studies', 'International Relations', 'Economics'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: '¥3,000/mo', type: 'monthly' },
+      { label: 'Tuition & Dorm', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Medical Insurance', amount: 'Covered', type: 'waiver' }
+    ],
+    consultantSecret: 'For CGS (Type A/B), securing an "Pre-Admission Letter" from a Chinese university professor drastically increases your chances from 20% to over 80%. Don\'t just apply blindly; email professors in October/November with your CV and ask for this letter before the CGS deadline.',
+    applicationSteps: [
+      { step: 1, title: 'Get Pre-Admission', description: 'Contact universities to get a Pre-Admission Letter.' },
+      { step: 2, title: 'CGS Information System', description: 'Apply online through the CSC portal.' },
+      { step: 3, title: 'Submit to Dispatching Authority', description: 'Send documents to your local Chinese Embassy or dispatching agency.' }
+    ],
+    documentChecklist: [
+      { name: 'Foreigner Physical Examination Form', consultantTip: 'Must use the exact official form, stamped and signed by a public hospital.', isMandatory: true },
+      { name: 'Study Plan (800 words)', consultantTip: 'Focus on technical/academic specifics rather than just "I love Chinese culture".', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'November - February', event: 'Application Window' },
+      { date: 'July', event: 'Admission Letters Sent' },
+      { date: 'September', event: 'Program Starts' }
+    ],
+    maintenanceRules: [
+      'Must pass the Annual Review of Chinese Government Scholarship Status.'
+    ],
+    disbursementMethod: 'Monthly direct deposit (via university).'
+  },
+  {
+    id: 'uk-1', name: 'Clarendon Fund Scholarships', amount: 'Full Ride (Tuition + £18,622/yr)', amountValue: 65000,
+    description: 'Highly competitive and prestigious scholarship covering course fees and a living grant at the University of Oxford.',
+    deadline: '2025-01-05 (Varies by course)', requiredDocs: ['Oxford Application', 'Transcripts', 'SOP'],
+    previousWinners: 200, acceptanceRate: 1, eligibility: 'not-eligible', matchPercent: 10,
+    country: 'UK',
+    eligibleUniversities: ['University of Oxford'],
+    eligibleCourses: ['All Masters', 'All PhDs', 'DPhil', 'MBA (Partial)'],
+    financialBreakdown: [
+      { label: 'Living Grant', amount: '£18,622/yr', type: 'monthly' },
+      { label: 'Course Fees', amount: 'Full Exemption', type: 'waiver' }
+    ],
+    consultantSecret: 'There is NO separate application for the Clarendon Scholarship. If you apply to Oxford by the December/January deadline, you are automatically considered. They only care about one thing: extreme academic excellence (usually requiring a First-Class Honours / 3.8+ GPA and stellar academic references).',
+    applicationSteps: [
+      { step: 1, title: 'Apply to Oxford', description: 'Submit your graduate application to the University of Oxford by the relevant December or January deadline.' },
+      { step: 2, title: 'Automatic Consideration', description: 'Academics evaluate your application for admission and simultaneously nominate the top 1-2% for Clarendon.' }
+    ],
+    documentChecklist: [
+      { name: 'Outstanding Academic Record', consultantTip: 'This is not a holistic leadership scholarship like Chevening. Clarendon is purely about academic and research brilliance.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'December / January', event: 'Course Application Deadline' },
+      { date: 'Late April', event: 'Scholarship Offers Sent' }
+    ],
+    maintenanceRules: [
+      'Maintain Oxford\'s rigorous academic standards.'
+    ],
+    disbursementMethod: 'Quarterly direct deposit.'
   }
 ];
