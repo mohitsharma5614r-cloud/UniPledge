@@ -1932,5 +1932,101 @@ export const scholarships: Scholarship[] = [
       'Actively participate in the King Global Leadership Program (KGLP).'
     ],
     disbursementMethod: 'Direct deposit via Stanford Financial Aid.'
+  },
+  {
+    id: 'fr-1', name: 'Emile Boutmy Scholarship', amount: 'Up to €14,210/yr', amountValue: 14210,
+    description: 'Sciences Po’s premier scholarship for top international students from outside the EU.',
+    deadline: '2025-01-03 (Master) / 2025-02-25 (Bachelor)', requiredDocs: ['Academic Record', 'CV', 'Language Test', 'Income Proof (sometimes)'],
+    previousWinners: 300, acceptanceRate: 10, eligibility: 'maybe', matchPercent: 40,
+    country: 'France',
+    eligibleUniversities: ['Sciences Po'],
+    eligibleCourses: ['All Bachelors', 'All Masters', 'International Relations', 'Political Science', 'Economics'],
+    financialBreakdown: [
+      { label: 'Tuition Grant (Master)', amount: '€13,100/yr', type: 'waiver' },
+      { label: 'Tuition Grant (Bachelor)', amount: 'Up to €14,210/yr', type: 'waiver' }
+    ],
+    consultantSecret: 'Unlike many merit scholarships, the Emile Boutmy committee also looks at your socio-economic background to ensure diversity. If you come from a developing country or have financial constraints, subtly weave this narrative into your motivation letter without making it a "pity story".',
+    applicationSteps: [
+      { step: 1, title: 'Apply to Sciences Po', description: 'Submit your complete admission application.' },
+      { step: 2, title: 'Indicate Scholarship Interest', description: 'In the financial information section of your Sciences Po application, you must explicitly tick the box for the Emile Boutmy scholarship.' },
+      { step: 3, title: 'Provide Financial Info', description: 'Provide information about your family\'s financial situation if requested.' }
+    ],
+    documentChecklist: [
+      { name: 'Language Test (French/English)', consultantTip: 'Must meet the specific program requirements (e.g., C1 French or IELTS 7.0).', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'December', event: 'Applications Open' },
+      { date: 'January / February', event: 'Application Deadlines' },
+      { date: 'May - June', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'You must not defer your admission.',
+      'Maintain excellent academic performance.'
+    ],
+    disbursementMethod: 'Tuition fee reduction.'
+  },
+  {
+    id: 'ch-1', name: 'ETH Zurich Excellence Scholarship (ESOP)', amount: 'CHF 12,000/semester + Tuition', amountValue: 24000,
+    description: 'A highly competitive scholarship covering full study and living costs for a Master’s degree at ETH Zurich.',
+    deadline: '2024-11-30 (Reopens Nov 2025)', requiredDocs: ['Pre-Proposal for Master Thesis', '2 LORs', 'Top 10% Bachelor Rank'],
+    previousWinners: 60, acceptanceRate: 2, eligibility: 'not-eligible', matchPercent: 15,
+    country: 'Switzerland',
+    eligibleUniversities: ['ETH Zurich'],
+    eligibleCourses: ['All Masters', 'Computer Science', 'Physics', 'Engineering', 'Mathematics'],
+    financialBreakdown: [
+      { label: 'Living & Study Grant', amount: 'CHF 12,000/semester', type: 'monthly' },
+      { label: 'Tuition Fee Exemption', amount: 'Full Exemption', type: 'waiver' }
+    ],
+    consultantSecret: 'ESOP requires you to write a "Pre-Proposal for your Master\'s Thesis" BEFORE you even start the program. This shows they only want students who already have a clear, highly advanced research vision. Reach out to ETH professors beforehand to ensure your proposal aligns with their active research groups.',
+    applicationSteps: [
+      { step: 1, title: 'Apply for Master\'s Program', description: 'Submit your regular application via the eApply portal.' },
+      { step: 2, title: 'Upload ESOP Documents', description: 'Upload the specific ESOP documents (Pre-Proposal, LORs) in the same portal.' }
+    ],
+    documentChecklist: [
+      { name: 'Master Thesis Pre-Proposal', consultantTip: 'Max 3-4 pages. Must show deep technical understanding and feasibility at ETH.', isMandatory: true },
+      { name: 'Proof of Top 10% Ranking', consultantTip: 'A formal letter from your Bachelor\'s university stating you are in the top 10% of your class.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'November 1', event: 'Application Opens' },
+      { date: 'November 30', event: 'Application Deadline' },
+      { date: 'March', event: 'Admission & Scholarship Decisions' }
+    ],
+    maintenanceRules: [
+      'Must complete the degree within the regular study duration (3-4 semesters).'
+    ],
+    disbursementMethod: 'Paid per semester to a Swiss bank account.'
+  },
+  {
+    id: 'ca-1', name: 'Lester B. Pearson International Scholarship', amount: 'Full Ride (Tuition + Books + Living)', amountValue: 70000,
+    description: 'The University of Toronto’s most prestigious and competitive scholarship for international undergrads.',
+    deadline: '2024-11-08 (Nomination) / 2025-01-15 (Application)', requiredDocs: ['High School Nomination', 'OUAC Application', 'Essays'],
+    previousWinners: 37, acceptanceRate: 1, eligibility: 'not-eligible', matchPercent: 5,
+    country: 'Canada',
+    eligibleUniversities: ['University of Toronto'],
+    eligibleCourses: ['All Bachelors', 'Engineering', 'Computer Science', 'Life Sciences', 'Humanities'],
+    financialBreakdown: [
+      { label: 'Tuition & Fees', amount: 'Full Exemption for 4 years', type: 'waiver' },
+      { label: 'Residence Support', amount: 'Full Coverage', type: 'waiver' },
+      { label: 'Books & Incidentals', amount: 'Covered', type: 'upfront' }
+    ],
+    consultantSecret: 'You CANNOT apply directly. Your high school must officially nominate you. Many high schools don’t even know this exists. The secret is to approach your school principal or counselor in September of your senior year and ask them to register on the U of T portal to nominate you as their single candidate.',
+    applicationSteps: [
+      { step: 1, title: 'School Nomination', description: 'Your school must register and nominate you by November.' },
+      { step: 2, title: 'Apply to U of T (OUAC)', description: 'Submit your application to the University of Toronto via OUAC by December.' },
+      { step: 3, title: 'Complete Pearson Application', description: 'Once nominated and applied, you will receive a private link to complete the Pearson application (essays/video).' }
+    ],
+    documentChecklist: [
+      { name: 'High School Nomination Form', consultantTip: 'Ensure your counselor submits this on time. Only ONE student per school can be nominated.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'November', event: 'School Nomination Deadline' },
+      { date: 'December', event: 'OUAC Application Deadline' },
+      { date: 'January', event: 'Student Scholarship Application Deadline' },
+      { date: 'April', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'Maintain good academic standing at U of T.'
+    ],
+    disbursementMethod: 'Direct tuition waiver and residence funding.'
   }
 ];
