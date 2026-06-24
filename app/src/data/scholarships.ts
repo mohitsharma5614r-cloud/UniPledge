@@ -1542,5 +1542,67 @@ export const scholarships: Scholarship[] = [
       'First year of study only.'
     ],
     disbursementMethod: 'Fee reduction.'
+  },
+  {
+    id: 'dubai-1', name: 'UAE Golden Visa & Excellence Scholarship', amount: 'Up to 100% Tuition', amountValue: 30000,
+    description: 'Prestigious scholarship for outstanding international students studying at top universities in the UAE, often leading to a Golden Visa.',
+    deadline: '2025-05-30', requiredDocs: ['High School/Bachelors Transcript', 'English Proficiency', 'Passport'],
+    previousWinners: 500, acceptanceRate: 35, eligibility: 'maybe', matchPercent: 75,
+    country: 'UAE (Dubai)',
+    eligibleUniversities: ['University of Birmingham Dubai', 'Heriot-Watt University Dubai', 'American University in Dubai', 'Zayed University'],
+    eligibleCourses: ['All Masters', 'All Bachelors', 'Business', 'Engineering', 'Computer Science'],
+    financialBreakdown: [
+      { label: 'Tuition Waiver', amount: '50% - 100%', type: 'waiver' },
+      { label: 'Accommodation Grant', amount: 'Variable', type: 'upfront' }
+    ],
+    consultantSecret: 'Dubai campuses of UK universities offer massive "Early Bird" and "Academic Excellence" scholarships. The secret is to apply before March; many give automatic 30-50% discounts if your grades are above 85% without any extra application.',
+    applicationSteps: [
+      { step: 1, title: 'Apply to University', description: 'Submit your application to the Dubai campus.' },
+      { step: 2, title: 'Submit Scholarship Form', description: 'Most universities have a separate portal for the Chancellor or Excellence scholarships.' }
+    ],
+    documentChecklist: [
+      { name: 'Transcripts', consultantTip: 'Must show outstanding academic performance.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'March', event: 'Early Bird Deadline' },
+      { date: 'May 30', event: 'Main Scholarship Deadline' }
+    ],
+    maintenanceRules: [
+      'Must maintain a high GPA (e.g., 3.5/4.0) to keep the scholarship for subsequent years.'
+    ],
+    disbursementMethod: 'Tuition fee reduction.'
+  },
+  {
+    id: 'sing-1', name: 'Singapore International Graduate Award (SINGA)', amount: 'S$36,000/yr', amountValue: 27000,
+    description: 'Fully funded PhD scholarship for international students in Science and Engineering at top Singapore universities.',
+    deadline: '2025-06-01', requiredDocs: ['Transcripts', '2 Recommendation Letters', 'Research Proposal'],
+    previousWinners: 240, acceptanceRate: 15, eligibility: 'not-eligible', matchPercent: 20,
+    country: 'Singapore',
+    eligibleUniversities: ['National University of Singapore (NUS)', 'Nanyang Technological University (NTU)', 'A*STAR', 'SUTD'],
+    eligibleCourses: ['PhD Programs', 'Biomedical Sciences', 'Engineering', 'Physical Sciences', 'Computer Science'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: 'S$2,700 - S$3,200', type: 'monthly' },
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Settling-in Allowance', amount: 'S$1,000', type: 'upfront' },
+      { label: 'Airfare Grant', amount: 'S$1,500', type: 'upfront' }
+    ],
+    consultantSecret: 'SINGA is extremely competitive. Do not apply blindly; the secret is to secure a Principal Investigator (PI) from A*STAR or a professor from NUS/NTU who agrees to supervise your project BEFORE you submit the SINGA application.',
+    applicationSteps: [
+      { step: 1, title: 'Find a Supervisor', description: 'Browse A*STAR, NUS, NTU, or SUTD for a PI whose research matches yours.' },
+      { step: 2, title: 'Prepare Documents', description: 'Ensure your transcripts and LORs are ready.' },
+      { step: 3, title: 'Submit SINGA Portal Application', description: 'Apply directly through the A*STAR SINGA portal.' }
+    ],
+    documentChecklist: [
+      { name: 'Bachelor & Master Transcripts', consultantTip: 'Original and English translated.', isMandatory: true },
+      { name: '2 Academic Referees', consultantTip: 'Referees must submit their reports online before the deadline.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'June 1', event: 'Application Deadline for January Intake' },
+      { date: 'December 1', event: 'Application Deadline for August Intake' }
+    ],
+    maintenanceRules: [
+      'Maintain satisfactory progress in PhD research.'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
   }
 ];
