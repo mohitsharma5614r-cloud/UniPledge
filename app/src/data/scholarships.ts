@@ -1604,5 +1604,37 @@ export const scholarships: Scholarship[] = [
       'Maintain satisfactory progress in PhD research.'
     ],
     disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'sweden-1', name: 'SI Scholarship for Global Professionals', amount: 'Full Ride (Tuition + SEK 12,000/mo)', amountValue: 35000,
+    description: 'Fully funded scholarship by the Swedish Institute for highly qualified international students with leadership experience.',
+    deadline: '2025-02-28', requiredDocs: ['Motivation Letter', 'CV', '2 LORs', 'Proof of Work/Leadership Experience'],
+    previousWinners: 350, acceptanceRate: 4, eligibility: 'maybe', matchPercent: 40,
+    country: 'Sweden',
+    eligibleUniversities: ['KTH Royal Institute of Technology', 'Lund University', 'Uppsala University', 'Chalmers University of Technology'],
+    eligibleCourses: ['Master Programs', 'Engineering', 'Sustainability', 'Social Sciences', 'Business'],
+    financialBreakdown: [
+      { label: 'Tuition Fee', amount: 'Full Waiver', type: 'waiver' },
+      { label: 'Living Stipend', amount: 'SEK 12,000/mo', type: 'monthly' },
+      { label: 'Travel Grant', amount: 'SEK 15,000', type: 'upfront' }
+    ],
+    consultantSecret: 'The Swedish Institute places immense value on the United Nations 2030 Agenda for Sustainable Development. Your motivation letter MUST explicitly link your chosen master\'s program and your past leadership experience to specific UN Sustainable Development Goals (SDGs).',
+    applicationSteps: [
+      { step: 1, title: 'Apply to Swedish Universities', description: 'You must apply for up to 4 eligible master\'s programs via UniversityAdmissions.se by mid-January.' },
+      { step: 2, title: 'Submit SI Scholarship Application', description: 'Apply via the Swedish Institute portal during the February application window.' }
+    ],
+    documentChecklist: [
+      { name: 'Proof of Work and Leadership Experience', consultantTip: 'You must show at least 3,000 hours of work experience. Use the official SI form, hand-signed and stamped by your employer.', isMandatory: true },
+      { name: 'Motivation Letter', consultantTip: 'Strictly use the official SI template. Focus heavily on SDGs and how you will impact your home country.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'January 15', event: 'University Application Deadline' },
+      { date: 'February 28', event: 'SI Scholarship Deadline' },
+      { date: 'Late April', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'Maintain satisfactory academic progress (at least 22.5 ECTS per semester).'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
   }
 ];
