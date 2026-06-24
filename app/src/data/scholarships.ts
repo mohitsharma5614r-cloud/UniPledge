@@ -1832,5 +1832,105 @@ export const scholarships: Scholarship[] = [
       'Maintain Oxford\'s rigorous academic standards.'
     ],
     disbursementMethod: 'Quarterly direct deposit.'
+  },
+  {
+    id: 'de-1', name: 'Heinrich Böll Foundation Scholarships', amount: '€1,135/mo', amountValue: 13620,
+    description: 'Granted to students studying in Germany who align with the Green political foundation\'s values (ecology, democracy, solidarity).',
+    deadline: '2025-03-01', requiredDocs: ['Motivation Letter', 'Expert Reference', 'Proof of Social Engagement'],
+    previousWinners: 1200, acceptanceRate: 15, eligibility: 'maybe', matchPercent: 50,
+    country: 'Germany',
+    eligibleUniversities: ['All state-recognized German Universities'],
+    eligibleCourses: ['All Masters', 'All PhDs', 'Environmental Science', 'Political Science', 'Social Sciences'],
+    financialBreakdown: [
+      { label: 'Living Stipend', amount: '€934/mo (Master) / €1,350 (PhD)', type: 'monthly' },
+      { label: 'Study Costs Allowance', amount: '€300/mo', type: 'monthly' },
+      { label: 'Tuition Fee', amount: 'Usually Free in Germany', type: 'waiver' }
+    ],
+    consultantSecret: 'This scholarship is highly ideological. If your motivation letter does not strongly reflect active civic engagement, environmental activism, or human rights advocacy, you will be rejected regardless of your academic grades.',
+    applicationSteps: [
+      { step: 1, title: 'Gather References', description: 'You need an expert reference (university professor) and a personal reference (NGO/civic leader).' },
+      { step: 2, title: 'Apply via Böll Portal', description: 'Submit the application online during the application window (March/September).' },
+      { step: 3, title: 'Interview Workshop', description: 'Shortlisted candidates attend a selection workshop and interview.' }
+    ],
+    documentChecklist: [
+      { name: 'Proof of Social Engagement', consultantTip: 'Official letters from NGOs or civic groups detailing your volunteer work.', isMandatory: true },
+      { name: 'Motivation Letter', consultantTip: 'Must align with Green values: ecology, sustainability, democracy, and human rights.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'January', event: 'Applications Open' },
+      { date: 'March 1', event: 'Application Deadline' },
+      { date: 'May/June', event: 'Selection Workshops' }
+    ],
+    maintenanceRules: [
+      'Must maintain good academic standing and continue civic engagement.'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'tr-1', name: 'Turkiye Burslari Scholarship', amount: 'Full Ride + ₺3,500/mo', amountValue: 15000,
+    description: 'Fully funded scholarship by the Turkish government covering tuition, dorms, health insurance, and a 1-year Turkish language course.',
+    deadline: '2025-02-20', requiredDocs: ['Letter of Intent', 'Transcripts', 'Reference Letters'],
+    previousWinners: 5000, acceptanceRate: 10, eligibility: 'maybe', matchPercent: 65,
+    country: 'Turkey',
+    eligibleUniversities: ['Middle East Technical University', 'Istanbul University', 'Bilkent University', 'Koc University'],
+    eligibleCourses: ['All Bachelors', 'All Masters', 'All PhDs', 'Medicine', 'Engineering', 'Islamic Studies'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: '₺3,500 - ₺6,500/mo', type: 'monthly' },
+      { label: 'Tuition Exemption', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Accommodation', amount: 'Free Dormitory', type: 'waiver' },
+      { label: 'Flight Ticket', amount: 'One-off Return Ticket', type: 'upfront' }
+    ],
+    consultantSecret: 'Turkiye Burslari requires you to learn Turkish for the first year, even if your university program is 100% in English. When applying, you do not need separate university admission; the scholarship application IS the university application. Apply early, the portal crashes on the last day.',
+    applicationSteps: [
+      { step: 1, title: 'Create TB Portal Account', description: 'Register on the official Turkiye Burslari portal.' },
+      { step: 2, title: 'Select University Preferences', description: 'You can choose up to 12 universities/programs.' },
+      { step: 3, title: 'Embassy Interview', description: 'Shortlisted candidates are invited for a 15-minute interview at the Turkish Embassy or online.' }
+    ],
+    documentChecklist: [
+      { name: 'Letter of Intent', consultantTip: 'This is the most important part. Answer all questions clearly regarding your future goals and how Turkey fits into them.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'January 10', event: 'Applications Open' },
+      { date: 'February 20', event: 'Application Deadline' },
+      { date: 'June - July', event: 'Interviews' },
+      { date: 'August', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'Must pass the C1 Turkish language exam at the end of the first year.'
+    ],
+    disbursementMethod: 'Monthly via a specific state bank card.'
+  },
+  {
+    id: 'us-1', name: 'Knight-Hennessy Scholars', amount: 'Full Ride (Tuition + Living)', amountValue: 90000,
+    description: 'Stanford University\'s premier fully funded scholarship program for graduate students across all disciplines.',
+    deadline: '2024-10-09 (Reopens mid-2025)', requiredDocs: ['Stanford App', 'KHS App', 'Video Story', 'Essays'],
+    previousWinners: 85, acceptanceRate: 1, eligibility: 'not-eligible', matchPercent: 5,
+    country: 'USA',
+    eligibleUniversities: ['Stanford University'],
+    eligibleCourses: ['All Masters', 'All PhDs', 'MD', 'JD', 'MBA'],
+    financialBreakdown: [
+      { label: 'Tuition Fee', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Living Stipend', amount: 'Generous monthly allowance', type: 'monthly' },
+      { label: 'Travel Grant', amount: 'Annual flight to/from Stanford', type: 'upfront' }
+    ],
+    consultantSecret: 'Knight-Hennessy does not just look for smart people; they look for visionary, rebellious thinkers who will challenge the status quo. Your essays must reflect audacity and action, not just academic perfection. The "Video Story" is a critical component—be authentic, not overly produced.',
+    applicationSteps: [
+      { step: 1, title: 'Apply to Knight-Hennessy', description: 'Submit the separate KHS application usually in early October.' },
+      { step: 2, title: 'Apply to Stanford Degree', description: 'Submit your standard Stanford graduate program application by its specific deadline.' },
+      { step: 3, title: 'Immersion Weekend', description: 'Finalists are invited to Stanford for an assessment weekend in February/March.' }
+    ],
+    documentChecklist: [
+      { name: 'Connect the Dots Essay', consultantTip: 'Explain how your past experiences connect to your future vision. Be deeply personal.', isMandatory: true },
+      { name: 'Video Story', consultantTip: 'A 2-minute video where you teach them something or tell a compelling story. Keep it natural.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'October', event: 'KHS Application Deadline' },
+      { date: 'January', event: 'Finalists Notified' },
+      { date: 'February / March', event: 'Immersion Weekend (Interviews)' }
+    ],
+    maintenanceRules: [
+      'Actively participate in the King Global Leadership Program (KGLP).'
+    ],
+    disbursementMethod: 'Direct deposit via Stanford Financial Aid.'
   }
 ];
