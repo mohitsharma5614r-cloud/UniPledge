@@ -1636,5 +1636,104 @@ export const scholarships: Scholarship[] = [
       'Maintain satisfactory academic progress (at least 22.5 ECTS per semester).'
     ],
     disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'nl-1', name: 'NL Scholarship (formerly Holland Scholarship)', amount: '€5,000 (First Year)', amountValue: 5000,
+    description: 'Funded by the Dutch Ministry of Education for international students outside the EEA pursuing a Bachelor’s or Master’s.',
+    deadline: '2025-05-01', requiredDocs: ['Motivation Letter', 'Transcripts', 'English Proficiency'],
+    previousWinners: 1200, acceptanceRate: 25, eligibility: 'maybe', matchPercent: 60,
+    country: 'Netherlands',
+    eligibleUniversities: ['Delft University of Technology', 'University of Amsterdam', 'Wageningen University', 'Erasmus University Rotterdam'],
+    eligibleCourses: ['All Masters', 'All Bachelors', 'Engineering', 'Water Management', 'Business'],
+    financialBreakdown: [
+      { label: 'One-time Grant', amount: '€5,000', type: 'upfront' }
+    ],
+    consultantSecret: 'The NL Scholarship is not a full-ride, but it stacks well with university-specific excellence scholarships. Apply for it early as funds run out quickly. It is only given in the first year to help cover initial relocation costs.',
+    applicationSteps: [
+      { step: 1, title: 'Check University Participation', description: 'Ensure your target Dutch university participates in the program.' },
+      { step: 2, title: 'Submit University Application', description: 'Apply for your chosen program first.' },
+      { step: 3, title: 'Submit NL Scholarship Form', description: 'Apply directly through the university\'s portal.' }
+    ],
+    documentChecklist: [
+      { name: 'Motivation Letter', consultantTip: 'Explain why you chose the Netherlands and how you will contribute to the international classroom.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'February 1 / May 1', event: 'Deadlines (Varies by University)' },
+      { date: 'June', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'Applicable only for the first year of studies.'
+    ],
+    disbursementMethod: 'One-time bank transfer after arrival in the Netherlands.'
+  },
+  {
+    id: 'jp-1', name: 'MEXT Scholarship (Embassy Recommendation)', amount: 'Full Ride + ¥144,000/mo', amountValue: 30000,
+    description: 'The premier scholarship funded by the Japanese Government for research/postgraduate studies in Japan.',
+    deadline: '2025-05-31', requiredDocs: ['Research Plan', 'Medical Certificate', 'University Transcripts'],
+    previousWinners: 1000, acceptanceRate: 8, eligibility: 'maybe', matchPercent: 30,
+    country: 'Japan',
+    eligibleUniversities: ['University of Tokyo', 'Kyoto University', 'Tokyo Institute of Technology', 'Osaka University'],
+    eligibleCourses: ['Research Students', 'Master Programs', 'PhD Programs', 'Engineering', 'Robotics'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: '¥144,000/mo', type: 'monthly' },
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Flight Tickets', amount: 'Covered (Round Trip)', type: 'upfront' }
+    ],
+    consultantSecret: 'The Embassy Recommendation route is grueling. The written exam (especially English and Math) is a major filter. For the research plan, it MUST align with Japanese academic strengths and you need to show you have researched potential Japanese professors to supervise you.',
+    applicationSteps: [
+      { step: 1, title: 'Submit Documents to Embassy', description: 'Submit the massive dossier physically to the Japanese Embassy in your country.' },
+      { step: 2, title: 'Written Exams', description: 'Pass the language and subject written exams.' },
+      { step: 3, title: 'Embassy Interview', description: 'If you pass the exams, you will be interviewed.' },
+      { step: 4, title: 'Obtain Letter of Acceptance', description: 'Contact Japanese universities to get a formal Letter of Acceptance.' }
+    ],
+    documentChecklist: [
+      { name: 'Field of Study and Research Program Plan', consultantTip: 'This is the most critical document. It must be highly detailed and feasible to complete in Japan.', isMandatory: true },
+      { name: 'Medical Certificate', consultantTip: 'Must be filled out by a doctor on the official MEXT form.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'April - May', event: 'Applications Open at Embassies' },
+      { date: 'June - July', event: 'Written Exams and Interviews' },
+      { date: 'August', event: 'Contact Universities for Acceptance' },
+      { date: 'February', event: 'Final Results Announced' }
+    ],
+    maintenanceRules: [
+      'Must maintain good academic standing and attend classes regularly.'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'nz-1', name: 'Manaaki New Zealand Scholarships', amount: 'Full Ride + Living Allowance', amountValue: 40000,
+    description: 'Fully funded scholarship by the NZ Government to build future leaders in developing countries.',
+    deadline: '2025-02-28', requiredDocs: ['Online Application', 'Transcripts', 'English Score'],
+    previousWinners: 500, acceptanceRate: 10, eligibility: 'maybe', matchPercent: 40,
+    country: 'New Zealand',
+    eligibleUniversities: ['University of Auckland', 'University of Otago', 'Victoria University of Wellington', 'Massey University'],
+    eligibleCourses: ['Climate Change', 'Renewable Energy', 'Agriculture', 'Public Sector Management'],
+    financialBreakdown: [
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Living Allowance', amount: 'NZ$531/week', type: 'monthly' },
+      { label: 'Establishment Allowance', amount: 'NZ$3,000', type: 'upfront' },
+      { label: 'Medical Insurance', amount: 'Covered', type: 'waiver' }
+    ],
+    consultantSecret: 'Like other government development scholarships (Chevening, Australia Awards), Manaaki requires a strict 2-year return home policy. The courses you choose MUST align with the specific development sectors prioritized for your home country on the Manaaki website.',
+    applicationSteps: [
+      { step: 1, title: 'Check Eligibility Questionnaire', description: 'Complete the online portal questionnaire to confirm eligibility.' },
+      { step: 2, title: 'Submit Online Application', description: 'Choose your courses and complete the essay questions.' },
+      { step: 3, title: 'Psychometric Testing & Interview', description: 'Shortlisted candidates undergo testing and an interview.' }
+    ],
+    documentChecklist: [
+      { name: 'Motivation Essays', consultantTip: 'Focus heavily on how your study will directly impact the development goals of your home country.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'February 1', event: 'Applications Open' },
+      { date: 'February 28', event: 'Applications Close' },
+      { date: 'May - July', event: 'Interviews' },
+      { date: 'September', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'Return home for 2 years post-graduation.',
+      'Maintain satisfactory academic progress.'
+    ],
+    disbursementMethod: 'Fortnightly direct deposit.'
   }
 ];
