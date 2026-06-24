@@ -2122,5 +2122,103 @@ export const scholarships: Scholarship[] = [
       'Maintain satisfactory research progress.'
     ],
     disbursementMethod: 'Fortnightly direct deposit.'
+  },
+  {
+    id: 'it-1', name: 'Invest Your Talent in Italy', amount: '€8,100/yr + Tuition Exemption', amountValue: 8100,
+    description: 'Scholarship offered by the Italian Ministry of Foreign Affairs for students from select countries pursuing Master\'s degrees in Engineering, Advanced Technologies, Architecture, Design, or Economics.',
+    deadline: '2025-03-01', requiredDocs: ['Academic Transcripts', 'Video Resume', 'English Certificate'],
+    previousWinners: 150, acceptanceRate: 15, eligibility: 'maybe', matchPercent: 40,
+    country: 'Italy',
+    eligibleUniversities: ['Politecnico di Milano', 'Sapienza University of Rome', 'University of Padua', 'Politecnico di Torino'],
+    eligibleCourses: ['Engineering', 'Architecture', 'Design', 'Economics', 'Management'],
+    financialBreakdown: [
+      { label: 'Living Grant', amount: '€900/mo (for 9 months)', type: 'monthly' },
+      { label: 'Tuition Fee', amount: 'Full Exemption', type: 'waiver' }
+    ],
+    consultantSecret: 'This scholarship uniquely requires a 1-minute "Video Resume". This video is the deciding factor. Do not just read your CV; show your personality, your passion for Italian design/engineering, and your specific career goals. A mandatory 3-month internship at an Italian company is part of the scholarship program.',
+    applicationSteps: [
+      { step: 1, title: 'Apply to University', description: 'You must apply for admission to one of the participating Master\'s programs.' },
+      { step: 2, title: 'Submit IYT Application', description: 'Submit the separate IYT scholarship application online, including the video resume.' }
+    ],
+    documentChecklist: [
+      { name: 'Video Resume', consultantTip: '1 minute max. Keep it professional but creative. Good lighting and clear audio are crucial.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'January', event: 'Applications Open' },
+      { date: 'March 1', event: 'Application Deadline' },
+      { date: 'June', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'Must complete a 3-month full-time internship at an Italian company.',
+      'Must attend Italian language courses.'
+    ],
+    disbursementMethod: 'Quarterly direct deposit to an Italian bank account.'
+  },
+  {
+    id: 'be-1', name: 'VLIR-UOS Scholarship', amount: 'Full Ride + €1,150/mo', amountValue: 25000,
+    description: 'Fully funded scholarships for students from 31 developing countries to study English-taught Master\'s programs in Flanders, Belgium.',
+    deadline: '2025-02-28 (Varies by program)', requiredDocs: ['Motivation Letter', 'Professional Experience Proof', 'Academic Records'],
+    previousWinners: 130, acceptanceRate: 10, eligibility: 'maybe', matchPercent: 50,
+    country: 'Belgium',
+    eligibleUniversities: ['KU Leuven', 'Ghent University', 'University of Antwerp', 'Vrije Universiteit Brussel'],
+    eligibleCourses: ['Water Resources', 'Rural Development', 'Global Health', 'Statistics', 'Marine Ecology'],
+    financialBreakdown: [
+      { label: 'Living Allowance', amount: '€1,150/mo', type: 'monthly' },
+      { label: 'Tuition Fees', amount: 'Full Coverage', type: 'waiver' },
+      { label: 'Travel & Logistics', amount: 'Flight + €700 Logistics allowance', type: 'upfront' }
+    ],
+    consultantSecret: 'VLIR-UOS is strongly development-oriented. They heavily favor candidates who already have relevant professional experience in their home country (NGOs, government, academia). Your motivation letter must clearly explain how this specific Belgian degree will help you solve a specific developmental challenge back home.',
+    applicationSteps: [
+      { step: 1, title: 'Check Eligibility', description: 'Ensure your country is on the VLIR-UOS list of 31 eligible nations.' },
+      { step: 2, title: 'Apply to Eligible Master\'s', description: 'Apply directly to the specific Master\'s program at the participating Flemish university.' },
+      { step: 3, title: 'Indicate Scholarship Request', description: 'During the university application, indicate that you wish to be considered for the VLIR-UOS scholarship.' }
+    ],
+    documentChecklist: [
+      { name: 'Proof of Professional Experience', consultantTip: 'Employment certificates demonstrating your relevant work experience in a developing country.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'November', event: 'Applications Open' },
+      { date: 'Feb - Mar', event: 'Program Specific Deadlines' },
+      { date: 'May', event: 'Selection Results' }
+    ],
+    maintenanceRules: [
+      'Must return to home country after graduation to apply the acquired knowledge.'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'sg-2', name: 'Nanyang President\'s Graduate Scholarship (NPGS)', amount: 'Full Ride + S$3,200/mo', amountValue: 45000,
+    description: 'Highly competitive, prestigious scholarship for outstanding international students to pursue a PhD at Nanyang Technological University (NTU).',
+    deadline: '2024-12-31', requiredDocs: ['Research Proposal', '2 Academic Referees', 'Publications (Optional but Recommended)'],
+    previousWinners: 30, acceptanceRate: 2, eligibility: 'not-eligible', matchPercent: 10,
+    country: 'Singapore',
+    eligibleUniversities: ['Nanyang Technological University (NTU)'],
+    eligibleCourses: ['All PhD Programs'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: 'S$3,200/mo', type: 'monthly' },
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Conference Allowance', amount: 'S$4,000/yr', type: 'upfront' },
+      { label: 'IT Allowance', amount: 'S$1,500 (One-off)', type: 'upfront' }
+    ],
+    consultantSecret: 'The NPGS requires you to graduate with a First-Class Honours degree (or equivalent). It is extremely competitive. Having a potential NTU supervisor who strongly supports your application is the unspoken prerequisite. Secure a supervisor\'s endorsement before you even apply.',
+    applicationSteps: [
+      { step: 1, title: 'Find a Supervisor', description: 'Identify and contact a potential PhD supervisor at NTU.' },
+      { step: 2, title: 'Submit Online Application', description: 'Apply for admission to the PhD program and select the NPGS option.' }
+    ],
+    documentChecklist: [
+      { name: 'Research Proposal', consultantTip: 'Must be highly innovative and align with the university\'s core research thrusts.', isMandatory: true },
+      { name: 'Academic Referee Reports', consultantTip: 'Your referees must submit their reports online before the deadline.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'October', event: 'Applications Open for August Intake' },
+      { date: 'December 31', event: 'Application Deadline' },
+      { date: 'March', event: 'Interviews' },
+      { date: 'May', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'Maintain a Cumulative Grade Point Average (CGPA) of at least 3.5/5.0.',
+      'Must perform 312 hours of teaching/research duties.'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
   }
 ];
