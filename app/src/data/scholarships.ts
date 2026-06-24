@@ -2028,5 +2028,99 @@ export const scholarships: Scholarship[] = [
       'Maintain good academic standing at U of T.'
     ],
     disbursementMethod: 'Direct tuition waiver and residence funding.'
+  },
+  {
+    id: 'tw-1', name: 'TaiwanICDF Scholarship', amount: 'Full Ride + NT$15,000/mo', amountValue: 18000,
+    description: 'A fully funded scholarship provided by the Taiwan International Cooperation and Development Fund for students from allied and friendly developing nations.',
+    deadline: '2025-03-15', requiredDocs: ['TaiwanICDF App', 'University App', 'Health Certificate', 'Transcripts'],
+    previousWinners: 200, acceptanceRate: 15, eligibility: 'maybe', matchPercent: 55,
+    country: 'Taiwan',
+    eligibleUniversities: ['National Taiwan University', 'National Tsing Hua University', 'Taipei Medical University'],
+    eligibleCourses: ['Agriculture', 'Public Health', 'Engineering', 'Information Technology', 'Business'],
+    financialBreakdown: [
+      { label: 'Living Allowance', amount: 'NT$15,000 - NT$17,000/mo', type: 'monthly' },
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Airfare & Housing', amount: 'Covered', type: 'waiver' }
+    ],
+    consultantSecret: 'You must apply BOTH to the TaiwanICDF portal AND the specific partner university portal. The list of eligible countries is strict. Unlike many Asian scholarships, TaiwanICDF programs are taught entirely in English, so no mandatory Mandarin year is required.',
+    applicationSteps: [
+      { step: 1, title: 'Check Country Eligibility', description: 'Confirm your country is on the official TaiwanICDF list.' },
+      { step: 2, title: 'Apply to University', description: 'Submit an application directly to the specific TaiwanICDF partner program at a Taiwanese university.' },
+      { step: 3, title: 'Submit ICDF Application', description: 'Complete the online ICDF application and submit a physical copy to the ROC (Taiwan) Embassy or Representative Office.' }
+    ],
+    documentChecklist: [
+      { name: 'Health Certificate', consultantTip: 'Must be issued within 3 months of application using the official TaiwanICDF format.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'January 1', event: 'Applications Open' },
+      { date: 'March 15', event: 'Applications Close' },
+      { date: 'June', event: 'Winners Announced' }
+    ],
+    maintenanceRules: [
+      'Maintain good academic performance (usually above 80/100 average).'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'ie-1', name: 'Government of Ireland International Education Scholarships', amount: '€10,000 + Tuition Exemption', amountValue: 20000,
+    description: 'Prestigious national scholarship awarded to high-calibre students from non-EEA countries to study in Ireland for one year.',
+    deadline: '2025-03-13', requiredDocs: ['University Offer', 'Personal Statement', '2 References'],
+    previousWinners: 60, acceptanceRate: 8, eligibility: 'maybe', matchPercent: 45,
+    country: 'Ireland',
+    eligibleUniversities: ['Trinity College Dublin', 'UCD', 'University of Galway', 'UCC'],
+    eligibleCourses: ['Final Year Bachelor', 'All Masters', 'PhD (1 Year)'],
+    financialBreakdown: [
+      { label: 'Living Stipend', amount: '€10,000 (One-off)', type: 'upfront' },
+      { label: 'Tuition Fee', amount: 'Full Exemption (1 Year)', type: 'waiver' }
+    ],
+    consultantSecret: 'To apply, you MUST already have a conditional or unconditional offer from an eligible Irish Higher Education Institution. The evaluation is heavily weighted towards your personal statement (40 marks) and your academic record (40 marks). Focus on how you will be an ambassador for Ireland.',
+    applicationSteps: [
+      { step: 1, title: 'Secure an Offer', description: 'Apply early to an Irish university and get your offer letter.' },
+      { step: 2, title: 'Apply via HEA Portal', description: 'Submit your application on the Higher Education Authority (HEA) portal.' }
+    ],
+    documentChecklist: [
+      { name: 'Offer Letter', consultantTip: 'Conditional offers are perfectly fine, but you must have one.', isMandatory: true },
+      { name: 'Personal Statement', consultantTip: 'Explain your interest in Ireland and how you will promote links with your home country.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'December', event: 'Call for Applications Opens' },
+      { date: 'March 13', event: 'Deadline' },
+      { date: 'June', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'Applicable for one year only.'
+    ],
+    disbursementMethod: 'Paid in two €5,000 installments.'
+  },
+  {
+    id: 'au-1', name: 'Australian Government Research Training Program (RTP)', amount: 'Full Ride + AUD 34,400/yr', amountValue: 55000,
+    description: 'Fully funded scholarship for domestic and international students undertaking a Research Doctorate or Research Masters degree.',
+    deadline: '2025-08-31 (Varies by Uni)', requiredDocs: ['Research Proposal', 'Publications', 'Supervisor Acceptance'],
+    previousWinners: 1000, acceptanceRate: 10, eligibility: 'maybe', matchPercent: 35,
+    country: 'Australia',
+    eligibleUniversities: ['All Australian Universities (e.g., ANU, UniMelb, UNSW)'],
+    eligibleCourses: ['PhD Programs', 'Master by Research'],
+    financialBreakdown: [
+      { label: 'Living Stipend', amount: 'AUD $34,400/yr', type: 'monthly' },
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Health Cover (OSHC)', amount: 'Covered', type: 'waiver' }
+    ],
+    consultantSecret: 'RTP is decentralized. The government gives the money to universities, and universities pick the winners. Your number one priority is finding a supervisor who will champion your application to the university faculty committee. Publications in Q1/Q2 journals are almost mandatory for international students to win.',
+    applicationSteps: [
+      { step: 1, title: 'Find a Supervisor', description: 'Email potential supervisors with your CV and a 2-page research proposal.' },
+      { step: 2, title: 'Apply for Admission & RTP', description: 'When you apply for the PhD, you usually just check a box to be considered for the RTP.' }
+    ],
+    documentChecklist: [
+      { name: 'Expression of Interest (EOI)', consultantTip: 'Many faculties require an EOI to be approved before you can formally apply.', isMandatory: true },
+      { name: 'Research Proposal', consultantTip: 'Must be highly detailed and align with the supervisor\'s grants/research focus.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'Variable', event: 'Check specific university websites.' },
+      { date: 'August - October', event: 'Common deadlines for Semester 1 (Feb) start.' }
+    ],
+    maintenanceRules: [
+      'Maintain satisfactory research progress.'
+    ],
+    disbursementMethod: 'Fortnightly direct deposit.'
   }
 ];
