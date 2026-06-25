@@ -2611,5 +2611,101 @@ export const scholarships: Scholarship[] = [
       'Must return to your country of citizenship for a minimum of two years after your award has ended.'
     ],
     disbursementMethod: 'Monthly stipend via a prepaid card or bank transfer.'
+  },
+  {
+    id: 'tw-2', name: 'MOE Taiwan Scholarship', amount: 'Tuition Waiver + NT$ 20,000/mo', amountValue: 12000,
+    description: 'Offered by the Ministry of Education (MOE) of Taiwan to encourage outstanding international students to undertake degree studies in Taiwan.',
+    deadline: '2025-03-31', requiredDocs: ['Academic Transcripts', '2 LORs', 'Study Plan', 'Language Proficiency'],
+    previousWinners: 200, acceptanceRate: 15, eligibility: 'maybe', matchPercent: 45,
+    country: 'Taiwan',
+    eligibleUniversities: ['National Taiwan University', 'National Tsing Hua University', 'National Cheng Kung University', 'Most Taiwanese Universities'],
+    eligibleCourses: ['All Bachelors', 'All Masters', 'All PhDs'],
+    financialBreakdown: [
+      { label: 'Tuition & Academic Fees', amount: 'Up to NT$ 40,000/semester', type: 'waiver' },
+      { label: 'Monthly Stipend', amount: 'NT$ 15,000 (BA) / NT$ 20,000 (MA/PhD)', type: 'monthly' }
+    ],
+    consultantSecret: 'If you want to study in English, apply for the English-taught programs. However, if you apply for a Mandarin-taught program, you MUST provide a TOCFL Level 3 certificate. Apply through the Taiwan Embassy/Representative Office in your home country. Networking with the local embassy staff can sometimes give you an edge.',
+    applicationSteps: [
+      { step: 1, title: 'Apply to Universities', description: 'Apply directly to your chosen Taiwanese universities for admission.' },
+      { step: 2, title: 'Apply to Embassy', description: 'Submit the MOE Scholarship application to the Taiwanese Embassy or Representative Office in your home country.' }
+    ],
+    documentChecklist: [
+      { name: 'University Acceptance', consultantTip: 'While you can apply without it initially, you MUST provide a copy of the admission letter by late June to secure the scholarship.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'February', event: 'Applications Open' },
+      { date: 'March 31', event: 'General Deadline (Varies by Embassy)' },
+      { date: 'May - June', event: 'Interviews & Results' }
+    ],
+    maintenanceRules: [
+      'Maintain a minimum academic average (usually 80% for postgraduates).'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'sa-2', name: 'KFUPM Fully Funded Scholarship', amount: 'Full Ride + Monthly Stipend', amountValue: 35000,
+    description: 'King Fahd University of Petroleum and Minerals (KFUPM) offers fully-funded MS and PhD scholarships for exceptional international students, focusing on engineering, science, and business.',
+    deadline: '2024-12-12', requiredDocs: ['Statement of Purpose', '3 LORs', 'IELTS/TOEFL', 'GRE (Required for PhD, Optional MS)'],
+    previousWinners: 250, acceptanceRate: 20, eligibility: 'maybe', matchPercent: 50,
+    country: 'Saudi Arabia',
+    eligibleUniversities: ['King Fahd University of Petroleum and Minerals (KFUPM)'],
+    eligibleCourses: ['Engineering', 'Computer Science', 'Physics', 'Chemistry', 'Business'],
+    financialBreakdown: [
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Monthly Stipend', amount: 'Covered', type: 'monthly' },
+      { label: 'Housing', amount: 'Free Furnished Housing on Campus', type: 'waiver' },
+      { label: 'Medical & Flights', amount: 'Covered + Annual Flight', type: 'upfront' }
+    ],
+    consultantSecret: 'KFUPM is one of the top engineering universities in the Middle East. They prioritize applicants with strong quantitative skills. Including a high GRE score and having publications (even for Master\'s applicants) drastically increases your chances. It is an all-male university for undergraduates, but open to females for graduate studies in select disciplines.',
+    applicationSteps: [
+      { step: 1, title: 'Online Application', description: 'Complete the online application portal and upload all mandatory documents.' },
+      { step: 2, title: 'Department Evaluation', description: 'Your application is evaluated by the specific department.' },
+      { step: 3, title: 'Interview', description: 'Shortlisted candidates will be invited for an online interview.' }
+    ],
+    documentChecklist: [
+      { name: 'GRE Score', consultantTip: 'Aim for a Quant score of 160+. It is a massive differentiator.', isMandatory: false }
+    ],
+    timeline: [
+      { date: 'September - December', event: 'Application Window for Fall Admission' },
+      { date: 'February - March', event: 'Interviews' },
+      { date: 'April', event: 'Final Decisions' }
+    ],
+    maintenanceRules: [
+      'Maintain a CGPA of 3.0 out of 4.0.'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'hk-1', name: 'Hong Kong PhD Fellowship Scheme (HKPFS)', amount: 'Full Tuition + HK$331,200/yr', amountValue: 55000,
+    description: 'Established by the Research Grants Council of Hong Kong to attract the best and brightest students from around the world to pursue their PhD studies in Hong Kong.',
+    deadline: '2024-12-01', requiredDocs: ['Research Proposal', '2 Academic Referees', 'Transcripts', 'English Proficiency'],
+    previousWinners: 300, acceptanceRate: 4, eligibility: 'not-eligible', matchPercent: 15,
+    country: 'Hong Kong',
+    eligibleUniversities: ['University of Hong Kong (HKU)', 'CUHK', 'HKUST', 'CityU', 'PolyU', 'HKBU', 'Lingnan', 'EdUHK'],
+    eligibleCourses: ['All PhD Programs'],
+    financialBreakdown: [
+      { label: 'Annual Stipend', amount: 'HK$331,200 (approx. US$42,460)', type: 'monthly' },
+      { label: 'Conference/Travel', amount: 'HK$13,800/yr', type: 'upfront' },
+      { label: 'Tuition Waiver', amount: 'Usually offered by the host university', type: 'waiver' }
+    ],
+    consultantSecret: 'This is fiercely competitive. The HKPFS looks for academic excellence, research ability, and leadership. You must secure the strong backing of a potential supervisor at a Hong Kong university BEFORE you apply. The universities act as the gatekeepers and nominate their best candidates to the RGC.',
+    applicationSteps: [
+      { step: 1, title: 'Initial Application to RGC', description: 'Submit an initial application to the Research Grants Council to get a reference number.' },
+      { step: 2, title: 'Apply to Universities', description: 'Submit full PhD applications to your chosen universities, quoting your HKPFS reference number.' },
+      { step: 3, title: 'University Nomination', description: 'Universities nominate their top candidates to the RGC for the final selection.' }
+    ],
+    documentChecklist: [
+      { name: 'Research Proposal', consultantTip: 'Must be highly original, well-structured, and clearly aligned with your proposed supervisor\'s expertise.', isMandatory: true },
+      { name: 'Evidence of Leadership', consultantTip: 'Include any awards, extracurricular leadership roles, or community service.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'September - December', event: 'Application Window' },
+      { date: 'January - March', event: 'University Interviews and Nominations' },
+      { date: 'April', event: 'Final Results Announced by RGC' }
+    ],
+    maintenanceRules: [
+      'Maintain outstanding research progress and academic standing.'
+    ],
+    disbursementMethod: 'Monthly stipend and annual conference allowance.'
   }
 ];
