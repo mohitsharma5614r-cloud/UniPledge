@@ -2513,5 +2513,103 @@ export const scholarships: Scholarship[] = [
       'Maintain strong academic progress.'
     ],
     disbursementMethod: 'Stipend and direct fee coverage.'
+  },
+  {
+    id: 'nz-2', name: 'University of Auckland International Student Excellence Scholarship', amount: 'Up to NZ$10,000', amountValue: 10000,
+    description: 'A prestigious scholarship for new international students undertaking undergraduate or postgraduate study at the University of Auckland.',
+    deadline: '2025-04-18', requiredDocs: ['Academic Transcripts', 'University Offer Letter', 'Motivation Letter'],
+    previousWinners: 50, acceptanceRate: 15, eligibility: 'maybe', matchPercent: 55,
+    country: 'New Zealand',
+    eligibleUniversities: ['University of Auckland'],
+    eligibleCourses: ['All Bachelors', 'All Masters', 'Postgraduate Diplomas'],
+    financialBreakdown: [
+      { label: 'Tuition Fee Discount', amount: 'Up to NZ$10,000', type: 'waiver' }
+    ],
+    consultantSecret: 'This is a merit-based scholarship primarily focused on your previous academic performance. You must have an unconditional offer (or a conditional offer based only on English language results) before you can apply. Apply for your degree programme well in advance to ensure you have the offer letter in time for the scholarship deadline.',
+    applicationSteps: [
+      { step: 1, title: 'Apply for Admission', description: 'Apply for an eligible programme at the University of Auckland.' },
+      { step: 2, title: 'Receive Offer', description: 'Obtain an unconditional or conditional offer of study.' },
+      { step: 3, title: 'Apply for Scholarship', description: 'Complete the online scholarship application form.' }
+    ],
+    documentChecklist: [
+      { name: 'University Offer Letter', consultantTip: 'Crucial prerequisite. Apply for admission months before the scholarship deadline.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'March', event: 'Scholarship Applications Open' },
+      { date: 'April 18', event: 'Application Deadline' },
+      { date: 'June', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'Must enrol full-time in the approved programme.'
+    ],
+    disbursementMethod: 'Applied directly as a credit to your tuition fees.'
+  },
+  {
+    id: 'ae-2', name: 'Khalifa University Graduate Scholarship', amount: 'Full Ride + AED 8,000/mo', amountValue: 40000,
+    description: 'Generous fully-funded scholarships for international students pursuing Master\'s or PhD degrees in STEM/Medicine at Khalifa University in Abu Dhabi.',
+    deadline: '2025-04-30', requiredDocs: ['Statement of Purpose', '2 Recommendation Letters', 'GRE (for Engineering/Science)', 'Research Statement (PhD)'],
+    previousWinners: 150, acceptanceRate: 20, eligibility: 'maybe', matchPercent: 40,
+    country: 'United Arab Emirates',
+    eligibleUniversities: ['Khalifa University'],
+    eligibleCourses: ['Engineering', 'Science', 'Medicine', 'Computer Science'],
+    financialBreakdown: [
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Monthly Stipend', amount: 'AED 8,000/mo (MSc) / AED 10,000/mo (PhD)', type: 'monthly' },
+      { label: 'Accommodation', amount: 'Free University Housing', type: 'waiver' },
+      { label: 'Flights', amount: 'Annual Return Ticket', type: 'upfront' }
+    ],
+    consultantSecret: 'Khalifa University highly values high GRE scores, even if they state it is optional for some programs. A strong quantitative GRE score drastically improves your chances of securing the full-ride tier. For PhDs, reaching out to potential supervisors beforehand is strongly advised.',
+    applicationSteps: [
+      { step: 1, title: 'Online Application', description: 'Submit the admission application online.' },
+      { step: 2, title: 'Scholarship Selection', description: 'All admitted international graduate students are automatically evaluated for the scholarship.' }
+    ],
+    documentChecklist: [
+      { name: 'GRE Score', consultantTip: 'Aim for a very high Quantitative score to stand out.', isMandatory: false },
+      { name: 'Research Statement', consultantTip: 'Essential for PhD applicants to show alignment with Khalifa\'s research centers.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'January', event: 'Applications Open for Fall' },
+      { date: 'April 30', event: 'Application Deadline' },
+      { date: 'June - July', event: 'Admission and Scholarship Offers' }
+    ],
+    maintenanceRules: [
+      'Maintain a minimum CGPA of 3.3 for MSc and 3.5 for PhD.',
+      'Commit to research activities.'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'uk-3', name: 'Chevening Scholarships', amount: 'Full Ride (Tuition + Living + Travel)', amountValue: 50000,
+    description: 'The UK government’s global scholarship programme, funded by the FCDO, offering future leaders fully-funded Master\'s degrees in the UK.',
+    deadline: '2024-11-05 (Reopens Aug 2025)', requiredDocs: ['4 Essays', '2 References', 'Unconditional UK Uni Offer (Later)'],
+    previousWinners: 1500, acceptanceRate: 2, eligibility: 'not-eligible', matchPercent: 10,
+    country: 'UK',
+    eligibleUniversities: ['Any UK University'],
+    eligibleCourses: ['Any 1-year Master\'s degree'],
+    financialBreakdown: [
+      { label: 'Tuition Fees', amount: 'Full Coverage (MBA capped at £22,000)', type: 'waiver' },
+      { label: 'Living Stipend', amount: 'Monthly allowance based on location', type: 'monthly' },
+      { label: 'Travel Costs', amount: 'Return flights + Visa fee + Arrival allowance', type: 'upfront' }
+    ],
+    consultantSecret: 'Chevening is purely about leadership and networking. The 4 essays (Leadership, Networking, Studying in the UK, Career Plan) are the absolute core of your application. You MUST have 2 years (2,800 hours) of work experience before applying. Also, you must select 3 eligible UK Master\'s courses—apply to them independently and secure an unconditional offer by mid-July.',
+    applicationSteps: [
+      { step: 1, title: 'Online Application', description: 'Submit the Chevening application with your 4 essays.' },
+      { step: 2, title: 'Apply to UK Universities', description: 'Apply independently to 3 UK Master\'s courses.' },
+      { step: 3, title: 'Interview', description: 'If shortlisted, attend an interview at the British Embassy/High Commission.' }
+    ],
+    documentChecklist: [
+      { name: '4 Chevening Essays', consultantTip: 'Use the STAR (Situation, Task, Action, Result) method for your leadership and networking essays. Be specific about your future goals.', isMandatory: true },
+      { name: 'Work Experience', consultantTip: 'Must prove at least 2 years of work/volunteer experience.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'August - November', event: 'Application Window' },
+      { date: 'February', event: 'Shortlist Announced' },
+      { date: 'February - April', event: 'Interviews' },
+      { date: 'June', event: 'Final Results' }
+    ],
+    maintenanceRules: [
+      'Must return to your country of citizenship for a minimum of two years after your award has ended.'
+    ],
+    disbursementMethod: 'Monthly stipend via a prepaid card or bank transfer.'
   }
 ];
