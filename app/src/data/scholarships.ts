@@ -2319,5 +2319,97 @@ export const scholarships: Scholarship[] = [
       'Maintain academic excellence.'
     ],
     disbursementMethod: 'Quarterly direct deposit.'
+  },
+  {
+    id: 'dk-1', name: 'Danish Government Scholarships', amount: 'Full Tuition + DKK 6,090/mo', amountValue: 20000,
+    description: 'Scholarships for highly qualified non-EU/EEA students studying for a Master\'s degree at participating Danish universities.',
+    deadline: '2025-01-15 (Varies by Uni)', requiredDocs: ['Academic Transcripts', 'Motivation Letter', 'English Proficiency'],
+    previousWinners: 80, acceptanceRate: 12, eligibility: 'maybe', matchPercent: 45,
+    country: 'Denmark',
+    eligibleUniversities: ['University of Copenhagen', 'Aarhus University', 'Technical University of Denmark (DTU)', 'Aalborg University'],
+    eligibleCourses: ['All Masters', 'Engineering', 'Life Sciences', 'Social Sciences'],
+    financialBreakdown: [
+      { label: 'Tuition Fee Waiver', amount: 'Full or Partial', type: 'waiver' },
+      { label: 'Living Grant', amount: 'DKK 6,090/mo (Optional, depends on Uni)', type: 'monthly' }
+    ],
+    consultantSecret: 'There is no separate application for this scholarship. When you apply for admission to a Danish university as a non-EU citizen, you are automatically assessed for it. However, the exact benefits (full waiver vs partial waiver vs waiver + living grant) are entirely up to the individual university\'s discretion.',
+    applicationSteps: [
+      { step: 1, title: 'Apply to University', description: 'Submit your Master\'s application before the January/February deadline.' },
+      { step: 2, title: 'Automatic Assessment', description: 'If you are ranked among the very best applicants, the university will offer you the scholarship.' }
+    ],
+    documentChecklist: [
+      { name: 'Motivation Letter', consultantTip: 'Since there is no separate scholarship essay, your main admission essay must be flawless and clearly show your academic brilliance.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'January 15', event: 'Common Admission Deadline' },
+      { date: 'March - April', event: 'Scholarship Offers Sent' }
+    ],
+    maintenanceRules: [
+      'Must maintain satisfactory academic progress (30 ECTS per semester).'
+    ],
+    disbursementMethod: 'Tuition waiver; stipends paid monthly if applicable.'
+  },
+  {
+    id: 'fi-1', name: 'Finland Scholarship', amount: 'First Year Tuition + €5,000', amountValue: 15000,
+    description: 'Awarded by Finnish universities to top non-EU/EEA students applying for Master’s programs, covering the first year\'s tuition and providing a relocation grant.',
+    deadline: '2025-01-17', requiredDocs: ['University Application', 'Transcripts', 'Motivation Letter'],
+    previousWinners: 150, acceptanceRate: 20, eligibility: 'maybe', matchPercent: 60,
+    country: 'Finland',
+    eligibleUniversities: ['University of Helsinki', 'Aalto University', 'Tampere University', 'University of Turku'],
+    eligibleCourses: ['All English-taught Masters', 'Information Technology', 'Business', 'Engineering'],
+    financialBreakdown: [
+      { label: 'Tuition Fee', amount: '100% Exemption (First Year)', type: 'waiver' },
+      { label: 'Relocation Grant', amount: '€5,000 (One-off)', type: 'upfront' }
+    ],
+    consultantSecret: 'The Finland Scholarship specifically covers only your FIRST year. However, almost all Finnish universities offer a 50-100% tuition waiver for the second year IF you complete a certain number of credits (usually 55 ECTS) during your first year. So treat it as a full ride, provided you study hard.',
+    applicationSteps: [
+      { step: 1, title: 'Studyinfo Portal', description: 'Apply during the joint application period (usually early January) on Studyinfo.fi.' },
+      { step: 2, title: 'Tick the Box', description: 'Check the "I am applying for a scholarship" box on the application form.' }
+    ],
+    documentChecklist: [
+      { name: 'Application Documents', consultantTip: 'Ensure all specific university requirements (like SAT/GRE for some programs) are met.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'January 3 - 17', event: 'Joint Application Period' },
+      { date: 'Late March', event: 'Results Published' }
+    ],
+    maintenanceRules: [
+      'Must complete 55 ECTS in the first year to secure second-year funding from the university.'
+    ],
+    disbursementMethod: 'Tuition waiver + €5,000 transferred to a Finnish bank account upon arrival.'
+  },
+  {
+    id: 'mx-1', name: 'Mexican Government Scholarship for International Students', amount: 'Full Tuition + $13,000 MXN/mo', amountValue: 8000,
+    description: 'Offered by AMEXCID, this scholarship covers full tuition, health insurance, and a monthly stipend for Bachelors, Masters, PhDs, or Postdoctoral research in Mexico.',
+    deadline: '2025-06-28', requiredDocs: ['Acceptance Letter', 'CV', 'Medical Certificate', 'Motivation Letter'],
+    previousWinners: 500, acceptanceRate: 25, eligibility: 'maybe', matchPercent: 55,
+    country: 'Mexico',
+    eligibleUniversities: ['UNAM', 'Tec de Monterrey (ITESM)', 'IPN', 'Colegio de México'],
+    eligibleCourses: ['All disciplines EXCEPT Business Administration, Plastic Surgery, Accounting, Marketing, Dentistry'],
+    financialBreakdown: [
+      { label: 'Monthly Stipend', amount: '$13,202 MXN (Master) / $16,502 MXN (PhD)', type: 'monthly' },
+      { label: 'Tuition & Registration', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Medical Insurance', amount: 'IMSS Coverage', type: 'waiver' },
+      { label: 'Flight', amount: 'International flight upon graduation', type: 'upfront' }
+    ],
+    consultantSecret: 'You MUST secure an acceptance letter from a participating Mexican institution before applying. Programs are taught in Spanish, so you need proof of Advanced Spanish proficiency (DELE B2 or equivalent). This is a phenomenal opportunity to access top-tier Latin American universities like UNAM or Tec de Monterrey almost for free.',
+    applicationSteps: [
+      { step: 1, title: 'University Acceptance', description: 'Apply and get accepted into an eligible program at a participating Mexican university.' },
+      { step: 2, title: 'SIGCA Portal', description: 'Register and upload all documents in Spanish on the SIGCA portal.' }
+    ],
+    documentChecklist: [
+      { name: 'Acceptance Letter', consultantTip: 'Must explicitly state the start and end dates of the program.', isMandatory: true },
+      { name: 'Motivation Letter', consultantTip: 'Must outline your reasons for studying in Mexico and how you will apply the knowledge in your home country.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'May - June', event: 'SIGCA Portal Open' },
+      { date: 'August', event: 'Results Announced' },
+      { date: 'September - December', event: 'Scholarships Begin' }
+    ],
+    maintenanceRules: [
+      'Maintain an average of 8/10 on the Mexican grading scale.',
+      'Must pass all courses in the ordinary period.'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
   }
 ];
