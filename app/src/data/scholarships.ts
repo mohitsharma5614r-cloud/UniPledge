@@ -2707,5 +2707,105 @@ export const scholarships: Scholarship[] = [
       'Maintain outstanding research progress and academic standing.'
     ],
     disbursementMethod: 'Monthly stipend and annual conference allowance.'
+  },
+  {
+    id: 'qa-1', name: 'Qatar University Scholarship', amount: 'Full Tuition + QAR 500/mo', amountValue: 15000,
+    description: 'Qatar University offers fully funded scholarships to outstanding international students to pursue Bachelor\'s or Master\'s degrees.',
+    deadline: '2025-02-28', requiredDocs: ['Academic Transcripts', 'Language Test', 'Passport', 'Health Certificate'],
+    previousWinners: 100, acceptanceRate: 15, eligibility: 'maybe', matchPercent: 40,
+    country: 'Qatar',
+    eligibleUniversities: ['Qatar University'],
+    eligibleCourses: ['All Bachelors', 'Select Masters', 'Arabic for Non-Native Speakers'],
+    financialBreakdown: [
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Monthly Stipend', amount: 'QAR 500/mo', type: 'monthly' },
+      { label: 'Accommodation', amount: 'Free University Housing + Transport', type: 'waiver' },
+      { label: 'Flights', amount: 'Annual Return Ticket', type: 'upfront' }
+    ],
+    consultantSecret: 'This scholarship is extremely competitive, especially for the Bachelor\'s level. Your high school grades must be near perfect (95%+). For the Arabic program, no prior Arabic knowledge is required, but you must show a strong motivation to learn the language and culture.',
+    applicationSteps: [
+      { step: 1, title: 'Apply for Admission', description: 'Apply online for admission to Qatar University.' },
+      { step: 2, title: 'Apply for Scholarship', description: 'During the admission application, select the "International Students Scholarship" option.' }
+    ],
+    documentChecklist: [
+      { name: 'Attested Transcripts', consultantTip: 'Transcripts must be translated and officially attested by the Ministry of Foreign Affairs in your country and the Qatar Embassy.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'January', event: 'Applications Open' },
+      { date: 'February 28', event: 'Application Deadline' },
+      { date: 'May - June', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'Maintain a minimum cumulative GPA of 3.0.',
+      'Must successfully complete 12 credit hours per semester.'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'bn-1', name: 'Brunei Darussalam Government Scholarship', amount: 'Full Ride + BND 500/mo', amountValue: 20000,
+    description: 'Fully funded scholarships by the Government of Brunei for foreign students to study Diplomas, Undergraduate, and Postgraduate Degrees at specific Brunei universities.',
+    deadline: '2025-02-15', requiredDocs: ['Application Form', '3 LORs', 'Security Clearance', 'Medical Cert'],
+    previousWinners: 50, acceptanceRate: 10, eligibility: 'maybe', matchPercent: 35,
+    country: 'Brunei',
+    eligibleUniversities: ['Universiti Brunei Darussalam (UBD)', 'Universiti Islam Sultan Sharif Ali (UNISSA)', 'Universiti Teknologi Brunei (UTB)'],
+    eligibleCourses: ['All Programs offered by the universities'],
+    financialBreakdown: [
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Monthly Stipend', amount: 'BND 500/mo', type: 'monthly' },
+      { label: 'Meals Allowance', amount: 'BND 150/mo', type: 'monthly' },
+      { label: 'Accommodation', amount: 'Free Residential College', type: 'waiver' },
+      { label: 'Flights', amount: 'Return economy class ticket', type: 'upfront' }
+    ],
+    consultantSecret: 'Brunei is a strict Islamic country. Your application must reflect respect for their cultural values. The application process requires you to get a security clearance from your local police and a nomination from your government (Ministry of Foreign Affairs or Education). Without these, your application will be instantly rejected.',
+    applicationSteps: [
+      { step: 1, title: 'Download Application Form', description: 'Get the form from the Ministry of Foreign Affairs Brunei website.' },
+      { step: 2, title: 'Government Endorsement', description: 'Get the form endorsed by your home country\'s Ministry of Foreign Affairs or National Focal Point.' },
+      { step: 3, title: 'Email Application', description: 'Submit the completed form and all documents via email.' }
+    ],
+    documentChecklist: [
+      { name: 'Endorsement Form', consultantTip: 'Must be stamped and signed by an official from your government.', isMandatory: true },
+      { name: 'Security Clearance', consultantTip: 'A recent police clearance certificate from your home country.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'December', event: 'Applications Open' },
+      { date: 'February 15', event: 'Application Deadline' },
+      { date: 'June', event: 'Results Announced' }
+    ],
+    maintenanceRules: [
+      'Must abide by the rules of the university and the laws of Brunei.'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'my-1', name: 'Malaysian International Scholarship (MIS)', amount: 'Full Tuition + RM 1,500/mo', amountValue: 12000,
+    description: 'An initiative by the Malaysian Government to attract the best brains from around the world to pursue advanced academic studies in Malaysia.',
+    deadline: '2025-06-25', requiredDocs: ['Admission Letter', 'Academic Transcripts', 'Research Proposal (PhD)', '2 LORs'],
+    previousWinners: 100, acceptanceRate: 15, eligibility: 'maybe', matchPercent: 50,
+    country: 'Malaysia',
+    eligibleUniversities: ['Universiti Malaya (UM)', 'Universiti Sains Malaysia (USM)', 'Universiti Putra Malaysia (UPM)', 'Most Malaysian Public/Private Unis'],
+    eligibleCourses: ['Master\'s', 'PhD Programs', 'Postdoctoral Studies'],
+    financialBreakdown: [
+      { label: 'Tuition Fees', amount: 'Paid directly to university', type: 'waiver' },
+      { label: 'Monthly Allowance', amount: 'RM 1,500/mo', type: 'monthly' }
+    ],
+    consultantSecret: 'You MUST already have an offer of admission from a Malaysian university to apply. Since the MIS deadline is usually in June, you need to apply to the universities between January and March to secure the admission letter in time.',
+    applicationSteps: [
+      { step: 1, title: 'Secure Admission', description: 'Apply and get accepted into a postgraduate program at a participating Malaysian university.' },
+      { step: 2, title: 'Online MIS Application', description: 'Fill out the online application on the Ministry of Higher Education portal.' }
+    ],
+    documentChecklist: [
+      { name: 'Admission Letter', consultantTip: 'Unconditional or conditional offers are accepted, but you must have it before applying.', isMandatory: true },
+      { name: 'Research Proposal', consultantTip: 'For PhD applicants, this must align with Malaysia\'s national priority areas (e.g., green tech, biotech, Islamic finance).', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'May', event: 'Applications Open' },
+      { date: 'Late June', event: 'Application Deadline' },
+      { date: 'August - September', event: 'Interviews & Results' }
+    ],
+    maintenanceRules: [
+      'Maintain a CGPA of at least 3.5/4.0.',
+      'Must not undertake any paid employment during the scholarship period.'
+    ],
+    disbursementMethod: 'Monthly direct deposit.'
   }
 ];
