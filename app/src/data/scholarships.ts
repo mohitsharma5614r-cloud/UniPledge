@@ -2411,5 +2411,107 @@ export const scholarships: Scholarship[] = [
       'Must pass all courses in the ordinary period.'
     ],
     disbursementMethod: 'Monthly direct deposit.'
+  },
+  {
+    id: 'hu-1', name: 'Stipendium Hungaricum Scholarship', amount: 'Full Tuition + HUF 43,700/mo', amountValue: 10000,
+    description: 'The Hungarian Government\'s most prestigious scholarship program, offering thousands of fully funded spots for international students across all degree levels.',
+    deadline: '2025-01-15', requiredDocs: ['Motivation Letter', 'Medical Certificate', 'School Certificates'],
+    previousWinners: 4500, acceptanceRate: 18, eligibility: 'maybe', matchPercent: 60,
+    country: 'Hungary',
+    eligibleUniversities: ['Eötvös Loránd University', 'University of Debrecen', 'University of Szeged', 'Budapest University of Technology'],
+    eligibleCourses: ['All Bachelors', 'All Masters', 'All PhDs', 'Medicine', 'Engineering'],
+    financialBreakdown: [
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Monthly Stipend', amount: 'HUF 43,700/mo (BA/MA) / HUF 140,000/mo (PhD)', type: 'monthly' },
+      { label: 'Accommodation', amount: 'Free Dormitory or HUF 40,000/mo', type: 'waiver' },
+      { label: 'Medical Insurance', amount: 'Covered', type: 'waiver' }
+    ],
+    consultantSecret: 'This scholarship relies heavily on bilateral agreements. Your home country\'s "Sending Partner" (usually the Ministry of Education) must officially nominate you. You cannot win, no matter how good your grades are, if your home country does not nominate you. Always check your local ministry\'s internal deadlines, which are often earlier than the Hungarian deadline.',
+    applicationSteps: [
+      { step: 1, title: 'Apply on DreamApply', description: 'Submit your application and choose up to 2 study programs on the official Hungarian portal.' },
+      { step: 2, title: 'Apply to Sending Partner', description: 'Simultaneously submit any required documents to your home country\'s Ministry of Education for nomination.' },
+      { step: 3, title: 'University Entrance Exams', description: 'If nominated, the Hungarian universities will contact you for online entrance exams or interviews.' }
+    ],
+    documentChecklist: [
+      { name: 'Medical Certificate', consultantTip: 'Must use their specific form, proving you do not have certain infectious diseases.', isMandatory: true },
+      { name: 'Motivation Letter', consultantTip: '1 page minimum. Explain why Hungary and why this specific program.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'November', event: 'Applications Open' },
+      { date: 'January 15', event: 'Application Deadline' },
+      { date: 'March - May', event: 'Entrance Exams' },
+      { date: 'July', event: 'Final Results' }
+    ],
+    maintenanceRules: [
+      'Must earn at least 36 credits in an academic year.',
+      'Must attend Hungarian as a foreign language course in the first year (for BA/MA).'
+    ],
+    disbursementMethod: 'Monthly direct deposit to a Hungarian bank account.'
+  },
+  {
+    id: 'at-1', name: 'Ernst Mach Grant - ASEA-UNINET', amount: '€1,250/mo', amountValue: 11250,
+    description: 'Austrian government grant targeting postgraduates and postdocs from specific Asian countries (Indonesia, Malaysia, Philippines, Thailand, Vietnam) to study/research in Austria.',
+    deadline: '2025-03-01', requiredDocs: ['Research Proposal', '2 LORs', 'Consent of Austrian Supervisor'],
+    previousWinners: 100, acceptanceRate: 15, eligibility: 'maybe', matchPercent: 40,
+    country: 'Austria',
+    eligibleUniversities: ['University of Vienna', 'TU Wien', 'Medical University of Vienna', 'University of Graz'],
+    eligibleCourses: ['PhD Programs', 'Postdoctoral Research', 'Music Practice (9 months max)'],
+    financialBreakdown: [
+      { label: 'Monthly Grant', amount: '€1,250/mo', type: 'monthly' },
+      { label: 'Travel Subsidy', amount: 'Max €1,000', type: 'upfront' },
+      { label: 'Tuition Fee Exemption', amount: 'Covered', type: 'waiver' }
+    ],
+    consultantSecret: 'You CANNOT apply for this grant without a "Written consent of the supervisor at the Austrian host university". This is the hardest part. You must spend months cold-emailing Austrian professors with a stellar research proposal before the application even opens.',
+    applicationSteps: [
+      { step: 1, title: 'Find an Austrian Supervisor', description: 'Identify an academic at an Austrian university willing to host your research.' },
+      { step: 2, title: 'Apply on Scholarships.at', description: 'Submit the application completely online.' }
+    ],
+    documentChecklist: [
+      { name: 'Written Consent of Supervisor', consultantTip: 'An official letter from the Austrian professor confirming they will host and supervise you.', isMandatory: true },
+      { name: 'Research Proposal', consultantTip: 'Must be highly detailed (3-5 pages) outlining exactly what you will research in Austria.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'October', event: 'Applications Open' },
+      { date: 'March 1', event: 'Application Deadline' },
+      { date: 'June', event: 'Selection Committee Meeting' }
+    ],
+    maintenanceRules: [
+      'Must remain in Austria during the grant period and focus solely on research.'
+    ],
+    disbursementMethod: 'Monthly direct deposit via OeAD.'
+  },
+  {
+    id: 'za-1', name: 'Mastercard Foundation Scholars Program (UCT)', amount: 'Full Ride (Tuition + Living + Travel)', amountValue: 30000,
+    description: 'Fully funded scholarship at the University of Cape Town for academically talented students from Sub-Saharan Africa who face economic barriers.',
+    deadline: '2024-09-30 (Reopens mid-2025)', requiredDocs: ['UCT Application', 'Scholars Program Form', 'Financial Needs Proof'],
+    previousWinners: 60, acceptanceRate: 5, eligibility: 'maybe', matchPercent: 20,
+    country: 'South Africa',
+    eligibleUniversities: ['University of Cape Town (UCT)'],
+    eligibleCourses: ['Honours', 'Master\'s Programs'],
+    financialBreakdown: [
+      { label: 'Tuition Fees', amount: 'Full Exemption', type: 'waiver' },
+      { label: 'Living Allowance', amount: 'Covered (Stipend + Housing)', type: 'monthly' },
+      { label: 'Travel & Visa', amount: 'Covered', type: 'upfront' }
+    ],
+    consultantSecret: 'This scholarship is strictly for Sub-Saharan African citizens. The selection committee looks for extreme resilience. Your essays must highlight a clear history of overcoming severe financial or social hardship, coupled with a track record of community service ("give-back" ethos).',
+    applicationSteps: [
+      { step: 1, title: 'Apply to UCT', description: 'You must first apply for an Honours or Master\'s degree at UCT.' },
+      { step: 2, title: 'Submit Mastercard App', description: 'Submit the separate Mastercard Foundation Scholars Program application form with financial documents.' }
+    ],
+    documentChecklist: [
+      { name: 'Proof of Financial Need', consultantTip: 'Bank statements, sworn affidavits, or tax certificates proving you cannot afford the studies.', isMandatory: true },
+      { name: 'Community Service Record', consultantTip: 'Evidence of volunteering or community leadership.', isMandatory: true }
+    ],
+    timeline: [
+      { date: 'July', event: 'Applications Open' },
+      { date: 'September 30', event: 'Deadline' },
+      { date: 'November', event: 'Interviews' },
+      { date: 'December', event: 'Offers Made' }
+    ],
+    maintenanceRules: [
+      'Must participate in the program\'s leadership and mentoring activities.',
+      'Maintain strong academic progress.'
+    ],
+    disbursementMethod: 'Stipend and direct fee coverage.'
   }
 ];
