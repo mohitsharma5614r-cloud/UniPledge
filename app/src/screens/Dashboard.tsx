@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
-import { FileText, Plane, Trophy, Home, Search, Sparkles, User, FileCheck, Mic, ArrowRight, Bell, Activity, ChevronRight, BrainCircuit, ShieldAlert, Globe } from 'lucide-react';
+import { FileText, Plane, Trophy, Home, Search, Sparkles, User, FileCheck, Mic, ArrowRight, Bell, Activity, ChevronRight, BrainCircuit, ShieldAlert, Globe, PlaneTakeoff, CreditCard, MapPin } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { useUnlock } from '@/context/UnlockContext';
 import { useAuth } from '@/context/AuthContext';
@@ -186,19 +186,36 @@ export default function Dashboard() {
               </div>
             </motion.div>
 
-            {/* Document Vault Placeholder */}
+            {/* Global Travel & Logistics (Travelpayouts Integration) */}
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35 }} className="p-6 rounded-none border border-zinc-200 dark:border-zinc-800 bg-[#faf9f6] dark:bg-zinc-900">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="text-[11px] font-serif font-bold uppercase tracking-widest text-slate-900 dark:text-white">Document Vault</h3>
-                <ShieldAlert className="w-4 h-4 text-amber-600" />
+                <h3 className="text-[11px] font-serif font-bold uppercase tracking-widest text-slate-900 dark:text-white">Global Logistics Hub</h3>
+                <Globe className="w-4 h-4 text-emerald-600" />
               </div>
               <div className="space-y-3">
-                {['Passport (Scan)', 'Letters of Recommendation', 'Academic Transcripts'].map((doc, idx) => (
-                  <div key={idx} className="flex items-center justify-between p-3 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black">
-                    <span className="text-xs font-bold text-slate-900 dark:text-white font-serif">{doc}</span>
-                    <button className="text-[9px] font-bold uppercase tracking-widest text-amber-600 hover:text-amber-700">Upload</button>
+                <a href="https://tpembars.com/NTQ0NTc5.js?t=544579" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black hover:bg-zinc-50 dark:hover:bg-zinc-950 transition-colors cursor-pointer group">
+                  <div className="flex items-center gap-3">
+                    <PlaneTakeoff className="w-4 h-4 text-slate-900 dark:text-zinc-400 group-hover:text-emerald-500 transition-colors" />
+                    <span className="text-xs font-bold text-slate-900 dark:text-white font-serif">Book Global Flights</span>
                   </div>
-                ))}
+                  <button className="text-[9px] font-bold uppercase tracking-widest text-emerald-600">Open <ChevronRight className="w-3 h-3 inline" /></button>
+                </a>
+                
+                <div className="flex items-center justify-between p-3 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black hover:bg-zinc-50 dark:hover:bg-zinc-950 transition-colors cursor-pointer group">
+                  <div className="flex items-center gap-3">
+                    <MapPin className="w-4 h-4 text-slate-900 dark:text-zinc-400 group-hover:text-amber-500 transition-colors" />
+                    <span className="text-xs font-bold text-slate-900 dark:text-white font-serif">Secure Accommodation</span>
+                  </div>
+                  <button className="text-[9px] font-bold uppercase tracking-widest text-amber-600">Pending</button>
+                </div>
+                
+                <div className="flex items-center justify-between p-3 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black hover:bg-zinc-50 dark:hover:bg-zinc-950 transition-colors cursor-pointer group">
+                  <div className="flex items-center gap-3">
+                    <CreditCard className="w-4 h-4 text-slate-900 dark:text-zinc-400 group-hover:text-indigo-500 transition-colors" />
+                    <span className="text-xs font-bold text-slate-900 dark:text-white font-serif">Forex & Blocked Account</span>
+                  </div>
+                  <button className="text-[9px] font-bold uppercase tracking-widest text-indigo-600">Pending</button>
+                </div>
               </div>
             </motion.div>
 
