@@ -55,18 +55,6 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg" style={{ color: 'var(--text-primary)' }}>Headquarters</h3>
-                    <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>
-                      Microsoft Startups Hub<br />
-                      Bengaluru, Karnataka, India
-                    </p>
-                  </div>
-                </div>
               </div>
             </div>
 
