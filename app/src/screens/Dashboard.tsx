@@ -193,7 +193,7 @@ export default function Dashboard() {
                 <Globe className="w-4 h-4 text-emerald-600" />
               </div>
               <div className="space-y-3">
-                <a href="https://tpembars.com/NTQ0NTc5.js?t=544579" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black hover:bg-zinc-50 dark:hover:bg-zinc-950 transition-colors cursor-pointer group">
+                <a href="https://www.makemytrip.com/flights/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black hover:bg-zinc-50 dark:hover:bg-zinc-950 transition-colors cursor-pointer group">
                   <div className="flex items-center gap-3">
                     <PlaneTakeoff className="w-4 h-4 text-slate-900 dark:text-zinc-400 group-hover:text-emerald-500 transition-colors" />
                     <span className="text-xs font-bold text-slate-900 dark:text-white font-serif">Book Global Flights</span>
