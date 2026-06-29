@@ -40,7 +40,7 @@ export default function Contact() {
                   <div>
                     <h3 className="font-semibold text-lg" style={{ color: 'var(--text-primary)' }}>Email Us</h3>
                     <p className="text-sm mt-1 mb-2" style={{ color: 'var(--text-secondary)' }}>For general inquiries and support.</p>
-                    <a href="mailto:support@unipledge.ai" className="font-bold hover:underline" style={{ color: 'var(--primary-color)' }}>support@unipledge.ai</a>
+                    <a href="mailto:support@unipledge.in" className="font-bold hover:underline" style={{ color: 'var(--primary-color)' }}>support@unipledge.in</a>
                   </div>
                 </div>
 
@@ -51,7 +51,7 @@ export default function Contact() {
                   <div>
                     <h3 className="font-semibold text-lg" style={{ color: 'var(--text-primary)' }}>Partnerships</h3>
                     <p className="text-sm mt-1 mb-2" style={{ color: 'var(--text-secondary)' }}>For universities and financial institutions.</p>
-                    <a href="mailto:partners@unipledge.ai" className="font-bold hover:underline" style={{ color: 'var(--primary-color)' }}>partners@unipledge.ai</a>
+                    <a href="mailto:partners@unipledge.in" className="font-bold hover:underline" style={{ color: 'var(--primary-color)' }}>partners@unipledge.in</a>
                   </div>
                 </div>
 
