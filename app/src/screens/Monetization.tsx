@@ -21,7 +21,7 @@ const proFeatures = [
 ];
 
 export default function Monetization() {
-  const { isUnlocked, unlock } = useUnlock();
+  const { isUnlocked, unlockSecrets } = useUnlock();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
@@ -76,7 +76,7 @@ export default function Monetization() {
             });
             const verifyData = await verifyRes.json();
             if (verifyData.status === 'ok') {
-              unlock();
+              unlockSecrets();
               navigate('/dashboard');
             } else {
               alert('Payment verification failed.');
