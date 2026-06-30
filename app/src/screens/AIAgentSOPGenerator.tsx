@@ -34,6 +34,7 @@ export default function AIAgentSOPGenerator() {
 
   // Result State
   const [report, setReport] = useState<ConsultantResponse | null>(null);
+  const [loading, setLoading] = useState(false);
 
   // Derived state
   const selectedUni = universities.find(u => u.id === selectedUniId);
@@ -43,6 +44,89 @@ export default function AIAgentSOPGenerator() {
   useEffect(() => {
     if (apiKey) localStorage.setItem('GEMINI_API_KEY', apiKey);
   }, [apiKey]);
+
+  const loadRazorpayScript = () => {
+    return new Promise((resolve) => {
+      const script = document.createElement('script');
+      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.body.appendChild(script);
+    });
+  };
+
+  const handlePayment = async () => {
+    setLoading(true);
+    try {
+      const res = await loadRazorpayScript();
+      if (!res) {
+        alert('Razorpay SDK failed to load. Check your connection.');
+        setLoading(false);
+        return;
+      }
+
+      // Create Order on Backend
+      const orderRes = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: 49 }),
+      });
+      
+      const order = await orderRes.json();
+      if (order.error) throw new Error(order.error);
+
+      // Initialize Razorpay Checkout
+      const options = {
+        key: 'rzp_live_T7rmuwdwt0lDOF',
+        amount: order.amount,
+        currency: order.currency,
+        name: 'UniPledge',
+        description: 'AI Strategy Report',
+        order_id: order.id,
+        handler: async function (response: any) {
+          try {
+            const verifyRes = await fetch('/api/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              }),
+            });
+            const verifyData = await verifyRes.json();
+            if (verifyData.status === 'ok') {
+              setHasPaid(true);
+            } else {
+              alert('Payment verification failed.');
+            }
+          } catch (err) {
+            console.error('Verify error', err);
+            alert('Error verifying payment.');
+          }
+        },
+        prefill: {
+          name: 'Executive Client',
+          email: 'client@example.com',
+          contact: '9999999999',
+        },
+        theme: {
+          color: '#0f172a',
+        },
+      };
+
+      const rzp = new (window as any).Razorpay(options);
+      rzp.on('payment.failed', function (response: any) {
+        alert(`Payment Failed: ${response.error.description}`);
+      });
+      rzp.open();
+    } catch (err) {
+      console.error(err);
+      alert('Error initiating payment');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const compileUniversitySecrets = () => {
     if (!selectedUni) return "No specific university selected.";
@@ -171,10 +255,11 @@ export default function AIAgentSOPGenerator() {
                 </div>
 
                 <button 
-                  onClick={() => setHasPaid(true)}
-                  className="px-10 py-4 bg-slate-900 text-white rounded-none font-serif font-bold text-[11px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 mx-auto hover:bg-slate-800 transition-colors shadow-xl"
+                  onClick={handlePayment}
+                  disabled={loading}
+                  className="px-10 py-4 bg-slate-900 text-white rounded-none font-serif font-bold text-[11px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 mx-auto hover:bg-slate-800 transition-colors shadow-xl disabled:opacity-50"
                 >
-                  Commission Strategy — ₹49 <ChevronRight className="w-4 h-4" />
+                  {loading ? 'Processing...' : 'Commission Strategy — ₹49'} <ChevronRight className="w-4 h-4" />
                 </button>
                 <p className="mt-5 text-[9px] font-bold uppercase tracking-[0.2em] text-[#a0937d] dark:text-zinc-500">Strictly Confidential &middot; Instant Execution</p>
               </div>
