@@ -87,11 +87,10 @@ export default function Footer() {
             </p>
           </div>
           <div className="flex gap-4">
-            {['LinkedIn', 'YouTube', 'Instagram', 'X'].map((social) => (
-              <span key={social} className="text-xs cursor-pointer transition-colors hover:text-white" style={{ color: 'var(--text-tertiary)' }}>
-                {social}
-              </span>
-            ))}
+            <a href="#" className="text-xs transition-colors hover:text-white" style={{ color: 'var(--text-tertiary)' }}>LinkedIn</a>
+            <a href="#" className="text-xs transition-colors hover:text-white" style={{ color: 'var(--text-tertiary)' }}>YouTube</a>
+            <a href="https://www.instagram.com/unipledge?igsh=c3A4eHRsdmJlanN0" target="_blank" rel="noopener noreferrer" className="text-xs transition-colors hover:text-white" style={{ color: 'var(--text-tertiary)' }}>Instagram</a>
+            <a href="#" className="text-xs transition-colors hover:text-white" style={{ color: 'var(--text-tertiary)' }}>X</a>
           </div>
         </div>
       </div>
