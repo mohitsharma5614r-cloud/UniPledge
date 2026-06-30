@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, ShieldCheck, Compass, Briefcase, Globe, FileCheck } from 'lucide-react';
+import { Check, ShieldCheck, Compass, Briefcase, Globe, FileCheck, Loader2 } from 'lucide-react';
+import { useUnlock } from '@/context/UnlockContext';
+import { useNavigate } from 'react-router-dom';
 
 const freeFeatures = [
   'Limited University Index Access',
@@ -19,6 +21,94 @@ const proFeatures = [
 ];
 
 export default function Monetization() {
+  const { isUnlocked, unlock } = useUnlock();
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+
+  const loadRazorpayScript = () => {
+    return new Promise((resolve) => {
+      const script = document.createElement('script');
+      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.body.appendChild(script);
+    });
+  };
+
+  const handlePayment = async () => {
+    setLoading(true);
+    try {
+      const res = await loadRazorpayScript();
+      if (!res) {
+        alert('Razorpay SDK failed to load. Check your connection.');
+        setLoading(false);
+        return;
+      }
+
+      // Create Order on Backend
+      const orderRes = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: 4999 }),
+      });
+      
+      const order = await orderRes.json();
+      if (order.error) throw new Error(order.error);
+
+      // Initialize Razorpay Checkout
+      const options = {
+        key: 'rzp_live_T7rmuwdwt0lDOF', // Safe to put public/live key_id here
+        amount: order.amount,
+        currency: order.currency,
+        name: 'UniPledge',
+        description: 'Private Client Retainer',
+        order_id: order.id,
+        handler: async function (response: any) {
+          try {
+            const verifyRes = await fetch('/api/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              }),
+            });
+            const verifyData = await verifyRes.json();
+            if (verifyData.status === 'ok') {
+              unlock();
+              navigate('/dashboard');
+            } else {
+              alert('Payment verification failed.');
+            }
+          } catch (err) {
+            console.error('Verify error', err);
+            alert('Error verifying payment.');
+          }
+        },
+        prefill: {
+          name: 'Executive Client',
+          email: 'client@example.com',
+          contact: '9999999999',
+        },
+        theme: {
+          color: '#0f172a',
+        },
+      };
+
+      const rzp = new (window as any).Razorpay(options);
+      rzp.on('payment.failed', function (response: any) {
+        alert(`Payment Failed: ${response.error.description}`);
+      });
+      rzp.open();
+    } catch (err) {
+      console.error(err);
+      alert('Error initiating payment');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen pt-24 px-4 pb-24 bg-white dark:bg-[#0a0a0a]">
       <div className="max-w-5xl mx-auto">
@@ -58,7 +148,7 @@ export default function Monetization() {
               ))}
             </ul>
 
-            <button className="w-full py-4 border border-zinc-300 dark:border-zinc-700 text-[10px] font-bold uppercase tracking-widest text-slate-900 dark:text-white hover:bg-white dark:hover:bg-zinc-900 transition-colors">
+            <button disabled className="w-full py-4 border border-zinc-300 dark:border-zinc-700 text-[10px] font-bold uppercase tracking-widest text-slate-900 dark:text-white hover:bg-white dark:hover:bg-zinc-900 transition-colors opacity-50 cursor-not-allowed">
               Current Tier
             </button>
           </motion.div>
@@ -87,8 +177,12 @@ export default function Monetization() {
               ))}
             </ul>
 
-            <button className="w-full py-4 bg-slate-900 dark:bg-white text-white dark:text-black text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors shadow-lg">
-              Initiate Retainer
+            <button 
+              onClick={handlePayment} 
+              disabled={loading || isUnlocked}
+              className="w-full py-4 bg-slate-900 dark:bg-white text-white dark:text-black text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors shadow-lg disabled:opacity-70 flex items-center justify-center gap-2"
+            >
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : isUnlocked ? 'Retainer Active' : 'Initiate Retainer'}
             </button>
           </motion.div>
         </div>
