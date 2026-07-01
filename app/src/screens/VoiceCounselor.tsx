@@ -254,7 +254,7 @@ export default function VoiceCounselor() {
       </div>
 
       {/* Control Bar */}
-      <div className="fixed bottom-0 left-0 right-0 p-8 flex justify-center items-center gap-6 bg-gradient-to-t from-black to-transparent">
+      <div className="fixed bottom-0 left-0 right-0 p-8 flex justify-center items-center gap-6 bg-gradient-to-t from-black to-transparent z-50">
         {callState !== 'idle' && (
           <button 
             onClick={() => setIsMuted(!isMuted)}
