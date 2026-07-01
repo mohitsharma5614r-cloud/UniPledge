@@ -121,28 +121,26 @@ export default function Dashboard() {
                     <p className="text-sm max-w-xl leading-relaxed mb-8 text-slate-300 font-light border-l-2 border-amber-500 pl-4 italic">
                       "{aiDossier.executiveSummary}"
                     </p>
-                    {/* Private Client Modules */}
-                    {isUnlocked && (
-                      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
-                        className="col-span-1 md:col-span-2 lg:col-span-3 p-8 border border-amber-500/30 bg-gradient-to-r from-amber-500/10 to-transparent relative overflow-hidden group mb-8">
-                        <div className="absolute inset-0 bg-amber-500/5 group-hover:bg-amber-500/10 transition-colors" />
-                        <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-                          <div>
-                            <div className="flex items-center gap-2 mb-2">
-                              <ShieldCheck className="w-5 h-5 text-amber-500" />
-                              <span className="text-[10px] font-bold uppercase tracking-widest text-amber-500">Live AI Voice Counselor</span>
-                            </div>
-                            <h3 className="font-serif text-2xl text-white mb-2">Speak with Sarah (AI)</h3>
-                            <p className="text-sm text-zinc-400 font-serif max-w-xl">
-                              Bypass traditional text. Initiate a secure, real-time voice call with our proprietary Ivy-League AI counselor.
-                            </p>
+                    {/* Live AI Voice Counselor Module */}
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
+                      className="col-span-1 md:col-span-2 lg:col-span-3 p-8 border border-amber-500/30 bg-gradient-to-r from-amber-500/10 to-transparent relative overflow-hidden group mb-8">
+                      <div className="absolute inset-0 bg-amber-500/5 group-hover:bg-amber-500/10 transition-colors" />
+                      <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div>
+                          <div className="flex items-center gap-2 mb-2">
+                            <ShieldCheck className="w-5 h-5 text-amber-500" />
+                            <span className="text-[10px] font-bold uppercase tracking-widest text-amber-500">Live AI Voice Counselor</span>
                           </div>
-                          <Link to="/voice-counselor" className="px-8 py-4 bg-amber-500 text-black font-bold uppercase tracking-widest text-[10px] hover:bg-amber-400 transition-colors flex items-center gap-2 shrink-0 rounded-full shadow-[0_0_20px_rgba(245,158,11,0.3)]">
-                            <Mic className="w-4 h-4" /> Start Voice Session
-                          </Link>
+                          <h3 className="font-serif text-2xl text-white mb-2">Speak with Sarah (AI)</h3>
+                          <p className="text-sm text-zinc-400 font-serif max-w-xl">
+                            Bypass traditional text. Initiate a secure, real-time voice call with our proprietary Ivy-League AI counselor.
+                          </p>
                         </div>
-                      </motion.div>
-                    )}
+                        <Link to="/voice-counselor" className="px-8 py-4 bg-amber-500 text-black font-bold uppercase tracking-widest text-[10px] hover:bg-amber-400 transition-colors flex items-center gap-2 shrink-0 rounded-full shadow-[0_0_20px_rgba(245,158,11,0.3)]">
+                          <Mic className="w-4 h-4" /> Start Voice Session
+                        </Link>
+                      </div>
+                    </motion.div>
                     <div className="flex flex-wrap gap-4">
                       <Link to="/ai-consultant" className="px-6 py-3 bg-white text-slate-900 border border-slate-900 font-serif font-bold text-xs uppercase tracking-widest flex items-center gap-2 hover:bg-slate-100 transition-colors">
                         Generate Target SOP <ArrowRight className="w-4 h-4" />
