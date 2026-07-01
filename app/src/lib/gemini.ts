@@ -139,3 +139,36 @@ DO NOT INCLUDE ANY MARKDOWN OUTSIDE THE JSON. MUST BE STRICT JSON.
     throw new Error("Failed to generate profile dossier: " + error.message);
   }
 }
+
+export async function chatWithVoiceCounselor(apiKey: string, userMessage: string, history: {role: string, parts: {text: string}[]}[]): Promise<string> {
+  const systemPrompt = `You are Sarah, an elite Ivy League study-abroad counselor for UniPledge. 
+You are speaking on a live voice call with a student. Keep your answers concise, empathetic, conversational, and highly actionable (1-3 short sentences). 
+DO NOT use markdown, lists, or long paragraphs because this will be spoken out loud via text-to-speech. 
+If they ask about chances, be brutally honest but encouraging.`;
+
+  try {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        },
+        contents: [...history, { role: 'user', parts: [{ text: userMessage }] }],
+        generationConfig: { temperature: 0.7 }
+      })
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`API Error ${res.status}: ${errText}`);
+    }
+
+    const json = await res.json();
+    return json.candidates[0].content.parts[0].text;
+  } catch (error: any) {
+    console.error("Gemini API Error:", error);
+    throw new Error("Failed to get voice response: " + error.message);
+  }
+}

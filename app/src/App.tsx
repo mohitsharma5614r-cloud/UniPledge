@@ -39,6 +39,7 @@ const Terms = lazy(() => import('@/screens/Terms'));
 const Contact = lazy(() => import('@/screens/Contact'));
 const Cookies = lazy(() => import('@/screens/Cookies'));
 const Auth = lazy(() => import('@/screens/Auth'));
+const VoiceCounselor = lazy(() => import('@/screens/VoiceCounselor'));
 
 function AppLayout({ children, hideFooter = false }: { children: React.ReactNode; hideFooter?: boolean }) {
   return (
@@ -71,6 +72,7 @@ function AppRoutes() {
         <Route path="/community" element={<AppLayout><Community /></AppLayout>} />
         <Route path="/mentors" element={<AppLayout><SeniorConnect /></AppLayout>} />
         <Route path="/counselor" element={<ProtectedRoute><AppLayout hideFooter><AICounselor /></AppLayout></ProtectedRoute>} />
+        <Route path="/voice-counselor" element={<ProtectedRoute><AppLayout hideFooter><VoiceCounselor /></AppLayout></ProtectedRoute>} />
         <Route path="/jobs" element={<AppLayout><JobsInternships /></AppLayout>} />
         <Route path="/timeline" element={<ProtectedRoute><AppLayout><StudentTimeline /></AppLayout></ProtectedRoute>} />
         <Route path="/pricing" element={<AppLayout><Monetization /></AppLayout>} />
