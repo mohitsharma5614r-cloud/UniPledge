@@ -115,27 +115,6 @@ export default function Dashboard() {
                   <FileCheck className="w-3.5 h-3.5" /> AI Strategy Architect Insight
                 </div>
 
-                {/* Live AI Voice Counselor Module - ALWAYS VISIBLE */}
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
-                  className="mt-6 p-8 border border-amber-500/30 bg-gradient-to-r from-amber-500/10 to-transparent relative overflow-hidden group mb-8">
-                  <div className="absolute inset-0 bg-amber-500/5 group-hover:bg-amber-500/10 transition-colors" />
-                  <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <ShieldCheck className="w-5 h-5 text-amber-500" />
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-amber-500">Live AI Voice Counselor</span>
-                      </div>
-                      <h3 className="font-serif text-2xl text-white mb-2">Speak with Sarah (AI)</h3>
-                      <p className="text-sm text-zinc-400 font-serif max-w-xl">
-                        Bypass traditional text. Initiate a secure, real-time voice call with our proprietary Ivy-League AI counselor.
-                      </p>
-                    </div>
-                    <Link to="/voice-counselor" className="px-8 py-4 bg-amber-500 text-black font-bold uppercase tracking-widest text-[10px] hover:bg-amber-400 transition-colors flex items-center gap-2 shrink-0 rounded-full shadow-[0_0_20px_rgba(245,158,11,0.3)]">
-                      <Mic className="w-4 h-4" /> Start Voice Session
-                    </Link>
-                  </div>
-                </motion.div>
-
                 {aiDossier ? (
                   <>
                     <h2 className="text-2xl font-serif font-bold mb-3">Target Confirmed: {userProfile.countryPreference.join(', ').toUpperCase()}</h2>
