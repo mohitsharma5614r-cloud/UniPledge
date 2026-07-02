@@ -115,28 +115,6 @@ export default function Dashboard() {
                   <FileCheck className="w-3.5 h-3.5" /> AI Strategy Architect Insight
                 </div>
 
-                {/* GOD-MODE AUTO-APPLY ENGINE */}
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
-                  className="mt-6 p-8 border border-[#00ff41]/50 bg-black relative overflow-hidden group mb-8 shadow-[0_0_30px_rgba(0,255,65,0.1)]">
-                  <div className="absolute inset-0 bg-[#00ff41]/5 group-hover:bg-[#00ff41]/10 transition-colors" />
-                  <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 50% 50%, #00ff41 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
-                  <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <Terminal className="w-5 h-5 text-[#00ff41]" />
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-[#00ff41] animate-pulse">God-Mode Access</span>
-                      </div>
-                      <h3 className="font-mono text-2xl text-white mb-2 tracking-tight">AI Auto-Apply Engine</h3>
-                      <p className="text-sm text-zinc-400 font-serif max-w-xl">
-                        Automatically inject your profile data, bypass university captchas, and submit targeted applications directly to admissions servers.
-                      </p>
-                    </div>
-                    <Link to="/auto-apply" className="px-8 py-4 bg-[#00ff41] text-black font-bold uppercase tracking-widest text-[10px] hover:bg-[#00ff41]/80 transition-colors flex items-center gap-2 shrink-0 shadow-[0_0_20px_rgba(0,255,65,0.4)]">
-                      <Cpu className="w-4 h-4" /> Initialize Engine
-                    </Link>
-                  </div>
-                </motion.div>
-
                 {aiDossier ? (
                   <>
                     <h2 className="text-2xl font-serif font-bold mb-3">Target Confirmed: {userProfile.countryPreference.join(', ').toUpperCase()}</h2>
