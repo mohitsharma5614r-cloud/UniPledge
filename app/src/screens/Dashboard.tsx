@@ -12,7 +12,7 @@ const container: any = { hidden: {}, visible: { transition: { staggerChildren: 0
 const item: any = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100 } } };
 
 // Minimalist Sparkline SVG Component
-const Sparkline = ({ color = "#f59e0b" }) => (
+const Sparkline = ({ color = "#f59e0b" }: { color?: string }) => (
   <svg viewBox="0 0 100 30" className="w-full h-8 mt-4 overflow-visible">
     <motion.path
       d="M0 25 Q15 20 25 15 T50 10 T75 5 T100 0"
@@ -28,7 +28,7 @@ const Sparkline = ({ color = "#f59e0b" }) => (
 );
 
 // Minimalist Circular Progress Component
-const CircularProgress = ({ progress, color = "#10b981" }) => (
+const CircularProgress = ({ progress, color = "#10b981" }: { progress: number, color?: string }) => (
   <div className="relative w-12 h-12 flex items-center justify-center">
     <svg className="w-full h-full transform -rotate-90">
       <circle cx="24" cy="24" r="20" stroke="rgba(255,255,255,0.1)" strokeWidth="3" fill="none" />
