@@ -39,6 +39,7 @@ const Terms = lazy(() => import('@/screens/Terms'));
 const Contact = lazy(() => import('@/screens/Contact'));
 const Cookies = lazy(() => import('@/screens/Cookies'));
 const Auth = lazy(() => import('@/screens/Auth'));
+const AIAutoApplyEngine = lazy(() => import('@/screens/AIAutoApplyEngine'));
 
 function AppLayout({ children, hideFooter = false }: { children: React.ReactNode; hideFooter?: boolean }) {
   return (
@@ -77,6 +78,7 @@ function AppRoutes() {
         <Route path="/evaluate" element={<ProtectedRoute><AppLayout><AIProfileEvaluator /></AppLayout></ProtectedRoute>} />
         <Route path="/sop" element={<ProtectedRoute><AppLayout><VoiceToSOP /></AppLayout></ProtectedRoute>} />
         <Route path="/ai-consultant" element={<ProtectedRoute><AppLayout><AIAgentSOPGenerator /></AppLayout></ProtectedRoute>} />
+        <Route path="/auto-apply" element={<ProtectedRoute><AppLayout hideFooter><AIAutoApplyEngine /></AppLayout></ProtectedRoute>} />
         <Route path="/loans" element={<AppLayout><LoanMarketplace /></AppLayout>} />
         <Route path="/visa-simulator" element={<ProtectedRoute><AppLayout><VisaSimulator /></AppLayout></ProtectedRoute>} />
         <Route path="/about" element={<AppLayout><About /></AppLayout>} />
