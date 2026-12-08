@@ -45,7 +45,7 @@ export default function Navbar() {
           ) : (
             <>
               <Link to="/auth" className="up-nav-login">Log in</Link>
-              <Link to="/auth?mode=signup" className="up-button up-button-dark">Get started <ArrowUpRight size={15} /></Link>
+              <Link to="/auth?mode=signup" className="up-button up-button-blue">Get started <ArrowUpRight size={15} aria-hidden="true" /></Link>
             </>
           )}
         </div>

@@ -88,10 +88,12 @@ export default function Landing() {
           <div className="landing-finder-field landing-finder-destination">
             <MapPin size={20} aria-hidden="true" />
             <div>
-              <label htmlFor="landing-country">Featured destinations</label>
+              <label htmlFor="landing-country">Destination</label>
               <select id="landing-country" name="country" defaultValue="">
                 <option value="">All countries</option>
-                {destinations.map(({ name }) => <option key={name}>{name}</option>)}
+                <optgroup label="Featured destinations">
+                  {destinations.map(({ name }) => <option key={name}>{name}</option>)}
+                </optgroup>
               </select>
             </div>
             <ChevronDown size={16} className="landing-finder-chevron" aria-hidden="true" />

@@ -98,14 +98,14 @@ export default function UniversityExplorer() {
         <div className="grid grid-cols-1 gap-4 min-[570px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((uni) => (
             <article key={uni.id} className="up-panel up-university-card relative flex min-w-0 flex-col overflow-hidden">
-              <div className="aspect-[1.65] overflow-hidden bg-[var(--up-periwinkle)]">
+              <div className="explorer-card-image aspect-[1.65] overflow-hidden bg-[var(--up-periwinkle)]">
                 <CampusImage src={uni.image} lazy />
               </div>
               {uni.hasScholarship && <span className="explorer-scholarship">Scholarships</span>}
-              <button type="button" className="up-circle absolute right-3 top-3 z-10 bg-[var(--surface)] text-[var(--up-blue)]" aria-label={`Save ${uni.name}`} aria-pressed={saved.has(uni.id)} onClick={() => toggleBookmark('university', uni.id)}>
+              <button type="button" className="up-circle explorer-save absolute right-3 top-3 z-10" aria-label={`Save ${uni.name}`} aria-pressed={saved.has(uni.id)} onClick={() => toggleBookmark('university', uni.id)}>
                 <Bookmark size={18} fill={saved.has(uni.id) ? 'currentColor' : 'none'} aria-hidden="true" />
               </button>
-              <div className="flex flex-1 flex-col gap-3 p-4">
+              <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
                 <p className="up-label !tracking-wide text-[var(--up-blue)]"><MapPin size={14} className="shrink-0" aria-hidden="true" /> {uni.city}, {uni.country}</p>
                 <h2 className="font-display text-[29px] leading-none">
                   <button type="button" className="up-card-trigger text-left" onClick={(event) => {
@@ -118,7 +118,7 @@ export default function UniversityExplorer() {
                 </div>
                 <div className="explorer-card-meta">
                   <span><small>Tuition per year</small><strong>{euro.format(uni.tuition)}</strong></span>
-                  <ArrowUpRight size={17} className="text-[var(--up-blue)]" aria-hidden="true" />
+                  <span className="up-circle explorer-card-arrow" aria-hidden="true"><ArrowUpRight size={17} /></span>
                 </div>
               </div>
             </article>

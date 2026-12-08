@@ -42,10 +42,12 @@
   --up-rule: #cecac8;
   --up-blue: #2b59d1;
   --up-blue-hover: #2046ae;
+  --up-blue-soft: #e8edfa;
   --up-periwinkle: #cfdaf5;
   --up-display-font: 'Instrument Serif', Georgia, serif;
   --up-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --up-header-height: 64px;
+  --up-bottom-nav-height: 64px;
   --up-section-gap: clamp(68px, 8vw, 116px);
 }
 
@@ -163,12 +165,32 @@
 
 .up-brand-dot { color: var(--up-blue); }
 .up-nav-links, .up-nav-actions { display: flex; align-items: center; }
-.up-nav-links { gap: clamp(16px, 2.3vw, 33px); }
+.up-nav-links {
+  gap: clamp(2px, 0.6vw, 8px);
+  padding: 3px;
+  border: 1px solid #e0dad5;
+  border-radius: 100px;
+  background: #fdfaf7;
+}
+
+.up-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding-inline: clamp(8px, 1vw, 15px);
+  border-radius: 100px;
+  font: 550 13px / 1.3 Inter, sans-serif;
+  white-space: nowrap;
+  color: var(--up-graphite);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
 .up-nav-actions { justify-content: end; gap: clamp(10px, 1.5vw, 22px); }
-.up-nav-links a { font: 500 12px / 1.25 var(--up-mono); white-space: nowrap; padding-block: 14px; }
 .up-nav-login { white-space: nowrap; min-height: 44px; }
-.up-nav-links a:hover, .up-nav-login:hover, .up-nav-links [aria-current='page'] { color: var(--up-blue); }
-.up-nav-actions .up-button { min-height: 38px; padding: 8px 14px; white-space: nowrap; }
+.up-nav-links a:hover, .up-nav-login:hover { color: var(--up-blue); }
+.up-nav-links a:hover { background: #f1eee9; }
+.up-nav-links a[aria-current='page'] { color: var(--up-blue); background: var(--up-blue-soft); }
+.up-nav-actions .up-button { min-height: 42px; padding: 8px 15px; white-space: nowrap; }
 .up-menu-button, .up-mobile-menu, .up-bottom-nav { display: none; }
 
 .up-footer {
@@ -202,6 +224,7 @@
 @media (max-width: 1023px) {
   .up-header-inner { display: flex; justify-content: space-between; }
   .up-menu-button { display: grid; }
+  .up-menu-button:hover, .up-menu-button[aria-expanded='true'] { color: var(--up-blue); background: var(--up-blue-soft); }
   .up-nav-links, .up-nav-actions { display: none; }
 
   .up-mobile-menu:not([hidden]) {
@@ -213,8 +236,9 @@
   }
 
   .up-mobile-menu > div { padding-block: 8px 20px; }
-  .up-mobile-menu > div > a { display: block; padding: 13px 0; border-bottom: 1px solid var(--up-rule); font: 500 14px / 1.4 var(--up-mono); }
-  .up-mobile-menu [aria-current='page'] { color: var(--up-blue); }
+  .up-mobile-menu > div > a { display: flex; align-items: center; min-height: 46px; padding: 10px 12px; border-radius: 10px; font: 550 15px / 1.4 Inter, sans-serif; }
+  .up-mobile-menu > div > a:hover { background: #eeebe6; }
+  .up-mobile-menu > div > a[aria-current='page'] { color: var(--up-blue); background: var(--up-blue-soft); }
   .up-mobile-actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 17px; }
 
   .up-bottom-nav {
@@ -224,8 +248,8 @@
     z-index: 40;
     justify-content: space-around;
     align-items: center;
-    min-height: 59px;
-    padding: 3px 4px max(3px, env(safe-area-inset-bottom));
+    min-height: calc(var(--up-bottom-nav-height) + env(safe-area-inset-bottom));
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--up-rule);
     background: rgb(246 243 241 / 97%);
     backdrop-filter: blur(12px);
@@ -236,15 +260,18 @@
     display: grid;
     justify-items: center;
     align-content: center;
-    gap: 4px;
-    min-height: 48px;
+    gap: 3px;
+    min-height: 52px;
     padding-inline: 2px;
-    font: 500 clamp(8px, 2.5vw, 10px) / 1.4 var(--up-mono);
+    border-radius: 10px;
+    font: 550 clamp(9px, 2.7vw, 11px) / 1.35 Inter, sans-serif;
     color: var(--up-graphite);
   }
 
+  .up-bottom-nav-icon { display: grid; place-items: center; width: 44px; height: 28px; border-radius: 100px; }
   .up-bottom-nav [aria-current='page'] { color: var(--up-blue); }
-  .up-footer { padding-bottom: calc(59px + env(safe-area-inset-bottom)); }
+  .up-bottom-nav [aria-current='page'] .up-bottom-nav-icon { background: var(--up-blue-soft); }
+  .up-footer { padding-bottom: calc(var(--up-bottom-nav-height) + env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 600px) {

@@ -24,7 +24,7 @@ export default function MobileBottomNav() {
     <nav className="up-bottom-nav" aria-label="Quick navigation">
       {(user ? authTabs : publicTabs).map(({ icon: Icon, label, path }) => (
         <NavLink key={path} to={path} end>
-          <Icon size={20} strokeWidth={1.65} aria-hidden="true" />
+          <span className="up-bottom-nav-icon" aria-hidden="true"><Icon size={19} strokeWidth={1.75} /></span>
           <span>{label}</span>
         </NavLink>
       ))}

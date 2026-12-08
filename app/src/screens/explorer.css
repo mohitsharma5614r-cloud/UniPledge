@@ -23,6 +23,8 @@
   box-shadow: 0 8px 26px rgb(34 36 53 / 8%);
 }
 
+.explorer-search .up-filter { min-height: 38px; }
+
 .explorer-field-label {
   display: block;
   margin-bottom: 6px;
@@ -43,6 +45,19 @@
 
 .explorer-results strong { color: var(--up-ink); font-weight: 650; }
 .explorer-results .up-text-link { color: var(--up-blue); }
+
+.explorer-card-image img { transition: transform 230ms ease; }
+.up-university-card:is(:hover, :focus-within) .explorer-card-image img { transform: scale(1.035); }
+
+.explorer-save, .explorer-card-arrow {
+  color: var(--up-blue);
+  background: var(--surface);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.explorer-save:is(:hover, [aria-pressed='true']) { background: var(--up-blue-soft); border-color: #b7c8f1; }
+.explorer-card-arrow { width: 35px; }
+.up-university-card:is(:hover, :focus-within) .explorer-card-arrow { color: white; background: var(--up-blue); border-color: var(--up-blue); }
 
 .explorer-scholarship {
   position: absolute;
