@@ -1,15 +1,17 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Plus, Calendar, GripVertical } from 'lucide-react';
+import { Calendar, GripVertical, ClipboardList, ArrowUpRight } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
+import { Link } from 'react-router-dom';
+import PageIntro from '@/components/PageIntro';
 
 const columns = [
   { key: 'research', label: 'Research', color: '#9CA3AF' },
-  { key: 'applied', label: 'Applied', color: '#6B46C1' },
+  { key: 'applied', label: 'Applied', color: '#2b59d1' },
   { key: 'under-review', label: 'Under Review', color: '#F59E0B' },
   { key: 'accepted', label: 'Accepted', color: '#10B981' },
   { key: 'rejected', label: 'Rejected', color: '#EF4444' },
-  { key: 'enrolled', label: 'Enrolled', color: '#D4FF00' },
+  { key: 'enrolled', label: 'Enrolled', color: '#4d78db' },
 ];
 
 export default function ApplicationTracker() {
@@ -24,26 +26,27 @@ export default function ApplicationTracker() {
   };
 
   return (
-    <div className="pt-20 px-4 pb-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h1 className="font-display text-2xl md:text-3xl font-semibold" style={{ color: 'var(--text-primary)' }}>My Applications</h1>
-            <p className="text-sm mt-0.5" style={{ color: 'var(--text-secondary)' }}>Drag cards to update status</p>
-          </div>
-          <button className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium border" style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}>
-            <Plus className="w-4 h-4" /> Add
-          </button>
-        </div>
+    <div className="up-shell up-interior">
+      <PageIntro label="Application tracker" title="My applications" description="Keep an eye on deadlines and move applications through each stage." />
 
+      {applications.length === 0 && (
+        <section className="up-panel mb-5 p-6 sm:p-8">
+          <span className="up-icon-tile mb-3"><ClipboardList size={22} aria-hidden="true" /></span>
+          <h2 className="up-section-title">Your application board is empty</h2>
+          <p className="mb-4 mt-2 text-sm text-[var(--up-graphite)]">Start by exploring universities and deciding where you want to apply.</p>
+          <Link to="/explore" className="up-button up-button-blue">Explore universities <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        </section>
+      )}
+
+      <div>
         <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory">
           {columns.map((col) => {
             const colApps = applications.filter((a) => a.stage === col.key);
             const isDropTarget = dragOverCol === col.key;
             return (
               <motion.div key={col.key} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }}
-                className={`flex-shrink-0 w-72 snap-start rounded-xl p-4 transition-colors ${isDropTarget ? 'ring-2 ring-dashed' : ''}`}
-                style={{ backgroundColor: 'var(--surface-secondary)', ...{ ...(isDropTarget ? { outline: `2px dashed ${col.color}` } : {}) } }}
+                className={`up-panel w-[min(275px,80vw)] shrink-0 snap-start p-4 transition-colors ${isDropTarget ? 'ring-2 ring-dashed' : ''}`}
+                style={{ backgroundColor: 'var(--surface-secondary)', outline: isDropTarget ? `2px dashed ${col.color}` : undefined }}
                 onDragOver={(e) => { e.preventDefault(); setDragOverCol(col.key); }}
                 onDragLeave={() => setDragOverCol(null)}
                 onDrop={(e) => { e.preventDefault(); handleDrop(col.key); }}>

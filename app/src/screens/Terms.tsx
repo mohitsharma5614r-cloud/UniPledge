@@ -1,24 +1,13 @@
-import { Scale, AlertCircle, FileText, CheckCircle2 } from 'lucide-react';
+import PageIntro from '@/components/PageIntro';
+import { AlertCircle, FileText, CheckCircle2 } from 'lucide-react';
 
 export default function Terms() {
   return (
-    <div className="min-h-screen pt-24 pb-24" style={{ backgroundColor: 'var(--canvas)' }}>
-      <div className="max-w-4xl mx-auto px-4 lg:px-8">
-        
-        {/* Header */}
-        <div className="mb-12 border-b pb-8" style={{ borderColor: 'var(--border)' }}>
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-900/30 flex items-center justify-center">
-              <Scale className="w-6 h-6 text-purple-600 dark:text-purple-400" />
-            </div>
-            <h1 className="text-4xl font-display font-bold" style={{ color: 'var(--text-primary)' }}>Terms of Service</h1>
-          </div>
-          <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
-        </div>
+    <div className="up-shell up-interior">
+      <div className="mx-auto max-w-4xl">
+        <PageIntro label="UniPledge policies" title="Terms of Service" description={<>Last updated {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</>} />
 
-        {/* Content */}
-        <div className="space-y-12 prose prose-lg max-w-none dark:prose-invert">
-          
+        <div className="up-panel up-readable space-y-6 p-5 sm:p-8">
           <section>
             <h2 className="text-2xl font-bold flex items-center gap-2 mb-4" style={{ color: 'var(--text-primary)' }}>
               <FileText className="w-5 h-5 text-blue-500" /> 1. Acceptance of Terms

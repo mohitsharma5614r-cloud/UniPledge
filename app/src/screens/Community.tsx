@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowBigUp, ArrowBigDown, MessageCircle, Share2, Bookmark, Image as ImageIcon, BarChart3, Link2, Send, BadgeCheck, Flame, TrendingUp, Users, Award, Hash, MoreHorizontal, FileText, ChevronRight } from 'lucide-react';
@@ -69,13 +70,13 @@ export default function Community() {
               </div>
 
               {/* Premium Promo Box */}
-              <div className="border border-slate-900 dark:border-white bg-slate-900 dark:bg-white p-6 relative overflow-hidden">
+              <div className="relative overflow-hidden rounded-[22px] bg-[#14213e] p-6 text-white">
                 <div className="absolute -right-4 -bottom-4 opacity-5"><Award className="w-32 h-32 text-white dark:text-black" /></div>
-                <h3 className="text-xs font-serif font-bold text-white dark:text-black mb-2 uppercase tracking-widest relative z-10">Join the Advisory</h3>
-                <p className="text-[10px] font-serif italic text-slate-300 dark:text-slate-600 mb-6 relative z-10">Distribute your institutional knowledge to incoming clients and earn capital.</p>
-                <button className="relative z-10 w-full py-3 border border-white/20 dark:border-black/20 text-white dark:text-black text-[9px] uppercase tracking-[0.2em] font-bold hover:bg-white/10 dark:hover:bg-black/5 transition-colors">
-                  Submit Credentials
-                </button>
+                <h3 className="relative z-10 mb-2 font-display text-3xl leading-none">Become a mentor</h3>
+                <p className="relative z-10 mb-4 text-sm leading-relaxed text-[#dce5fc]">Share your experience with students preparing to study abroad.</p>
+                <Link to="/mentors" className="up-button relative z-10 w-full bg-[#fffaf3] text-[#14213e] hover:bg-[#dce5fc]">
+                  Visit student mentors
+                </Link>
               </div>
 
             </div>
@@ -124,7 +125,7 @@ export default function Community() {
                         </button>
                       ))}
                     </div>
-                    <button onClick={handlePost} disabled={!newPost.trim()} className="flex items-center gap-2 px-6 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-black text-[9px] uppercase tracking-[0.2em] font-bold transition-colors hover:bg-slate-800 dark:hover:bg-zinc-200 disabled:opacity-50">
+                    <button type="button" onClick={handlePost} disabled={!newPost.trim()} className="up-button up-button-blue">
                       Transmit <Send className="w-3 h-3" />
                     </button>
                   </div>
@@ -137,7 +138,7 @@ export default function Community() {
               <motion.div key={activeChannel} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-6">
                 {filteredPosts.map((post, i) => (
                   <motion.div key={post.id} layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
-                    className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-sm relative group">
+                    className="up-panel group relative overflow-hidden">
                     
                     {/* Post Content Area */}
                     <div className="p-6 md:p-8">

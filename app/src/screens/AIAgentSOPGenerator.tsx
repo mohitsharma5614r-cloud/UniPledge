@@ -261,46 +261,46 @@ export default function AIAgentSOPGenerator() {
               {/* STAGE 1: INPUT */}
               {stage === 'input' && (
                 <motion.div key="input" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }}
-              className="p-0 rounded-none border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 flex flex-col md:flex-row shadow-[0_20px_50px_-12px_rgba(0,0,0,0.05)]">
+              className="up-panel flex flex-col overflow-hidden md:flex-row">
               
               {/* Sidebar Tabs */}
-              <div className="w-full md:w-64 border-b md:border-b-0 md:border-r border-zinc-200 dark:border-zinc-800 p-6 space-y-2 bg-[#faf9f6] dark:bg-zinc-900/50">
-                <h3 className="text-[9px] font-serif italic text-zinc-400 tracking-[0.2em] uppercase mb-6 pl-4">Dossier Sections</h3>
-                <button onClick={() => setStep(1)} className={`w-full flex items-center gap-3 px-4 py-3 rounded-none text-xs font-serif font-bold uppercase tracking-widest transition-colors ${step === 1 ? 'border-l-2 border-slate-900 dark:border-white text-slate-900 dark:text-white bg-white dark:bg-zinc-800' : 'border-l-2 border-transparent text-zinc-400 hover:text-slate-900 dark:hover:text-white'}`}>
+              <div className="w-full shrink-0 space-y-2 border-b border-[var(--up-rule)] bg-[var(--up-paper)] p-4 md:w-52 md:border-b-0 md:border-r md:p-6">
+                <h3 className="up-label mb-3 pl-3">Study plan steps</h3>
+                <button onClick={() => setStep(1)} className={`block w-full rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-colors ${step === 1 ? 'bg-[var(--up-blue-soft)] text-[var(--up-blue)]' : 'text-[var(--up-graphite)] hover:bg-[var(--surface)]'}`}>
                   1. Profile
                 </button>
-                <button onClick={() => setStep(2)} className={`w-full flex items-center gap-3 px-4 py-3 rounded-none text-xs font-serif font-bold uppercase tracking-widest transition-colors ${step === 2 ? 'border-l-2 border-slate-900 dark:border-white text-slate-900 dark:text-white bg-white dark:bg-zinc-800' : 'border-l-2 border-transparent text-zinc-400 hover:text-slate-900 dark:hover:text-white'}`}>
+                <button onClick={() => setStep(2)} className={`block w-full rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-colors ${step === 2 ? 'bg-[var(--up-blue-soft)] text-[var(--up-blue)]' : 'text-[var(--up-graphite)] hover:bg-[var(--surface)]'}`}>
                   2. Target
                 </button>
-                <button onClick={() => setStep(3)} className={`w-full flex items-center gap-3 px-4 py-3 rounded-none text-xs font-serif font-bold uppercase tracking-widest transition-colors ${step === 3 ? 'border-l-2 border-slate-900 dark:border-white text-slate-900 dark:text-white bg-white dark:bg-zinc-800' : 'border-l-2 border-transparent text-zinc-400 hover:text-slate-900 dark:hover:text-white'}`}>
+                <button onClick={() => setStep(3)} className={`block w-full rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-colors ${step === 3 ? 'bg-[var(--up-blue-soft)] text-[var(--up-blue)]' : 'text-[var(--up-graphite)] hover:bg-[var(--surface)]'}`}>
                   3. Capital
                 </button>
               </div>
 
               {/* Form Content */}
-              <div className="flex-1 p-8 md:p-12">
+              <div className="min-w-0 flex-1 p-5 sm:p-8 lg:p-12">
                 {step === 1 && (
                   <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-8">
-                    <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white pb-4 border-b border-zinc-100 dark:border-zinc-800">Academic & Professional Profile</h3>
+                    <h3 className="up-section-title border-b border-[var(--up-rule)] pb-4">Academic & Professional Profile</h3>
 
                     <div>
-                      <label className="block text-[10px] font-serif italic tracking-[0.1em] uppercase mb-3 text-zinc-500">Comprehensive Background</label>
-                      <textarea 
+                      <label htmlFor="consultant-background" className="up-form-label">Comprehensive Background</label>
+                      <textarea id="consultant-background"
                         placeholder="e.g. 8.5 CGPA in Comp Sci, 2 internships, led a robotics team..." value={backgroundInfo} onChange={(e) => setBackgroundInfo(e.target.value)}
-                        className="w-full p-4 rounded-none border border-zinc-200 dark:border-zinc-800 outline-none focus:border-slate-400 dark:focus:border-slate-500 h-40 resize-none font-serif text-sm bg-white dark:bg-black text-slate-900 dark:text-white"
+                        className="up-input min-h-32 resize-y"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-serif italic tracking-[0.1em] uppercase mb-3 text-zinc-500">Missing Documentation</label>
-                      <input 
+                      <label htmlFor="consultant-documents" className="up-form-label">Missing Documentation</label>
+                      <input id="consultant-documents"
                         type="text" placeholder="e.g. SOP, Motivation Letter, Transcripts" value={missingDocs} onChange={(e) => setMissingDocs(e.target.value)}
-                        className="w-full p-4 rounded-none border border-zinc-200 dark:border-zinc-800 outline-none focus:border-slate-400 dark:focus:border-slate-500 font-serif text-sm bg-white dark:bg-black text-slate-900 dark:text-white"
+                        className="up-input"
                       />
                     </div>
 
                     <div className="pt-4 flex justify-end">
-                      <button onClick={() => setStep(2)} className="px-8 py-3 bg-slate-900 text-white border border-slate-900 font-serif font-bold text-xs uppercase tracking-widest flex items-center gap-2 hover:bg-slate-800 transition-colors">
+                      <button onClick={() => setStep(2)} className="up-button up-button-blue">
                         Proceed <ChevronRight className="w-4 h-4" />
                       </button>
                     </div>
@@ -309,13 +309,13 @@ export default function AIAgentSOPGenerator() {
 
                 {step === 2 && (
                   <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-8">
-                    <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white pb-4 border-b border-zinc-100 dark:border-zinc-800">Target Institution</h3>
+                    <h3 className="up-section-title border-b border-[var(--up-rule)] pb-4">Target Institution</h3>
                     
                     <div>
-                      <label className="block text-[10px] font-serif italic tracking-[0.1em] uppercase mb-3 text-zinc-500">Primary University</label>
-                      <select 
+                      <label htmlFor="consultant-university" className="up-form-label">Primary University</label>
+                      <select id="consultant-university"
                         value={selectedUniId} onChange={(e) => { setSelectedUniId(e.target.value); setSelectedCourseId(''); }}
-                        className="w-full p-4 rounded-none border border-zinc-200 dark:border-zinc-800 outline-none focus:border-slate-400 dark:focus:border-slate-500 appearance-none font-serif text-sm bg-white dark:bg-black text-slate-900 dark:text-white"
+                        className="up-input"
                       >
                         <option value="">Select an Institution...</option>
                         {universities.map(u => <option key={u.id} value={u.id}>{u.name} ({u.country})</option>)}
@@ -323,21 +323,21 @@ export default function AIAgentSOPGenerator() {
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-serif italic tracking-[0.1em] uppercase mb-3 text-zinc-500">Academic Program</label>
-                      <select 
+                      <label htmlFor="consultant-program" className="up-form-label">Academic Program</label>
+                      <select id="consultant-program"
                         value={selectedCourseId} onChange={(e) => setSelectedCourseId(e.target.value)} disabled={!selectedUniId}
-                        className="w-full p-4 rounded-none border border-zinc-200 dark:border-zinc-800 outline-none focus:border-slate-400 dark:focus:border-slate-500 appearance-none disabled:opacity-50 font-serif text-sm bg-white dark:bg-black text-slate-900 dark:text-white"
+                        className="up-input disabled:opacity-50"
                       >
                         <option value="">Select a Program...</option>
                         {availableCourses.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                       </select>
                     </div>
 
-                    <div className="pt-4 flex justify-between">
-                      <button onClick={() => setStep(1)} className="px-8 py-3 border border-zinc-200 dark:border-zinc-800 font-serif font-bold text-xs uppercase tracking-widest text-zinc-500 hover:text-slate-900 dark:hover:text-white transition-colors">
+                    <div className="flex flex-wrap justify-between gap-3 pt-4">
+                      <button onClick={() => setStep(1)} className="up-button up-button-outline">
                         Previous
                       </button>
-                      <button onClick={() => setStep(3)} className="px-8 py-3 bg-slate-900 text-white border border-slate-900 font-serif font-bold text-xs uppercase tracking-widest flex items-center gap-2 hover:bg-slate-800 transition-colors">
+                      <button onClick={() => setStep(3)} className="up-button up-button-blue">
                         Proceed <ChevronRight className="w-4 h-4" />
                       </button>
                     </div>
@@ -346,27 +346,27 @@ export default function AIAgentSOPGenerator() {
 
                 {step === 3 && (
                   <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-8">
-                    <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white pb-4 border-b border-zinc-100 dark:border-zinc-800">Financial Framework</h3>
+                    <h3 className="up-section-title border-b border-[var(--up-rule)] pb-4">Financial Framework</h3>
                     
                     <div>
-                      <label className="block text-[10px] font-serif italic tracking-[0.1em] uppercase mb-3 text-zinc-500">Available Capital / Constraints</label>
-                      <input 
+                      <label htmlFor="consultant-budget" className="up-form-label">Available Capital / Constraints</label>
+                      <input id="consultant-budget"
                         type="text" placeholder="e.g. $30,000 USD maximum, or require full funding..." value={budget} onChange={(e) => setBudget(e.target.value)}
-                        className="w-full p-4 rounded-none border border-zinc-200 dark:border-zinc-800 outline-none focus:border-slate-400 dark:focus:border-slate-500 font-serif text-sm bg-white dark:bg-black text-slate-900 dark:text-white"
+                        className="up-input"
                       />
                     </div>
 
-                    <div className="pt-8 flex justify-between items-center border-t border-zinc-100 dark:border-zinc-800 mt-12">
-                      <button onClick={() => setStep(2)} className="px-8 py-3 border border-zinc-200 dark:border-zinc-800 font-serif font-bold text-xs uppercase tracking-widest text-zinc-500 hover:text-slate-900 dark:hover:text-white transition-colors">
+                    <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--up-rule)] pt-6">
+                      <button onClick={() => setStep(2)} className="up-button up-button-outline">
                         Previous
                       </button>
                       
                       <button 
                         onClick={handleGenerate}
                         disabled={!selectedUniId || !selectedCourseId || !backgroundInfo || !budget}
-                        className="px-10 py-4 bg-[#faf9f6] text-[#3c362a] border border-[#e6dcc8] font-serif font-bold text-xs uppercase tracking-[0.2em] flex items-center gap-3 hover:bg-white transition-all disabled:opacity-50 shadow-sm"
+                        className="up-button up-button-blue disabled:opacity-50"
                       >
-                        <ShieldCheck className="w-4 h-4 text-[#a0937d]" /> Execute Architect
+                        <ShieldCheck className="w-4 h-4" /> Generate study plan
                       </button>
                     </div>
                   </motion.div>
@@ -396,9 +396,9 @@ export default function AIAgentSOPGenerator() {
           {/* STAGE 3: RESULT */}
           {stage === 'result' && report && (
             <motion.div key="result" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-              className="rounded-none border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] overflow-hidden">
+              className="up-panel overflow-hidden">
               
-              <div className="p-8 border-b border-zinc-200 dark:border-zinc-800 flex justify-between items-center bg-[#faf9f6] dark:bg-zinc-900">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b bg-[var(--up-paper)] p-5 sm:p-8">
                 <div>
                   <h3 className="font-serif font-bold text-xl flex items-center gap-3 tracking-wide text-slate-900 dark:text-white">
                     <CheckCircle2 className="w-5 h-5 text-emerald-600" /> Executive Dossier Ready
@@ -412,16 +412,16 @@ export default function AIAgentSOPGenerator() {
 
               <div className="flex flex-col md:flex-row min-h-[700px]">
                 <div className="flex flex-col w-full md:w-64 border-r border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black p-6 gap-2">
-                  <button onClick={() => setActiveTab('roadmap')} className={`flex items-center gap-4 px-4 py-3 rounded-none text-[11px] font-serif font-bold uppercase tracking-widest text-left transition-all ${activeTab === 'roadmap' ? 'border-l-[3px] border-amber-600 text-amber-700 dark:text-amber-500 bg-[#faf9f6] dark:bg-zinc-900' : 'border-l-[3px] border-transparent text-zinc-500 hover:text-slate-900 dark:hover:text-white'}`}>
+                  <button onClick={() => setActiveTab('roadmap')} className={`flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium text-left transition-all ${activeTab === 'roadmap' ? 'border-l-[3px] border-[var(--up-blue)] bg-[var(--up-blue-soft)] text-[var(--up-blue)]' : 'border-l-[3px] border-transparent text-zinc-500 hover:text-slate-900 dark:hover:text-white'}`}>
                     <Compass className="w-4 h-4" /> Strategic Plan
                   </button>
-                  <button onClick={() => setActiveTab('sop')} className={`flex items-center gap-4 px-4 py-3 rounded-none text-[11px] font-serif font-bold uppercase tracking-widest text-left transition-all ${activeTab === 'sop' ? 'border-l-[3px] border-amber-600 text-amber-700 dark:text-amber-500 bg-[#faf9f6] dark:bg-zinc-900' : 'border-l-[3px] border-transparent text-zinc-500 hover:text-slate-900 dark:hover:text-white'}`}>
+                  <button onClick={() => setActiveTab('sop')} className={`flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium text-left transition-all ${activeTab === 'sop' ? 'border-l-[3px] border-[var(--up-blue)] bg-[var(--up-blue-soft)] text-[var(--up-blue)]' : 'border-l-[3px] border-transparent text-zinc-500 hover:text-slate-900 dark:hover:text-white'}`}>
                     <FileText className="w-4 h-4" /> Documents
                   </button>
-                  <button onClick={() => setActiveTab('finance')} className={`flex items-center gap-4 px-4 py-3 rounded-none text-[11px] font-serif font-bold uppercase tracking-widest text-left transition-all ${activeTab === 'finance' ? 'border-l-[3px] border-amber-600 text-amber-700 dark:text-amber-500 bg-[#faf9f6] dark:bg-zinc-900' : 'border-l-[3px] border-transparent text-zinc-500 hover:text-slate-900 dark:hover:text-white'}`}>
+                  <button onClick={() => setActiveTab('finance')} className={`flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium text-left transition-all ${activeTab === 'finance' ? 'border-l-[3px] border-[var(--up-blue)] bg-[var(--up-blue-soft)] text-[var(--up-blue)]' : 'border-l-[3px] border-transparent text-zinc-500 hover:text-slate-900 dark:hover:text-white'}`}>
                     <DollarSign className="w-4 h-4" /> Capital & Grants
                   </button>
-                  <button onClick={() => setActiveTab('visa')} className={`flex items-center gap-4 px-4 py-3 rounded-none text-[11px] font-serif font-bold uppercase tracking-widest text-left transition-all ${activeTab === 'visa' ? 'border-l-[3px] border-amber-600 text-amber-700 dark:text-amber-500 bg-[#faf9f6] dark:bg-zinc-900' : 'border-l-[3px] border-transparent text-zinc-500 hover:text-slate-900 dark:hover:text-white'}`}>
+                  <button onClick={() => setActiveTab('visa')} className={`flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium text-left transition-all ${activeTab === 'visa' ? 'border-l-[3px] border-[var(--up-blue)] bg-[var(--up-blue-soft)] text-[var(--up-blue)]' : 'border-l-[3px] border-transparent text-zinc-500 hover:text-slate-900 dark:hover:text-white'}`}>
                     <Plane className="w-4 h-4" /> Immigration
                   </button>
                 </div>
@@ -445,7 +445,7 @@ export default function AIAgentSOPGenerator() {
                           <Copy className="w-3 h-3" /> Copy Text
                         </button>
                       </div>
-                      <div className="p-8 md:p-12 border border-zinc-200 dark:border-zinc-800 bg-[#fdfbf7] dark:bg-[#0a0a0a] shadow-inner relative">
+                      <div className="relative rounded-2xl border bg-[var(--up-paper)] p-5 md:p-9">
                         <div className="absolute top-0 right-0 px-3 py-1 bg-zinc-200 dark:bg-zinc-800 text-[9px] uppercase tracking-widest font-bold text-zinc-500">Confidential Draft</div>
                         <div className="prose prose-slate dark:prose-invert max-w-none font-serif text-[15px] leading-loose text-zinc-900 dark:text-zinc-100">
                           <ReactMarkdown remarkPlugins={[remarkGfm]}>

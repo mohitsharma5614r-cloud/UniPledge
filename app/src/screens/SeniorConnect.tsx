@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Star, Check } from 'lucide-react';
 import { mentors } from '@/data/mentors';
+import PageIntro from '@/components/PageIntro';
 
 export default function SeniorConnect() {
   const [search, setSearch] = useState('');
@@ -27,49 +28,41 @@ export default function SeniorConnect() {
   };
 
   return (
-    <div className="pt-20 px-4 pb-8">
-      <div className="max-w-5xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 className="font-display text-2xl md:text-3xl font-semibold" style={{ color: 'var(--text-primary)' }}>Senior Connect</h1>
-            <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>Learn from students who've been through the same journey</p>
-          </div>
-          
-          <div className="p-4 rounded-xl border flex flex-col sm:flex-row items-center gap-4" style={{ backgroundColor: 'rgba(16, 185, 129, 0.05)', borderColor: 'rgba(16, 185, 129, 0.2)' }}>
-            <div>
-              <p className="text-sm font-bold" style={{ color: 'var(--success)' }}>Want to become an Alumni Mentor?</p>
-              <p className="text-xs mt-0.5 max-w-[250px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>Earn money by guiding incoming students through the visa and university process.</p>
-            </div>
-            <button 
-              onClick={() => setShowMentorModal(true)}
-              className="px-4 py-2 rounded-lg text-xs font-bold text-white shadow-sm transition-transform hover:scale-105 whitespace-nowrap" 
-              style={{ backgroundColor: 'var(--success)' }}
-            >
-              Apply as Mentor
-            </button>
-          </div>
-        </div>
+    <div className="up-shell up-interior">
+      <PageIntro label="Student mentors" title="Talk to someone who’s been there." description="Find a mentor by university, course or name. Compare session options before choosing a time." tone="navy">
+        <button type="button" className="up-button bg-[#fffaf3] text-[#14213e] hover:bg-[#dce5fc]" onClick={() => setShowMentorModal(true)}>
+          Apply as a mentor
+        </button>
+      </PageIntro>
 
-        {/* Search */}
-        <div className="mt-6 flex items-center rounded-xl px-4 h-12" style={{ backgroundColor: 'var(--surface)', border: '1.5px solid var(--border)' }}>
-          <Search className="w-5 h-5 mr-3 flex-shrink-0" style={{ color: 'var(--text-tertiary)' }} />
-          <input type="text" placeholder="Search by name, university, or course..." className="flex-1 bg-transparent text-sm outline-none" style={{ color: 'var(--text-primary)' }} value={search} onChange={(e) => setSearch(e.target.value)} />
+      <div>
+        <div className="up-panel flex flex-wrap items-end gap-4 p-4 sm:p-5">
+          <div className="w-full max-w-xl">
+            <label htmlFor="mentor-search" className="up-form-label">Find a mentor</label>
+            <div className="relative">
+              <Search size={19} className="pointer-events-none absolute left-4 top-[15px] text-[var(--up-blue)]" aria-hidden="true" />
+              <input id="mentor-search" type="search" className="up-input pl-12" placeholder="Name, university or course" value={search} onChange={(event) => setSearch(event.target.value)} />
+            </div>
+          </div>
+          <p aria-live="polite" className="text-sm text-[var(--up-graphite)]">
+            {filtered.length} {filtered.length === 1 ? 'mentor' : 'mentors'}
+          </p>
         </div>
 
         {/* Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
           {filtered.map((m, i) => (
             <motion.div key={m.id} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.08 }}
-              className="rounded-xl overflow-hidden card-hover" style={{ backgroundColor: 'var(--surface)', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+              className="up-panel overflow-hidden">
               {/* Cover */}
-              <div className="h-20 relative" style={{ background: `linear-gradient(135deg, ${m.id === '1' ? '#6B46C120' : m.id === '2' ? '#10B98120' : m.id === '3' ? '#F59E0B20' : '#3B82F620'}, ${m.id === '1' ? '#4C1D9515' : m.id === '2' ? '#05966915' : m.id === '3' ? '#D9770615' : '#2563EB15'})` }} />
+              <div className="h-24 bg-gradient-to-br from-[var(--up-blue-soft)] to-[var(--up-periwinkle)]" />
               {/* Avatar */}
               <div className="relative px-5">
-                <img src={m.avatar} alt={m.name} className="w-[72px] h-[72px] rounded-full border-[3px] object-cover absolute -top-9" style={{ borderColor: 'var(--surface)' }} />
+                <img src={m.avatar} alt={m.name} className="absolute -top-9 left-1/2 h-[72px] w-[72px] -translate-x-1/2 rounded-full border-[3px] bg-[var(--up-periwinkle)] object-cover" style={{ borderColor: 'var(--surface)' }} />
               </div>
 
               <div className="pt-10 pb-5 px-5 text-center">
-                <h3 className="font-display text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>{m.name}</h3>
+                <h2 className="up-section-title">{m.name}</h2>
                 <p className="text-xs mt-0.5" style={{ color: 'var(--text-secondary)' }}>{m.university}</p>
                 <p className="text-[11px]" style={{ color: 'var(--text-tertiary)' }}>{m.course}</p>
                 <span className="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-medium" style={{ backgroundColor: 'rgba(107,70,193,0.1)', color: 'var(--primary-color)' }}>{m.country}</span>
@@ -89,7 +82,7 @@ export default function SeniorConnect() {
                     { key: 'full' as const, label: 'Full Guidance', price: m.tiers.full.price, duration: m.tiers.full.duration },
                   ]).map((tier) => (
                     <button key={tier.key} onClick={() => handleOpenModal(m.id, tier.key)}
-                      className="p-2 rounded-lg border text-center transition-all hover:border-[var(--primary-color)]"
+                      className="rounded-xl border bg-[var(--up-paper)] p-2 text-center transition-colors hover:border-[var(--up-blue)] hover:bg-[var(--up-blue-soft)]"
                       style={{ borderColor: 'var(--border)' }}>
                       <p className="text-[9px]" style={{ color: 'var(--text-tertiary)' }}>{tier.label}</p>
                       <p className="font-display text-sm font-bold" style={{ color: 'var(--text-primary)' }}>&#x20B9;{tier.price}</p>
@@ -102,13 +95,21 @@ export default function SeniorConnect() {
           ))}
         </div>
 
+        {filtered.length === 0 && (
+          <div className="up-panel p-8 text-center">
+            <h2 className="up-section-title">No matching mentors</h2>
+            <p className="mb-4 mt-2 text-sm text-[var(--up-graphite)]">Try a different name, university or course.</p>
+            <button type="button" className="up-button up-button-outline" onClick={() => setSearch('')}>Clear search</button>
+          </div>
+        )}
+
         {/* Booking Modal */}
         <AnimatePresence>
           {mentor && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-end justify-center" onClick={() => setBookingMentor(null)}>
               <div className="absolute inset-0 bg-black/40" />
               <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', damping: 25 }}
-                className="relative w-full max-w-lg rounded-t-2xl p-6" style={{ backgroundColor: 'var(--surface)' }} onClick={(e) => e.stopPropagation()}>
+                className="up-panel relative max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-b-none p-6" style={{ backgroundColor: 'var(--surface)' }} onClick={(e) => e.stopPropagation()}>
                 {bookingStatus === 'success' ? (
                   <div className="py-8 text-center">
                     <div className="w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-4" style={{ backgroundColor: 'rgba(16, 185, 129, 0.1)', color: 'var(--success)' }}>
@@ -174,8 +175,7 @@ export default function SeniorConnect() {
                         setTimeout(() => setBookingStatus('success'), 1500);
                       }}
                       disabled={selectedDate === null || !selectedTime || bookingStatus === 'processing'}
-                      className="w-full mt-6 py-3 rounded-lg text-sm font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center" 
-                      style={{ backgroundColor: 'var(--cta)', color: 'var(--text-primary)' }}>
+                      className="up-button up-button-blue mt-6 w-full">
                       {bookingStatus === 'processing' ? (
                         <span className="w-5 h-5 border-2 border-zinc-900 dark:border-white border-t-transparent rounded-full animate-spin" />
                       ) : (
@@ -195,7 +195,7 @@ export default function SeniorConnect() {
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center p-4" onClick={() => setShowMentorModal(false)}>
               <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
               <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} transition={{ type: 'spring', damping: 25 }}
-                className="relative w-full max-w-sm rounded-2xl p-6 text-center" style={{ backgroundColor: 'var(--surface)', border: '1px solid var(--border)', boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }} onClick={(e) => e.stopPropagation()}>
+                className="up-panel relative w-full max-w-sm p-6 text-center" onClick={(e) => e.stopPropagation()}>
                 
                 <div className="w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-4" style={{ backgroundColor: 'rgba(16, 185, 129, 0.1)', color: 'var(--success)' }}>
                   <Star className="w-8 h-8" />
@@ -210,7 +210,7 @@ export default function SeniorConnect() {
                   <p className="font-mono text-sm font-bold" style={{ color: 'var(--success)' }}>mentors@unipledge.com</p>
                 </div>
                 
-                <button onClick={() => setShowMentorModal(false)} className="w-full py-2.5 rounded-lg text-sm font-bold text-white transition-transform hover:scale-105" style={{ backgroundColor: 'var(--success)' }}>
+                <button onClick={() => setShowMentorModal(false)} className="up-button up-button-blue w-full">
                   Got it!
                 </button>
               </motion.div>

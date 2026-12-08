@@ -8,12 +8,13 @@ export default function StudentTimeline() {
   const [isFollowing, setIsFollowing] = useState(false);
 
   return (
-    <div className="pt-20 px-4 pb-8">
+    <div className="up-shell up-interior">
       <div className="max-w-3xl mx-auto">
         {/* Profile Header */}
-        <div className="rounded-2xl p-8 text-center gradient-purple">
+        <div className="up-page-intro-navy px-5 py-7 text-center sm:p-8">
           <img src="/images/mentor-avatar.jpg" alt="Mohit Sharma" className="w-20 h-20 rounded-full mx-auto border-[3px] object-cover" style={{ borderColor: 'rgba(255,255,255,0.3)' }} />
-          <h1 className="font-display text-2xl font-semibold text-white mt-3">Mohit Sharma</h1>
+          <p className="mt-4 font-mono text-xs font-medium uppercase tracking-wide text-[#dce5fc]">Student timeline</p>
+          <h1 className="up-display mt-2 !text-[clamp(38px,5vw,64px)]">Mohit Sharma</h1>
           <p className="text-sm text-white/70 mt-1">University of Padua &middot; Computer Science &middot; Italy</p>
           <div className="flex items-center justify-center gap-4 mt-3 text-xs text-white/60">
             <span>12 followers</span>
@@ -41,7 +42,7 @@ export default function StudentTimeline() {
               const isFuture = milestone.status === 'future';
 
               return (
-                <motion.div key={milestone.id} initial={{ opacity: 0, x: isLeft ? -40 : 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-50px' }} transition={{ delay: i * 0.1 }}
+                <motion.div key={milestone.id} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-50px' }} transition={{ delay: i * 0.1 }}
                   className={`flex gap-4 relative ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
 
                   {/* Node */}
@@ -60,8 +61,8 @@ export default function StudentTimeline() {
                   <div className="hidden md:block w-1/2" />
 
                   {/* Card */}
-                  <div className="ml-14 md:ml-0 md:w-1/2">
-                    <div className="rounded-xl p-5" style={{ backgroundColor: 'var(--surface)', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}>
+                  <div className="ml-14 min-w-0 flex-1 md:ml-0 md:w-1/2 md:flex-initial">
+                    <div className="up-panel p-4 sm:p-5">
                       <p className="text-[11px] font-semibold tracking-wider" style={{ color: 'var(--primary-color)' }}>{milestone.date}</p>
                       <h3 className="font-display text-lg font-semibold mt-1" style={{ color: 'var(--text-primary)' }}>{milestone.title}</h3>
                       <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>{milestone.description}</p>

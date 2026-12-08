@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, Paperclip, Sparkles, GraduationCap } from 'lucide-react';
+import { Send, Sparkles } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 
 const suggestedPrompts = [
@@ -50,23 +50,17 @@ export default function AICounselor() {
   };
 
   return (
-    <div className="h-screen flex flex-col" style={{ backgroundColor: 'var(--canvas)', paddingTop: '64px' }}>
-      {/* Header */}
-      <div className="flex items-center gap-3 px-4 py-3 border-b" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
-        <div className="w-9 h-9 rounded-full gradient-purple flex items-center justify-center">
-          <Sparkles className="w-4 h-4 text-white" />
-        </div>
+    <div className="up-shell flex h-[calc(100dvh-var(--up-bottom-nav-height))] max-w-5xl flex-col pt-[var(--up-header-height)] lg:h-dvh">
+      <header className="mt-4 flex shrink-0 items-center gap-3 rounded-t-2xl bg-[#14213e] p-4 text-white">
+        <span className="up-icon-tile !bg-white/15 !text-[#dce5fc]"><Sparkles size={20} aria-hidden="true" /></span>
         <div>
-          <h3 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>AI Counselor</h3>
-          <div className="flex items-center gap-1">
-            <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[10px]" style={{ color: 'var(--text-tertiary)' }}>Online</span>
-          </div>
+          <h1 className="font-display text-3xl leading-none">AI Counselor</h1>
+          <p className="mt-1 text-xs text-[#dce5fc]">Ask about studying abroad</p>
         </div>
-      </div>
+      </header>
 
       {/* Messages */}
-      <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+      <div ref={scrollRef} role="log" aria-label="Conversation" className="min-h-0 flex-1 space-y-4 overflow-y-auto border-x px-3 py-4 sm:px-5">
         {/* Suggested Prompts */}
         <AnimatePresence>
           {showSuggestions && (
@@ -85,13 +79,17 @@ export default function AICounselor() {
         {chatMessages.map((msg) => (
           <motion.div key={msg.id} initial={{ opacity: 0, x: msg.sender === 'user' ? 40 : -40 }} animate={{ opacity: 1, x: 0 }} className={`flex gap-2 ${msg.sender === 'user' ? 'flex-row-reverse' : ''}`}>
             {msg.sender === 'ai' && (
-              <div className="w-7 h-7 rounded-full gradient-purple flex items-center justify-center flex-shrink-0 mt-1">
+              <div className="w-7 h-7 rounded-full bg-[var(--up-blue)] flex items-center justify-center flex-shrink-0 mt-1">
                 <Sparkles className="w-3.5 h-3.5 text-white" />
               </div>
             )}
             <div className={`max-w-[80%] px-4 py-3 rounded-2xl ${msg.sender === 'user' ? 'rounded-tr-sm' : 'rounded-tl-sm'}`}
               style={msg.sender === 'user' ? { backgroundColor: 'var(--primary-color)', color: 'white' } : { backgroundColor: 'var(--surface)', boxShadow: '0 2px 8px rgba(0,0,0,0.06)' }}>
-              <p className="text-sm whitespace-pre-line" dangerouslySetInnerHTML={{ __html: msg.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>') }} />
+              <p className="whitespace-pre-line break-words text-sm">
+                {msg.text.split(/(\*\*[^\n]*?\*\*)/).map((part, index) =>
+                  index % 2 === 1 ? <strong key={index}>{part.slice(2, -2)}</strong> : part
+                )}
+              </p>
             </div>
           </motion.div>
         ))}
@@ -100,7 +98,7 @@ export default function AICounselor() {
         <AnimatePresence>
           {isTyping && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex gap-2">
-              <div className="w-7 h-7 rounded-full gradient-purple flex items-center justify-center flex-shrink-0">
+              <div className="w-7 h-7 rounded-full bg-[var(--up-blue)] flex items-center justify-center flex-shrink-0">
                 <Sparkles className="w-3.5 h-3.5 text-white" />
               </div>
               <div className="px-4 py-3 rounded-2xl rounded-tl-sm flex gap-1" style={{ backgroundColor: 'var(--surface)' }}>
@@ -115,21 +113,18 @@ export default function AICounselor() {
       </div>
 
       {/* Input */}
-      <div className="px-4 py-3 border-t" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
+      <div className="shrink-0 rounded-b-2xl border px-3 py-3 sm:px-4" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
         <div className="flex items-center gap-2">
-          <button className="p-2 rounded-full transition-colors hover:bg-[var(--surface-secondary)] flex-shrink-0">
-            <Paperclip className="w-5 h-5" style={{ color: 'var(--text-tertiary)' }} />
-          </button>
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-            placeholder="Ask anything about your study abroad journey..."
-            className="flex-1 px-4 py-2.5 rounded-full text-sm outline-none"
+            aria-label="Message" placeholder="Ask a study abroad question"
+            className="up-input min-w-0 flex-1"
             style={{ backgroundColor: 'var(--surface-secondary)', color: 'var(--text-primary)' }}
           />
-          <button onClick={handleSend} className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-transform active:scale-95"
+          <button type="button" aria-label="Send message" onClick={handleSend} className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 transition-transform active:scale-95"
             style={{ backgroundColor: 'var(--primary-color)' }}>
             <Send className="w-4 h-4 text-white" />
           </button>

@@ -1,27 +1,16 @@
-import { ShieldCheck, Lock, Eye, Database } from 'lucide-react';
+import PageIntro from '@/components/PageIntro';
+import { Lock, Eye, Database, ShieldCheck } from 'lucide-react';
 
 export default function Privacy() {
   return (
-    <div className="min-h-screen pt-24 pb-24" style={{ backgroundColor: 'var(--canvas)' }}>
-      <div className="max-w-4xl mx-auto px-4 lg:px-8">
-        
-        {/* Header */}
-        <div className="mb-12 border-b pb-8" style={{ borderColor: 'var(--border)' }}>
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center">
-              <ShieldCheck className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-            </div>
-            <h1 className="text-4xl font-display font-bold" style={{ color: 'var(--text-primary)' }}>Privacy Policy</h1>
-          </div>
-          <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
-        </div>
+    <div className="up-shell up-interior">
+      <div className="mx-auto max-w-4xl">
+        <PageIntro label="UniPledge policies" title="Privacy Policy" description={<>Last updated {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</>} />
 
-        {/* Content */}
-        <div className="space-y-12 prose prose-lg max-w-none dark:prose-invert">
-          
+        <div className="up-panel up-readable space-y-6 p-5 sm:p-8">
           <section>
             <h2 className="text-2xl font-bold flex items-center gap-2 mb-4" style={{ color: 'var(--text-primary)' }}>
-              <Eye className="w-5 h-5 text-indigo-500" /> 1. Information We Collect
+              <Eye className="w-5 h-5 text-[var(--up-blue)]" /> 1. Information We Collect
             </h2>
             <p style={{ color: 'var(--text-secondary)' }}>
               When you use UniPledge, we collect information that you provide directly to us, including:

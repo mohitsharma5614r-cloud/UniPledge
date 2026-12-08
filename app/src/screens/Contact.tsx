@@ -1,127 +1,81 @@
-import { useState } from 'react';
-import { Mail, MapPin, MessageSquare, Send, Phone, CheckCircle2 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { useState, type FormEvent } from 'react';
+import { Mail, MessageSquare, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import PageIntro from '@/components/PageIntro';
+
+const supportEmail = 'support@unipledge.in';
+const contactMethods = [
+  { label: 'Student support', address: supportEmail, description: 'Questions about university listings, your account or the planning tools.', icon: Mail },
+  { label: 'Partnerships', address: 'partners@unipledge.in', description: 'For universities and organizations interested in working with UniPledge.', icon: MessageSquare },
+];
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+  const [draftOpened, setDraftOpened] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
-  };
+  function openEmailDraft(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const subject = String(fields.get('topic') || 'Support');
+    const body = `${fields.get('message')}\n\nFrom ${fields.get('name')} (${fields.get('email')})`;
+    const draft = `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setDraftOpened(true);
+    window.location.href = draft;
+  }
 
   return (
-    <div className="min-h-screen pt-24 pb-24" style={{ backgroundColor: 'var(--canvas)' }}>
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
-        
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-display font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
-            Get in <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-indigo-600">Touch</span>
-          </h1>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
-            Have a question about a university? Facing an issue with the AI SOP Generator? Our team is here to help you navigate your study abroad journey.
-          </p>
+    <div className="up-shell up-interior">
+      <PageIntro label="Contact UniPledge" title="How can we help?" description="Get in touch about your study abroad plans, your UniPledge account or a partnership." />
+
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="grid gap-4">
+          {contactMethods.map(({ label, address, description, icon: Icon }) => (
+            <a key={address} href={`mailto:${address}`} className="up-panel flex items-start gap-3 p-5 hover:!border-[var(--up-blue)] sm:p-6">
+              <span className="up-icon-tile"><Icon size={22} aria-hidden="true" /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-3xl leading-none">{label}</span>
+                <span className="mt-2 block text-sm text-[var(--up-graphite)]">{description}</span>
+                <span className="mt-2 block break-all text-sm font-medium text-[var(--up-blue)]">{address}</span>
+              </span>
+              <ArrowUpRight size={17} className="shrink-0 text-[var(--up-blue)]" aria-hidden="true" />
+            </a>
+          ))}
+          <div className="up-panel flex items-start gap-3 p-5">
+            <ShieldCheck className="shrink-0 text-[var(--up-blue)]" size={20} aria-hidden="true" />
+            <p className="text-sm leading-relaxed text-[var(--up-graphite)]">For admissions payments, use the university’s official payment channels and avoid transfers to personal accounts.</p>
+          </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          
-          {/* Contact Information */}
-          <div className="space-y-8">
-            <div className="p-8 rounded-3xl border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
-              <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>Contact Information</h2>
-              
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg" style={{ color: 'var(--text-primary)' }}>Email Us</h3>
-                    <p className="text-sm mt-1 mb-2" style={{ color: 'var(--text-secondary)' }}>For general inquiries and support.</p>
-                    <a href="mailto:support@unipledge.in" className="font-bold hover:underline" style={{ color: 'var(--primary-color)' }}>support@unipledge.in</a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-900/30 flex items-center justify-center flex-shrink-0">
-                    <MessageSquare className="w-6 h-6 text-purple-600 dark:text-purple-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg" style={{ color: 'var(--text-primary)' }}>Partnerships</h3>
-                    <p className="text-sm mt-1 mb-2" style={{ color: 'var(--text-secondary)' }}>For universities and financial institutions.</p>
-                    <a href="mailto:partners@unipledge.in" className="font-bold hover:underline" style={{ color: 'var(--primary-color)' }}>partners@unipledge.in</a>
-                  </div>
-                </div>
-
+        <section className="up-panel p-5 sm:p-8" aria-labelledby="contact-message">
+          <h2 id="contact-message" className="up-section-title">Write to support</h2>
+          <p className="mt-2 text-sm text-[var(--up-graphite)]">We’ll prepare a draft in your email app for you to review and send.</p>
+          <form onSubmit={openEmailDraft} className="mt-5 grid gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="contact-name" className="up-form-label">Name</label>
+                <input id="contact-name" name="name" autoComplete="name" className="up-input" required />
+              </div>
+              <div>
+                <label htmlFor="contact-email" className="up-form-label">Email</label>
+                <input id="contact-email" name="email" type="email" autoComplete="email" className="up-input" required />
               </div>
             </div>
-
-            {/* Warning Card */}
-            <div className="p-6 rounded-2xl bg-amber-50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/30">
-              <h4 className="font-bold text-amber-800 dark:text-amber-500 mb-2">Important Notice</h4>
-              <p className="text-sm text-amber-900/80 dark:text-amber-300/80">
-                UniPledge is a technology platform. We do <strong>not</strong> operate offline branches, and we will <strong>never</strong> ask you to transfer money to personal bank accounts for university admissions.
-              </p>
+            <div>
+              <label htmlFor="contact-topic" className="up-form-label">Topic</label>
+              <select id="contact-topic" name="topic" className="up-input">
+                <option>Technical support</option>
+                <option>Visa simulator feedback</option>
+                <option>Education loans</option>
+                <option>Partnerships</option>
+                <option>Other</option>
+              </select>
             </div>
-          </div>
-
-          {/* Contact Form */}
-          <div className="p-8 rounded-3xl border shadow-lg relative overflow-hidden" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
-            
-            {submitted ? (
-              <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="absolute inset-0 flex flex-col items-center justify-center bg-[var(--surface)] z-10 text-center p-8">
-                <div className="w-20 h-20 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center mb-6">
-                  <CheckCircle2 className="w-10 h-10 text-emerald-500" />
-                </div>
-                <h3 className="text-2xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Message Sent!</h3>
-                <p style={{ color: 'var(--text-secondary)' }}>We've received your query and will get back to you within 24 hours.</p>
-              </motion.div>
-            ) : null}
-
-            <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>Send a Message</h2>
-            
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>First Name</label>
-                  <input required type="text" className="w-full px-4 py-3 rounded-xl border bg-transparent focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] transition-all" style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }} placeholder="John" />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>Last Name</label>
-                  <input required type="text" className="w-full px-4 py-3 rounded-xl border bg-transparent focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] transition-all" style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }} placeholder="Doe" />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>Email Address</label>
-                <input required type="email" className="w-full px-4 py-3 rounded-xl border bg-transparent focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] transition-all" style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }} placeholder="john@example.com" />
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>Topic</label>
-                <select required className="w-full px-4 py-3 rounded-xl border bg-transparent focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] transition-all" style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}>
-                  <option value="support" className="bg-[var(--surface)]">Technical Support</option>
-                  <option value="visa" className="bg-[var(--surface)]">Visa Simulator Feedback</option>
-                  <option value="loan" className="bg-[var(--surface)]">Loan Marketplace Inquiry</option>
-                  <option value="partnership" className="bg-[var(--surface)]">Partnership / Affiliate</option>
-                  <option value="other" className="bg-[var(--surface)]">Other</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>Message</label>
-                <textarea required rows={4} className="w-full px-4 py-3 rounded-xl border bg-transparent focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] transition-all resize-none" style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }} placeholder="How can we help you?"></textarea>
-              </div>
-
-              <button type="submit" className="w-full py-4 rounded-xl font-bold text-white flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform shadow-lg" style={{ backgroundColor: 'var(--primary-color)' }}>
-                Send Message <Send className="w-5 h-5" />
-              </button>
-            </form>
-          </div>
-
-        </div>
+            <div>
+              <label htmlFor="contact-message-body" className="up-form-label">Message</label>
+              <textarea id="contact-message-body" name="message" rows={4} className="up-input resize-y py-3" required />
+            </div>
+            <button type="submit" className="up-button up-button-blue justify-self-start">Open email draft <ArrowUpRight size={17} aria-hidden="true" /></button>
+            {draftOpened && <p role="status" className="text-sm text-[var(--up-graphite)]">Send your draft from your email app, or email <a href={`mailto:${supportEmail}`} className="text-[var(--up-blue)] underline">{supportEmail}</a> directly.</p>}
+          </form>
+        </section>
       </div>
     </div>
   );

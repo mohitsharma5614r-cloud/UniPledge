@@ -1,3 +1,4 @@
+import PageIntro from '@/components/PageIntro';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, ArrowRight, Target, ShieldCheck, Zap, ChevronLeft, GraduationCap, MapPin, Activity, DollarSign, Languages } from 'lucide-react';
@@ -44,22 +45,13 @@ export default function AIProfileEvaluator() {
   };
 
   return (
-    <div className="min-h-screen pt-20 px-4 pb-24" style={{ backgroundColor: 'var(--canvas)' }}>
-      <div className="max-w-2xl mx-auto">
-        
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-8">
-          <button onClick={() => navigate(-1)} className="p-2 rounded-full hover:bg-[var(--surface-secondary)] transition-colors">
-            <ChevronLeft className="w-5 h-5" style={{ color: 'var(--text-primary)' }} />
+    <div className="up-shell up-interior">
+      <div className="mx-auto max-w-3xl">
+        <PageIntro label="AI profile evaluator" title="See how your profile fits." description="Review university suggestions based on your academic background.">
+          <button type="button" onClick={() => navigate(-1)} className="up-button up-button-outline">
+            <ChevronLeft size={17} aria-hidden="true" /> Back
           </button>
-          <div>
-            <h1 className="text-2xl font-display font-bold flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
-              <Sparkles className="w-5 h-5 text-purple-500" />
-              AI Profile Evaluator
-            </h1>
-            <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Find your Safe, Target, and Ambitious universities in seconds.</p>
-          </div>
-        </div>
+        </PageIntro>
 
         <AnimatePresence mode="wait">
           {!isAnalyzing && !showResults && (
@@ -179,7 +171,7 @@ export default function AIProfileEvaluator() {
                 <div className="absolute inset-0 rounded-full border-4 border-t-[var(--primary-color)] border-r-transparent border-b-[var(--primary-color)] border-l-transparent animate-spin" />
                 <div className="absolute inset-2 rounded-full border-4 border-t-transparent border-r-purple-400 border-b-transparent border-l-purple-400 animate-spin" style={{ animationDirection: 'reverse', animationDuration: '1.5s' }} />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <Sparkles className="w-8 h-8 text-purple-500 animate-pulse" />
+                  <Sparkles className="w-8 h-8 text-[var(--up-blue)] animate-pulse" />
                 </div>
               </div>
               <h2 className="text-xl font-display font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Analyzing your profile...</h2>
@@ -191,7 +183,7 @@ export default function AIProfileEvaluator() {
           {showResults && !isAnalyzing && (
             <motion.div key="results" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
               
-              <div className="rounded-2xl p-6 bg-gradient-to-br from-purple-500 to-indigo-600 text-white shadow-lg">
+              <div className="rounded-[22px] bg-[#14213e] p-6 text-white">
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm">
                     <Target className="w-6 h-6 text-white" />

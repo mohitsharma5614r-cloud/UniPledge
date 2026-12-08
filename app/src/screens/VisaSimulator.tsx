@@ -1,3 +1,4 @@
+import PageIntro from '@/components/PageIntro';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mic, Square, ShieldAlert, Sparkles, ChevronRight, AlertCircle, CheckCircle2, RefreshCw, ChevronLeft, Volume2, Globe } from 'lucide-react';
@@ -66,32 +67,25 @@ export default function VisaSimulator() {
   };
 
   return (
-    <div className="min-h-screen pt-20 px-4 pb-24" style={{ backgroundColor: 'var(--canvas)' }}>
-      <div className="max-w-2xl mx-auto">
-        
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-3">
-            <button onClick={() => navigate(-1)} className="p-2 rounded-full hover:bg-[var(--surface-secondary)] transition-colors">
-              <ChevronLeft className="w-5 h-5" style={{ color: 'var(--text-primary)' }} />
-            </button>
-            <div>
-              <h1 className="text-xl md:text-2xl font-display font-bold flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
-                <ShieldAlert className="w-6 h-6 text-blue-500" />
-                Visa Mock Interview
-              </h1>
-              <p className="text-xs md:text-sm" style={{ color: 'var(--text-secondary)' }}>F-1 US Student Visa Simulator</p>
-            </div>
-          </div>
-          <div className="flex gap-1">
-            {questions.map((_, i) => (
-              <div key={i} className="w-8 h-1.5 rounded-full" style={{ backgroundColor: i <= currentQIndex ? 'var(--primary-color)' : 'var(--border)' }} />
+    <div className="up-shell up-interior">
+      <div className="mx-auto max-w-3xl">
+        <PageIntro label="Visa interview practice" title="Practice your visa interview." description="Work through common questions for the F-1 US student visa.">
+          <button type="button" onClick={() => navigate(-1)} className="up-button up-button-outline">
+            <ChevronLeft size={17} aria-hidden="true" /> Back
+          </button>
+        </PageIntro>
+
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="up-label text-[var(--up-blue)]">Question {currentQIndex + 1} of {questions.length}</p>
+          <div className="flex flex-wrap gap-1" aria-hidden="true">
+            {questions.map((_, index) => (
+              <span key={index} className={`h-1.5 w-7 rounded-full ${index <= currentQIndex ? 'bg-[var(--up-blue)]' : 'bg-[var(--up-rule)]'}`} />
             ))}
           </div>
         </div>
 
         {/* The Interviewer UI */}
-        <div className="rounded-3xl p-6 md:p-10 text-center relative overflow-hidden mb-6 shadow-xl" style={{ backgroundColor: 'var(--surface)' }}>
+        <div className="up-panel relative mb-6 overflow-hidden p-6 text-center md:p-10" style={{ backgroundColor: 'var(--surface)' }}>
           <div className="absolute top-0 right-0 p-4">
             <div className="flex items-center gap-2 text-xs font-bold text-red-500 bg-red-50 dark:bg-red-950/30 px-3 py-1.5 rounded-full border border-red-100 dark:border-red-900/50">
               <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
@@ -122,7 +116,7 @@ export default function VisaSimulator() {
               className="flex flex-col items-center justify-center p-8">
               <button 
                 onClick={handleStartRecording}
-                className="w-24 h-24 rounded-full bg-indigo-600 hover:bg-indigo-700 transition-transform hover:scale-105 flex flex-col items-center justify-center gap-2 text-white shadow-[0_0_30px_rgba(79,70,229,0.3)] mb-4"
+                className="w-24 h-24 rounded-full bg-[var(--up-blue)] hover:bg-[#2046ae] transition-transform hover:scale-105 flex flex-col items-center justify-center gap-2 text-white shadow-[0_0_30px_rgba(79,70,229,0.3)] mb-4"
               >
                 <Mic className="w-8 h-8" />
               </button>

@@ -1,3 +1,4 @@
+import PageIntro from '@/components/PageIntro';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mic, Square, Sparkles, FileText, Download, Copy, CheckCircle2, ChevronLeft, Volume2, ArrowRight } from 'lucide-react';
@@ -43,29 +44,20 @@ During my undergraduate studies, I led a team that developed an AI-driven agricu
 I am applying to your esteemed Master's program because of your pioneering research in applied Artificial Intelligence. The opportunity to work under renowned faculty and collaborate with a diverse cohort is exactly what I need to transition from a student of technology to a leader in innovation.`;
 
   return (
-    <div className="min-h-screen pt-20 px-4 pb-24" style={{ backgroundColor: 'var(--canvas)' }}>
-      <div className="max-w-3xl mx-auto">
-        
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-8">
-          <button onClick={() => navigate(-1)} className="p-2 rounded-full hover:bg-[var(--surface-secondary)] transition-colors">
-            <ChevronLeft className="w-5 h-5" style={{ color: 'var(--text-primary)' }} />
+    <div className="up-shell up-interior">
+      <div className="mx-auto max-w-3xl">
+        <PageIntro label="Voice to SOP" title="Start your statement of purpose." description="Speak through your goals and turn those ideas into a draft you can revise.">
+          <button type="button" onClick={() => navigate(-1)} className="up-button up-button-outline">
+            <ChevronLeft size={17} aria-hidden="true" /> Back
           </button>
-          <div>
-            <h1 className="text-2xl font-display font-bold flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
-              <Volume2 className="w-6 h-6 text-purple-500" />
-              AI Voice-to-SOP Generator
-            </h1>
-            <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Just talk naturally. The AI will write an Ivy-League essay for you.</p>
-          </div>
-        </div>
+        </PageIntro>
 
         <AnimatePresence mode="wait">
           
           {/* Intro Stage */}
           {stage === 'intro' && (
             <motion.div key="intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
-              className="bg-gradient-to-br from-indigo-900 to-purple-900 rounded-3xl p-8 text-center text-white relative overflow-hidden shadow-2xl">
+              className="relative overflow-hidden rounded-[22px] bg-[#14213e] p-6 text-center text-white sm:p-8">
               <div className="absolute top-0 right-0 p-8 opacity-10">
                 <Mic className="w-48 h-48" />
               </div>
@@ -74,10 +66,10 @@ I am applying to your esteemed Master's program because of your pioneering resea
                   <Mic className="w-10 h-10 text-white" />
                 </div>
                 <h2 className="text-3xl font-display font-bold mb-4">Ditch the keyboard.</h2>
-                <p className="text-indigo-200 text-lg mb-8 max-w-lg mx-auto">
+                <p className="text-[#dce5fc] text-lg mb-8 max-w-lg mx-auto">
                   Hit record and speak for 2-3 minutes. Talk about your childhood, your biggest struggles, your projects, and your ultimate dream. Don't worry about grammar—our AI will structure it into a masterpiece.
                 </p>
-                <button onClick={() => setStage('recording')} className="bg-white text-indigo-900 px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform flex items-center gap-2 mx-auto shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+                <button onClick={() => setStage('recording')} className="bg-white text-[#14213e] up-button hover:scale-105 transition-transform flex items-center gap-2 mx-auto shadow-[0_0_40px_rgba(255,255,255,0.3)]">
                   <span className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
                   Start Recording
                 </button>
@@ -147,7 +139,7 @@ I am applying to your esteemed Master's program because of your pioneering resea
                 </div>
               </div>
 
-              <div className="rounded-2xl border overflow-hidden shadow-sm" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
+              <div className="up-panel overflow-hidden" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
                 <div className="flex items-center justify-between px-6 py-4 border-b" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-secondary)' }}>
                   <h3 className="font-bold flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
                     <FileText className="w-4 h-4 text-purple-500" /> Statement of Purpose Draft 1

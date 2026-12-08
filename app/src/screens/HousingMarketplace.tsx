@@ -1,10 +1,10 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Shield, Star, Wifi, WashingMachine, UtensilsCrossed, Wind, ChevronLeft, ChevronRight, Filter } from 'lucide-react';
+import { MapPin, Shield, Star, Wifi, WashingMachine, UtensilsCrossed, Wind, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { housingListings } from '@/data/housing';
+import PageIntro from '@/components/PageIntro';
 
 const featureIcons: Record<string, React.ElementType> = { Wifi, 'Washing Machine': WashingMachine, Kitchen: UtensilsCrossed, AC: Wind };
-const filterPills = ['Near University', 'Under €500', 'Verified Only', 'No Deposit', 'Private Room', 'Bills Included'];
 
 export default function HousingMarketplace() {
   const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
@@ -42,79 +42,43 @@ export default function HousingMarketplace() {
   const listing = housingListings.find((l) => l.id === selected);
 
   return (
-    <div className="pt-20 px-4 pb-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4">
-          <div>
-            <h1 className="font-display text-2xl md:text-3xl font-semibold" style={{ color: 'var(--text-primary)' }}>Housing Marketplace</h1>
-            <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>Find verified student accommodation</p>
-          </div>
-          
-          {/* View Toggle */}
-          <div className="flex gap-1 p-1 rounded-lg w-fit" style={{ backgroundColor: 'var(--surface-secondary)' }}>
-            {(['list', 'map'] as const).map((v) => (
-              <button key={v} onClick={() => setViewMode(v)}
-                className={`px-4 py-1.5 rounded-md text-xs font-medium capitalize transition-all ${viewMode === v ? 'text-white' : ''}`}
-                style={viewMode === v ? { backgroundColor: 'var(--primary-color)' } : { color: 'var(--text-tertiary)' }}>
-                {v}
-              </button>
-            ))}
-          </div>
-        </div>
+    <div className="up-shell up-interior">
+      <PageIntro label="Student housing" title="Find a place to live." description="Browse rental listings by country and city, and compare rent, deposits and included amenities." tone="navy" />
 
-        {/* Dynamic Country/City Filters */}
-        <div className="flex flex-wrap items-center gap-3 mb-4 p-4 rounded-xl border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
-          <div className="flex items-center gap-2">
-            <Filter className="w-4 h-4" style={{ color: 'var(--text-secondary)' }} />
-            <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>Location Filter:</span>
-          </div>
-          
-          <select 
-            value={selectedCountry} 
-            onChange={handleCountryChange}
-            className="px-3 py-1.5 rounded-lg text-sm border focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] transition-all bg-transparent"
-            style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}
-          >
-            {countries.map(c => (
-              <option key={c as string} value={c as string} className="bg-[var(--surface)]">{c}</option>
-            ))}
+      <div className="up-panel mb-6 grid items-end gap-4 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-[1fr_1fr_auto]">
+        <div>
+          <label htmlFor="housing-country" className="up-form-label">Country</label>
+          <select id="housing-country" className="up-input" value={selectedCountry} onChange={handleCountryChange}>
+            {countries.map((country) => <option key={country} value={country}>{country}</option>)}
           </select>
-
-          <select 
-            value={selectedCity} 
-            onChange={(e) => setSelectedCity(e.target.value)}
-            className="px-3 py-1.5 rounded-lg text-sm border focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] transition-all bg-transparent"
-            style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}
-            disabled={selectedCountry === 'All Countries' && cities.length === 1}
-          >
-            {cities.map(c => (
-              <option key={c as string} value={c as string} className="bg-[var(--surface)]">{c}</option>
-            ))}
-          </select>
-          
-          <div className="text-xs font-medium ml-auto" style={{ color: 'var(--text-tertiary)' }}>
-            Showing {filteredListings.length} listings
-          </div>
         </div>
-
-        {/* Quick Filters */}
-        <div className="flex gap-2 mb-6 overflow-x-auto scrollbar-hide pb-1">
-          {filterPills.map((f) => (
-            <button key={f} className="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap flex-shrink-0 border transition-colors hover:bg-[var(--surface-secondary)]"
-              style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', color: 'var(--text-secondary)' }}>
-              {f}
+        <div>
+          <label htmlFor="housing-city" className="up-form-label">City</label>
+          <select id="housing-city" className="up-input" value={selectedCity}
+            onChange={(event) => setSelectedCity(event.target.value)} disabled={selectedCountry === 'All Countries' && cities.length === 1}>
+            {cities.map((city) => <option key={city} value={city}>{city}</option>)}
+          </select>
+        </div>
+        <div role="group" aria-label="Listing view" className="flex flex-wrap gap-2 sm:col-span-2 lg:col-span-1">
+          {(['list', 'map'] as const).map((view) => (
+            <button type="button" className="up-filter" aria-pressed={viewMode === view} key={view} onClick={() => setViewMode(view)}>
+              {view === 'list' ? 'List' : 'Map'}
             </button>
           ))}
         </div>
+      </div>
 
+      <p className="up-label mb-4 text-[var(--up-graphite)]" aria-live="polite">
+        {filteredListings.length} {filteredListings.length === 1 ? 'listing' : 'listings'}
+      </p>
+      <div>
         {viewMode === 'list' ? (
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {filteredListings.length > 0 ? filteredListings.map((listing, i) => (
               <motion.div key={listing.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}
-                className="rounded-xl overflow-hidden cursor-pointer card-hover border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}
-                onClick={() => { setSelected(listing.id); setImgIndex(0); }}>
-                <div className="relative h-48">
-                  <img src={listing.image} alt="" className="w-full h-full object-cover" />
+                className="up-panel up-university-card relative overflow-hidden">
+                <div className="relative aspect-[1.7] bg-[var(--up-periwinkle)]">
+                  <img src={listing.image} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1"
                     style={{ backgroundColor: listing.scamRisk === 'low' ? 'rgba(16,185,129,0.9)' : listing.scamRisk === 'medium' ? 'rgba(245,158,11,0.9)' : 'rgba(239,68,68,0.9)', color: 'white' }}>
                     <Shield className="w-3 h-3" /> {listing.scamRisk} risk
@@ -131,7 +95,9 @@ export default function HousingMarketplace() {
                       <span className="text-xs font-medium">{listing.rating}</span>
                     </div>
                   </div>
-                  <h3 className="text-sm font-medium mt-2" style={{ color: 'var(--text-primary)' }}>{listing.title}</h3>
+                  <h2 className="mt-3 font-display text-3xl leading-none">
+                    <button type="button" className="up-card-trigger text-left" onClick={() => { setSelected(listing.id); setImgIndex(0); }}>{listing.title}</button>
+                  </h2>
                   <div className="flex items-center gap-1 mt-1">
                     <MapPin className="w-3 h-3" style={{ color: 'var(--text-tertiary)' }} />
                     <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>{listing.city}, {listing.country} • {listing.distance}</span>
@@ -151,12 +117,12 @@ export default function HousingMarketplace() {
                       style={{ backgroundColor: listing.landlordVerified ? 'rgba(16,185,129,0.1)' : 'var(--surface-secondary)' }}>
                       {listing.landlordVerified ? 'Verified Landlord' : 'Unverified'}
                     </span>
-                    <span className="text-[10px]" style={{ color: 'var(--text-tertiary)' }}>{listing.reviewCount} reviews</span>
+                    <span className="inline-flex items-center gap-2 text-xs text-[var(--up-graphite)]">{listing.reviewCount} reviews <ArrowUpRight size={16} className="text-[var(--up-blue)]" aria-hidden="true" /></span>
                   </div>
                 </div>
               </motion.div>
             )) : (
-              <div className="col-span-2 p-12 text-center rounded-2xl border border-dashed" style={{ borderColor: 'var(--border)' }}>
+              <div className="col-span-full rounded-2xl border border-dashed p-8 text-center sm:p-12" style={{ borderColor: 'var(--border)' }}>
                 <p className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>No listings found</p>
                 <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Try adjusting your location filters.</p>
               </div>
@@ -166,11 +132,11 @@ export default function HousingMarketplace() {
           <div className="rounded-2xl overflow-hidden h-96 relative border" style={{ backgroundColor: 'var(--surface-secondary)', borderColor: 'var(--border)' }}>
             <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'linear-gradient(#ccc 1px, transparent 1px), linear-gradient(90deg, #ccc 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
             {filteredListings.map((l, i) => (
-              <div key={l.id} className="absolute w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold text-white cursor-pointer shadow-lg hover:scale-110 transition-transform"
+              <button type="button" aria-label={l.title} key={l.id} className="absolute w-10 h-10 rounded-full flex items-center justify-center text-[10px] font-bold text-white cursor-pointer shadow-lg hover:scale-110 transition-transform"
                 style={{ backgroundColor: 'var(--primary-color)', left: `${20 + i * 15}%`, top: `${30 + (i % 3) * 20}%` }}
                 onClick={() => setSelected(l.id)}>
                 &#x20AC;{l.price}
-              </div>
+              </button>
             ))}
           </div>
         )}
@@ -184,14 +150,14 @@ export default function HousingMarketplace() {
                 className="relative w-full max-w-lg rounded-t-2xl max-h-[85vh] overflow-y-auto" style={{ backgroundColor: 'var(--surface)' }} onClick={(e) => e.stopPropagation()}>
                 <div className="relative h-56">
                   <img src={listing.image} alt="" className="w-full h-full object-cover" />
-                  <button onClick={() => setSelected(null)} className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 flex items-center justify-center font-bold text-sm text-black">&#x2715;</button>
+                  <button type="button" aria-label="Close listing" onClick={() => setSelected(null)} className="absolute top-3 right-3 w-11 h-11 rounded-full bg-white/80 flex items-center justify-center font-bold text-sm text-black">&#x2715;</button>
                   <div className="absolute bottom-3 right-3 flex gap-1">
                     <button onClick={() => setImgIndex(Math.max(0, imgIndex - 1))} className="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-black"><ChevronLeft className="w-4 h-4" /></button>
                     <button onClick={() => setImgIndex(imgIndex + 1)} className="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-black"><ChevronRight className="w-4 h-4" /></button>
                   </div>
                 </div>
                 <div className="p-5">
-                  <div className="flex items-center justify-between mb-1">
+                  <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
                     <h2 className="font-display text-xl font-semibold" style={{ color: 'var(--text-primary)' }}>{listing.title}</h2>
                     <p className="font-display text-xl font-bold" style={{ color: 'var(--primary-color)' }}>&#x20AC;{listing.price}<span className="text-sm font-normal">/mo</span></p>
                   </div>
