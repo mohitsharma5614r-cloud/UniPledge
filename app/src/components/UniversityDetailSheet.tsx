@@ -54,13 +54,13 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
           
           <div className="flex-1 overflow-y-auto w-full mx-auto pb-24 relative hide-scrollbar">
             {/* Header Image */}
-            <div className="h-56 md:h-72 relative w-full">
+            <div className="relative h-64 w-full md:h-72">
               <CampusImage key={university.id} src={university.image} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
               <button 
                 aria-label="Close university details"
                 onClick={onClose}
-                className="absolute top-6 right-6 p-2 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full text-white transition-colors z-10"
+                className="absolute right-4 top-5 z-20 grid h-11 w-11 place-items-center rounded-full bg-[#14213e]/80 text-white backdrop-blur-md transition-colors hover:bg-[#14213e] focus-visible:outline-white sm:right-6"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -70,7 +70,7 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                 <button 
                   aria-label="Back to previous step"
                   onClick={() => setStep((prev) => (prev - 1) as 1 | 2)}
-                  className="absolute top-6 left-6 p-2 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full text-white transition-colors z-10"
+                  className="absolute left-4 top-5 z-20 grid h-11 w-11 place-items-center rounded-full bg-[#14213e]/80 text-white backdrop-blur-md transition-colors hover:bg-[#14213e] focus-visible:outline-white sm:left-6"
                 >
                   <ArrowLeft className="w-5 h-5" />
                 </button>

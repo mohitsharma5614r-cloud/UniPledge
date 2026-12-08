@@ -71,12 +71,16 @@ export default function Auth() {
   return (
     <div className="up-shell up-interior">
       <div className="up-panel mx-auto grid max-w-5xl overflow-hidden md:grid-cols-[0.86fr_1fr]">
-        <aside className="relative hidden min-h-[550px] flex-col justify-end overflow-hidden bg-[#1c3e85] p-9 text-white md:flex lg:p-12">
-          <img src="/images/campus-courtyard-small.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-[57%_center]" width="640" height="640" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+        <aside className="relative hidden min-h-[550px] flex-col justify-end overflow-hidden bg-[#14213e] p-9 text-white md:flex lg:p-12">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-20 grid aspect-square w-[34rem] place-items-center rounded-full border border-[#829bd5]/35 bg-[#1d315d]">
+            <div className="grid aspect-square w-[75%] place-items-center rounded-full border border-[#829bd5]/35">
+              <div className="grid aspect-square w-[64%] place-items-center rounded-full border border-[#829bd5]/35">
+                <Compass size={94} strokeWidth={0.65} className="rotate-12 text-[#aebfec]" />
+              </div>
+            </div>
+          </div>
           <div className="relative">
-            <Compass size={39} strokeWidth={1.2} aria-hidden="true" />
-            <p className="mt-4 font-display text-5xl leading-[0.95] lg:text-6xl">The world is<br />your campus.</p>
+            <p className="font-display text-5xl leading-[0.95] lg:text-6xl">The world is<br /><em className="text-[#d3ddff]">your campus.</em></p>
           </div>
         </aside>
 
