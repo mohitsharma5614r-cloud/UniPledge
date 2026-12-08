@@ -3,6 +3,7 @@ import { ArrowUpRight, Award, ChevronRight, GraduationCap, Globe, LogOut, Mail, 
 import { useAppStore } from '@/store/useAppStore';
 import { useUnlock } from '@/context/UnlockContext';
 import { useAuth } from '@/context/AuthContext';
+import AccountAvatar from '@/components/AccountAvatar';
 
 export default function Profile() {
   const { userProfile, aiDossier } = useAppStore();
@@ -20,14 +21,16 @@ export default function Profile() {
 
   return (
     <div className="up-shell up-interior">
-      <header className="up-page-intro-navy mb-6 flex flex-wrap items-center gap-5">
-        <img src={userProfile.avatar} alt="" className="h-20 w-20 shrink-0 rounded-full border-2 border-white/40 bg-[var(--up-periwinkle)] object-cover" />
-        <div className="min-w-0 flex-1">
-          <p className="up-label mb-2">Your UniPledge profile</p>
-          <h1 className="up-display break-words !text-[clamp(39px,5vw,68px)]">{displayName}</h1>
-          {user?.email && <p className="mt-2 flex min-w-0 items-center gap-2 break-all text-sm text-[#dce5fc]"><Mail size={15} className="shrink-0" aria-hidden="true" />{user.email}</p>}
+      <header className="up-page-intro-navy mb-6 flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
+        <div className="flex w-full min-w-0 items-center gap-3 sm:gap-5 md:w-auto md:flex-1">
+          <AccountAvatar src={userProfile.avatar} name={displayName} className="h-14 w-14 border-2 border-white/40 sm:h-20 sm:w-20" />
+          <div className="min-w-0 flex-1">
+            <p className="up-label mb-2">Your UniPledge profile</p>
+            <h1 className="up-display break-words !text-[clamp(39px,5vw,68px)]">{displayName}</h1>
+            {user?.email && <p className="mt-2 flex min-w-0 items-center gap-2 text-sm text-[#dce5fc]"><Mail size={15} className="shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{user.email}</span></p>}
+          </div>
         </div>
-        <Link to={isUnlocked ? '/settings' : '/pricing'} className="up-button bg-[#fffaf3] text-[#14213e] hover:bg-[#dce5fc]">
+        <Link to={isUnlocked ? '/settings' : '/pricing'} className="up-button shrink-0 bg-[#fffaf3] text-[#14213e] hover:bg-[#dce5fc]">
           <ShieldCheck size={17} aria-hidden="true" /> {isUnlocked ? 'Private client plan' : 'View plans'}
         </Link>
       </header>

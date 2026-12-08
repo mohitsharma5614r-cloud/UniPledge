@@ -1,4 +1,5 @@
 import PageIntro from '@/components/PageIntro';
+import AccountAvatar from '@/components/AccountAvatar';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { useState } from 'react';
@@ -13,11 +14,19 @@ import { useUnlock } from '@/context/UnlockContext';
 
 const container: any = { hidden: {}, visible: { transition: { staggerChildren: 0.05 } } };
 const item: any = { hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0, transition: { type: 'spring', stiffness: 100 } } };
+const avatarPresets = [
+  { name: 'Felix', url: 'https://api.dicebear.com/7.x/notionists/svg?seed=Felix&backgroundColor=f3f4f6' },
+  { name: 'Mimi', url: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Mimi&backgroundColor=b6e3f4' },
+  { name: 'Leo', url: 'https://api.dicebear.com/7.x/micah/svg?seed=Leo&backgroundColor=ffd5dc' },
+  { name: 'Robot', url: 'https://api.dicebear.com/7.x/bottts/svg?seed=Robot&backgroundColor=c0aede' },
+  { name: 'Sara', url: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sara&backgroundColor=d1d4f9' },
+];
 
 export default function Settings() {
   const { user } = useAuth();
   const { isUnlocked } = useUnlock();
   const { userProfile, updateProfile } = useAppStore();
+  const displayName = user?.displayName || user?.email?.split('@')[0] || userProfile.name;
   const [activeTab, setActiveTab] = useState('account');
   const [theme, setTheme] = useState('dark');
   const [emailNotifs, setEmailNotifs] = useState(true);
@@ -78,10 +87,8 @@ export default function Settings() {
                     <p className="text-sm mb-6" style={{ color: 'var(--text-secondary)' }}>Update your personal details here.</p>
                     
                     <div className="space-y-4 mb-8">
-                      <div className="flex items-center gap-6">
-                        <div className="w-20 h-20 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden border">
-                          <img src={userProfile.avatar} alt="Avatar" className="w-full h-full object-cover bg-white" />
-                        </div>
+                      <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+                        <AccountAvatar src={userProfile.avatar} name={displayName} className="h-20 w-20 border" />
                         <div className="flex flex-col gap-2">
                           <label className="px-4 py-2 bg-[var(--up-blue)] text-white rounded-xl text-sm font-bold hover:bg-[#2046ae] transition-colors cursor-pointer text-center">
                             Upload Custom Photo
@@ -99,7 +106,7 @@ export default function Settings() {
                             />
                           </label>
                           <button 
-                            onClick={() => updateProfile({ avatar: 'https://api.dicebear.com/7.x/notionists/svg?seed=Felix&backgroundColor=f3f4f6' })}
+                            onClick={() => updateProfile({ avatar: avatarPresets[0].url })}
                             className="px-4 py-2 border rounded-xl text-sm font-bold hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors" 
                             style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}
                           >
@@ -111,19 +118,13 @@ export default function Settings() {
                       <div className="pt-4">
                         <p className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-tertiary)' }}>Or choose a preset</p>
                         <div className="flex flex-wrap gap-3">
-                          {[
-                            'https://api.dicebear.com/7.x/notionists/svg?seed=Felix&backgroundColor=f3f4f6',
-                            'https://api.dicebear.com/7.x/adventurer/svg?seed=Mimi&backgroundColor=b6e3f4',
-                            'https://api.dicebear.com/7.x/micah/svg?seed=Leo&backgroundColor=ffd5dc',
-                            'https://api.dicebear.com/7.x/bottts/svg?seed=Robot&backgroundColor=c0aede',
-                            'https://api.dicebear.com/7.x/avataaars/svg?seed=Sara&backgroundColor=d1d4f9'
-                          ].map((presetUrl, idx) => (
+                          {avatarPresets.map(({ name, url }) => (
                             <button 
-                              key={idx}
-                              onClick={() => updateProfile({ avatar: presetUrl })}
-                              className={`w-12 h-12 rounded-full overflow-hidden border-2 transition-transform hover:scale-110 ${userProfile.avatar === presetUrl ? 'border-purple-500 shadow-md' : 'border-transparent'}`}
+                              type="button" key={url} aria-label={`Select ${name} avatar`} aria-pressed={userProfile.avatar === url}
+                              onClick={() => updateProfile({ avatar: url })}
+                              className={`flex h-12 w-12 items-center justify-center rounded-full border-2 transition-transform hover:scale-105 ${userProfile.avatar === url ? 'border-[var(--up-blue)]' : 'border-transparent'}`}
                             >
-                              <img src={presetUrl} alt="Preset" className="w-full h-full object-cover bg-white" />
+                              <AccountAvatar src={url} name={name} className="h-10 w-10" />
                             </button>
                           ))}
                         </div>
@@ -132,25 +133,22 @@ export default function Settings() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <label className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>Full Name</label>
+                        <label htmlFor="settings-name" className="up-form-label">Account name</label>
                         <div className="relative">
                           <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
-                          <input type="text" defaultValue="Mohit" className="w-full pl-10 pr-4 py-3 bg-white dark:bg-zinc-900 border rounded-xl text-sm outline-none focus:border-[var(--up-blue)] transition-colors" style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }} />
+                          <input id="settings-name" type="text" value={displayName} readOnly className="up-input pl-12" />
                         </div>
                       </div>
                       <div className="space-y-2">
-                        <label className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-tertiary)' }}>Email Address</label>
+                        <label htmlFor="settings-email" className="up-form-label">Account email</label>
                         <div className="relative">
                           <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
-                          <input type="email" value={user?.email ?? ''} readOnly aria-label="Account email" className="w-full pl-10 pr-4 py-3 bg-white dark:bg-zinc-900 border rounded-xl text-sm outline-none focus:border-[var(--up-blue)] transition-colors" style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }} />
+                          <input id="settings-email" type="email" value={user?.email ?? ''} readOnly className="up-input pl-12" />
                         </div>
                       </div>
                     </div>
                   </div>
                   
-                  <div className="pt-6 border-t" style={{ borderColor: 'var(--border)' }}>
-                    <button className="px-6 py-3 bg-[var(--up-blue)] text-white rounded-xl text-sm font-bold hover:bg-[#2046ae] transition-colors">Save Changes</button>
-                  </div>
                 </div>
               )}
 
