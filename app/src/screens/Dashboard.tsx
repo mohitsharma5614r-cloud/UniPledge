@@ -1,249 +1,162 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Link, useNavigate } from 'react-router-dom';
-import { FileText, Plane, Trophy, Home, Search, Sparkles, User, FileCheck, Mic, ArrowRight, Bell, Activity, ChevronRight, BrainCircuit, ShieldAlert, Globe, PlaneTakeoff, CreditCard, MapPin, ShieldCheck, Terminal, Cpu } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, CircleUserRound, Compass, CreditCard, FileText, Globe2, GraduationCap, House, Plane, Sparkles, Wallet } from 'lucide-react';
+import { collection, getDocs, limit, orderBy, query, where } from 'firebase/firestore';
 import { useAppStore } from '@/store/useAppStore';
 import { useUnlock } from '@/context/UnlockContext';
 import { useAuth } from '@/context/AuthContext';
-import { collection, query, where, orderBy, limit, getDocs } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 
-const container: any = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
-const item: any = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100 } } };
+const quickLinks = [
+  { icon: Sparkles, label: 'AI Consultant', path: '/ai-consultant', description: 'Plan your application and draft an SOP' },
+  { icon: GraduationCap, label: 'University explorer', path: '/explore', description: 'Compare programs and tuition' },
+  { icon: Globe2, label: 'Exchange programs', path: '/exchanges', description: 'Find short-term study opportunities' },
+  { icon: Wallet, label: 'Scholarships', path: '/scholarships', description: 'Review grants and requirements' },
+];
+
+type ActivityFeed = {
+  uid: string;
+  entries: { id: string; title: string; date: string }[];
+  failed: boolean;
+};
 
 export default function Dashboard() {
   const { userProfile, aiDossier, applications, bookmarks } = useAppStore();
   const { isUnlocked } = useUnlock();
   const { user } = useAuth();
-  const navigate = useNavigate();
-
+  const uid = user?.uid;
+  const [activity, setActivity] = useState<ActivityFeed | null>(null);
+  const recent = activity?.uid === uid ? activity : null;
   const displayName = user?.displayName || user?.email?.split('@')[0] || userProfile.name;
-
-  // Real data calculations
-  const activeAppCount = applications.length;
-  const visaStatus = aiDossier?.visaProbability || 'Awaiting Profile Analysis';
-  const fundingText = aiDossier && aiDossier.topScholarships.length > 0 ? aiDossier.topScholarships[0].name : 'No active matches';
-  const savedHousingCount = bookmarks.filter(b => b.type === 'housing').length;
+  const fundingMatch = aiDossier?.topScholarships[0]?.name;
+  const savedHousing = bookmarks.filter(({ type }) => type === 'housing').length;
 
   const statusCards = [
-    { icon: FileText, label: 'Active Applications', value: activeAppCount.toString().padStart(2, '0'), badge: activeAppCount > 0 ? 'Tracking Active' : 'No Actions', borderColor: 'border-slate-800 dark:border-slate-300', bg: 'bg-slate-50 dark:bg-slate-900', textColor: 'text-slate-900 dark:text-white' },
-    { icon: Plane, label: 'Visa Clearance', value: 'Probability', badge: visaStatus.substring(0, 25) + '...', borderColor: 'border-amber-600/50', bg: 'bg-[#faf9f6] dark:bg-zinc-900', textColor: 'text-amber-700 dark:text-amber-500' },
-    { icon: Trophy, label: 'Top Funding Match', value: 'Scholarships', badge: fundingText.substring(0, 25) + (fundingText.length > 25 ? '...' : ''), borderColor: 'border-zinc-200 dark:border-zinc-800', bg: 'bg-white dark:bg-zinc-950', textColor: 'text-zinc-900 dark:text-white' },
-    { icon: Home, label: 'Housing Dossier', value: `${savedHousingCount.toString().padStart(2, '0')} Saved`, badge: 'Pending Verification', borderColor: 'border-zinc-200 dark:border-zinc-800', bg: 'bg-white dark:bg-zinc-950', textColor: 'text-zinc-900 dark:text-white' },
+    { icon: FileText, label: 'Applications', value: String(applications.length), detail: 'Open your application tracker', path: '/tracker' },
+    { icon: Plane, label: 'Visa planning', value: aiDossier ? 'Assessment ready' : 'Get prepared', detail: aiDossier?.visaProbability || 'Browse student visa guides', path: '/visa' },
+    { icon: Wallet, label: 'Scholarships', value: fundingMatch || 'Find funding', detail: fundingMatch ? 'Top match from your plan' : 'Browse available scholarships', path: '/scholarships' },
+    { icon: House, label: 'Saved housing', value: String(savedHousing), detail: 'Browse student accommodation', path: '/housing' },
   ];
-
-  const quickActions = [
-    { icon: FileCheck, label: 'Strategy Architect', desc: 'Automated SOP & execution roadmap', path: '/ai-consultant' },
-    { icon: Search, label: 'University Index', desc: 'Explore unbiased global options', path: '/explore' },
-    { icon: Globe, label: 'Global Exchanges', desc: 'Fully funded short-term mobility', path: '/exchanges' },
-    { icon: Trophy, label: 'Capital Advisory', desc: 'Secure exclusive funding', path: '/scholarships' },
-  ];
-
-  const [activities, setActivities] = useState<any[]>([
-    { title: 'System Initialized. Awaiting directives.', time: 'Just now', icon: Activity },
-  ]);
 
   useEffect(() => {
-    async function fetchDossiers() {
-      if (!user) return;
-      try {
-        const q = query(
-          collection(db, 'dossiers'),
-          where('uid', '==', user.uid),
-          orderBy('createdAt', 'desc'),
-          limit(5)
-        );
-        const snapshot = await getDocs(q);
-        const docs = snapshot.docs.map(doc => {
-          const data = doc.data();
-          const date = data.createdAt ? data.createdAt.toDate().toLocaleDateString() : 'Recently';
-          return {
-            title: `Strategy Architect generated dossier for ${data.uniName || 'University'}`,
-            time: date,
-            icon: FileText
-          };
-        });
-        if (docs.length > 0) {
-          setActivities(docs);
-        }
-      } catch (err) {
-        console.error("Failed to fetch dossiers", err);
-      }
-    }
-    fetchDossiers();
-  }, [user]);
+    if (!uid) return;
+    let active = true;
+    const recentDossiers = query(collection(db, 'dossiers'), where('uid', '==', uid), orderBy('createdAt', 'desc'), limit(5));
+
+    void getDocs(recentDossiers).then((snapshot) => {
+      if (!active) return;
+      const entries = snapshot.docs.map((document) => {
+        const { uniName, createdAt } = document.data();
+        return {
+          id: document.id,
+          title: uniName ? `Study plan for ${uniName}` : 'Study plan generated',
+          date: createdAt?.toDate().toLocaleDateString() || 'Recently',
+        };
+      });
+      setActivity({ uid, entries, failed: false });
+    }).catch(() => {
+      if (active) setActivity({ uid, entries: [], failed: true });
+    });
+
+    return () => { active = false; };
+  }, [uid]);
 
   return (
-    <div className="min-h-screen pt-24 px-4 pb-24 bg-white dark:bg-[#0a0a0a]">
-      <div className="max-w-6xl mx-auto space-y-8">
+    <div className="up-shell up-interior">
+      <header className="up-page-heading flex flex-wrap items-end justify-between gap-5">
+        <div className="min-w-0">
+          <p className="up-label">Your study abroad workspace</p>
+          <h1 className="up-display break-words">Welcome, {displayName}.</h1>
+          <p className="mt-4 text-sm text-[var(--up-graphite)]">Track your applications and see what’s next.</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {!isUnlocked && <Link to="/pricing" className="up-button up-button-outline"><Sparkles size={16} aria-hidden="true" /> View plans</Link>}
+          <Link to="/profile" className="up-button up-button-outline">
+            <CircleUserRound size={18} aria-hidden="true" />
+            Profile
+          </Link>
+        </div>
+      </header>
 
-        {/* Header Section */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-zinc-200 dark:border-zinc-800">
-          <div>
-            <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500 mb-2">Confidential Client Dossier</div>
-            <h1 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white tracking-tight">
-              Executive Overview for {displayName}
-            </h1>
-            {!isUnlocked && (
-              <Link to="/pricing" className="inline-flex items-center gap-2 mt-5 px-4 py-2 border border-amber-500/50 text-amber-700 dark:text-amber-500 bg-white dark:bg-black rounded-none text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-amber-50 dark:hover:bg-zinc-900 transition-colors">
-                <Sparkles className="w-3.5 h-3.5" /> Elevate to Private Client
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.66fr)_minmax(0,1fr)]">
+        <div className="grid gap-5">
+          <section aria-labelledby="plan-heading" className="relative isolate overflow-hidden rounded-[24px] bg-[#193979] p-6 text-white sm:p-9">
+            <Compass size={238} strokeWidth={0.45} className="pointer-events-none absolute -right-14 -top-14 -z-10 rotate-12 text-[#a0b5eb]/50" aria-hidden="true" />
+            <p className="up-label mb-4 text-[#d3e2ff]"><Compass size={16} aria-hidden="true" /> Your study plan</p>
+            <h2 id="plan-heading" className="font-display text-[clamp(35px,5vw,57px)] leading-none">
+              {aiDossier ? (userProfile.countryPreference.length ? userProfile.countryPreference.join(', ') : 'Your roadmap is ready.') : 'Find your next step.'}
+            </h2>
+            <p className="mb-6 mt-4 max-w-[57ch] text-sm leading-relaxed text-[#e2eaff]">
+              {aiDossier ? aiDossier.executiveSummary : 'Add your goals and academic background to build a roadmap for your applications, funding and visa preparation.'}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Link to={aiDossier ? '/ai-consultant' : '/setup'} className="up-button bg-white text-[#173575] hover:bg-[#dfe8ff]">
+                {aiDossier ? 'Draft a statement of purpose' : 'Set up your profile'} <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
-            )}
-          </div>
-          <div className="flex gap-4">
-            <button className="w-12 h-12 rounded-none border border-zinc-200 dark:border-zinc-800 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors relative bg-white dark:bg-black">
-              <Bell className="w-5 h-5 text-zinc-700 dark:text-zinc-300" />
-              <span className="absolute top-3 right-3 w-2 h-2 bg-amber-500 rounded-full"></span>
-            </button>
-            <Link to="/profile" className="w-12 h-12 rounded-none border border-zinc-200 dark:border-zinc-800 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors overflow-hidden">
-              <img src={userProfile.avatar} alt="Profile" className="w-full h-full object-cover grayscale opacity-90" />
-            </Link>
-          </div>
-        </motion.div>
+              {aiDossier && <Link to="/setup" className="up-button border-white/60 text-white hover:bg-white/10">Update profile</Link>}
+            </div>
+          </section>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-          {/* Main Content Area */}
-          <div className="lg:col-span-2 space-y-8">
-
-            {/* Strategy Insight Box */}
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }}
-              className="p-8 rounded-none border border-slate-800 dark:border-slate-500 bg-slate-900 text-white shadow-xl relative overflow-hidden">
-
-              <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 text-white text-[10px] font-serif italic tracking-[0.1em] mb-5 border border-white/20">
-                  <FileCheck className="w-3.5 h-3.5" /> AI Strategy Architect Insight
+          <section aria-label="Planning overview" className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 sm:gap-4">
+            {statusCards.map(({ icon: Icon, label, value, detail, path }) => (
+              <Link key={path} to={path} className="up-panel group flex min-w-0 flex-col gap-3 p-5 transition-colors hover:border-[var(--up-blue)]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="up-icon-tile"><Icon size={20} strokeWidth={1.6} aria-hidden="true" /></span>
+                  <ArrowUpRight className="text-[var(--up-blue)]" size={18} aria-hidden="true" />
                 </div>
-
-                {aiDossier ? (
-                  <>
-                    <h2 className="text-2xl font-serif font-bold mb-3">Target Confirmed: {userProfile.countryPreference.join(', ').toUpperCase()}</h2>
-                    <p className="text-sm max-w-xl leading-relaxed mb-8 text-slate-300 font-light border-l-2 border-amber-500 pl-4 italic">
-                      "{aiDossier.executiveSummary}"
-                    </p>
-                    <div className="flex flex-wrap gap-4">
-                      <Link to="/ai-consultant" className="px-6 py-3 bg-white text-slate-900 border border-slate-900 font-serif font-bold text-xs uppercase tracking-widest flex items-center gap-2 hover:bg-slate-100 transition-colors">
-                        Generate Target SOP <ArrowRight className="w-4 h-4" />
-                      </Link>
-                      <button onClick={() => navigate('/setup')} className="px-6 py-3 border border-slate-700 text-white font-serif font-bold text-xs uppercase tracking-widest hover:bg-slate-800 transition-colors">
-                        Recalibrate Profile
-                      </button>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <h2 className="text-2xl font-serif font-bold mb-3 text-amber-500">Profile Incomplete</h2>
-                    <p className="text-sm max-w-xl leading-relaxed mb-8 text-slate-300 font-light">
-                      Your strategic dossier is currently empty. Run the initial targeting analysis to allow the Strategy Architect to build your roadmap.
-                    </p>
-                    <div className="flex flex-wrap gap-4">
-                      <button onClick={() => navigate('/setup')} className="px-6 py-3 bg-white text-slate-900 border border-slate-900 font-serif font-bold text-xs uppercase tracking-widest flex items-center gap-2 hover:bg-slate-100 transition-colors">
-                        Start Initial Analysis <ArrowRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </>
-                )}
-              </div>
-            </motion.div>
-
-            {/* Status Grid */}
-            <motion.div variants={container} initial="hidden" animate="visible" className="grid grid-cols-2 gap-4">
-              {statusCards.map((card, i) => (
-                <motion.div key={i} variants={item} className={`p-6 rounded-none border-t-[3px] border-b border-x ${card.borderColor} ${card.bg} hover:-translate-y-1 transition-transform cursor-pointer`}>
-                  <div className="w-10 h-10 rounded-full border border-zinc-200 dark:border-zinc-700 flex items-center justify-center mb-5 bg-white dark:bg-black">
-                    <card.icon className={`w-4 h-4 ${card.textColor}`} />
-                  </div>
-                  <p className="text-[10px] font-serif italic tracking-[0.1em] text-zinc-500 dark:text-zinc-400 mb-2">{card.label}</p>
-                  <h3 className={`text-xl font-serif font-bold mb-3 ${card.textColor}`}>{card.value}</h3>
-                  <span className="inline-block px-2 py-1 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black text-[9px] font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-400">
-                    {card.badge}
-                  </span>
-                </motion.div>
-              ))}
-            </motion.div>
-
-          </div>
-
-          {/* Sidebar Area */}
-          <div className="space-y-8">
-
-            {/* Quick Actions Grid */}
-            <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }} className="p-6 rounded-none border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
-              <h3 className="text-[11px] font-serif font-bold uppercase tracking-widest mb-6 text-zinc-800 dark:text-zinc-200">Execution Tools</h3>
-              <div className="grid grid-cols-1 gap-2">
-                {quickActions.map((action, i) => (
-                  <Link key={i} to={action.path} className="flex items-center gap-4 p-3 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800 hover:bg-[#faf9f6] dark:hover:bg-zinc-900 transition-all group">
-                    <div className="w-10 h-10 rounded-none border border-zinc-200 dark:border-zinc-800 flex items-center justify-center flex-shrink-0 bg-white dark:bg-black text-zinc-800 dark:text-zinc-200">
-                      <action.icon className="w-4 h-4" />
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-xs font-serif font-bold text-zinc-900 dark:text-white group-hover:text-amber-600 transition-colors uppercase tracking-widest">{action.label}</p>
-                      <p className="text-[10px] text-zinc-500 font-serif italic mt-0.5">{action.desc}</p>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-zinc-300 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Global Travel & Logistics (Travelpayouts Integration) */}
-            <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35 }} className="p-6 rounded-none border border-zinc-200 dark:border-zinc-800 bg-[#faf9f6] dark:bg-zinc-900">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-[11px] font-serif font-bold uppercase tracking-widest text-slate-900 dark:text-white">Global Logistics Hub</h3>
-                <Globe className="w-4 h-4 text-emerald-600" />
-              </div>
-              <div className="space-y-3">
-                <a href="https://www.makemytrip.com/flights/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black hover:bg-zinc-50 dark:hover:bg-zinc-950 transition-colors cursor-pointer group">
-                  <div className="flex items-center gap-3">
-                    <PlaneTakeoff className="w-4 h-4 text-slate-900 dark:text-zinc-400 group-hover:text-emerald-500 transition-colors" />
-                    <span className="text-xs font-bold text-slate-900 dark:text-white font-serif">Book Global Flights</span>
-                  </div>
-                  <button className="text-[9px] font-bold uppercase tracking-widest text-emerald-600">Open <ChevronRight className="w-3 h-3 inline" /></button>
-                </a>
-                
-                <div className="flex items-center justify-between p-3 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black hover:bg-zinc-50 dark:hover:bg-zinc-950 transition-colors cursor-pointer group">
-                  <div className="flex items-center gap-3">
-                    <MapPin className="w-4 h-4 text-slate-900 dark:text-zinc-400 group-hover:text-amber-500 transition-colors" />
-                    <span className="text-xs font-bold text-slate-900 dark:text-white font-serif">Secure Accommodation</span>
-                  </div>
-                  <button className="text-[9px] font-bold uppercase tracking-widest text-amber-600">Pending</button>
+                <div>
+                  <p className="up-label text-[var(--up-graphite)]">{label}</p>
+                  <h3 className="mt-1 break-words font-display text-4xl leading-none">{value}</h3>
                 </div>
-                
-                <div className="flex items-center justify-between p-3 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black hover:bg-zinc-50 dark:hover:bg-zinc-950 transition-colors cursor-pointer group">
-                  <div className="flex items-center gap-3">
-                    <CreditCard className="w-4 h-4 text-slate-900 dark:text-zinc-400 group-hover:text-indigo-500 transition-colors" />
-                    <span className="text-xs font-bold text-slate-900 dark:text-white font-serif">Forex & Blocked Account</span>
-                  </div>
-                  <button className="text-[9px] font-bold uppercase tracking-widest text-indigo-600">Pending</button>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Recent Activity Timeline */}
-            <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }} className="p-6 rounded-none border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
-              <div className="flex items-center justify-between mb-8 border-b border-zinc-100 dark:border-zinc-800 pb-4">
-                <h3 className="text-[11px] font-serif font-bold uppercase tracking-widest text-zinc-800 dark:text-zinc-200">Recent Briefings</h3>
-                <Link to="#" className="text-[10px] font-bold text-amber-600 hover:text-amber-700 tracking-wider uppercase">View Log</Link>
-              </div>
-              <div className="space-y-6">
-                {activities.map((act, i) => (
-                  <div key={i} className="flex gap-5 relative">
-                    {i !== activities.length - 1 && <div className="absolute left-4 top-10 bottom-[-24px] w-[1px] bg-zinc-200 dark:bg-zinc-800" />}
-                    <div className="w-8 h-8 rounded-full border border-zinc-200 dark:border-zinc-800 flex items-center justify-center flex-shrink-0 z-10 bg-white dark:bg-black text-zinc-600 dark:text-zinc-400">
-                      <act.icon className="w-3.5 h-3.5" />
-                    </div>
-                    <div className="pt-1">
-                      <p className="text-sm font-serif text-zinc-900 dark:text-zinc-100">{act.title}</p>
-                      <p className="text-[10px] uppercase tracking-widest font-bold mt-1.5 text-zinc-400">{act.time}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
-          </div>
+                <p className="mt-auto text-xs leading-relaxed text-[var(--up-graphite)]">{detail}</p>
+              </Link>
+            ))}
+          </section>
         </div>
 
+        <div className="grid gap-5">
+          <section className="up-panel p-5 sm:p-6">
+            <h2 className="mb-2 font-display text-4xl leading-none">Planning tools</h2>
+            <ul>
+              {quickLinks.map(({ icon: Icon, label, path, description }) => (
+                <li key={path} className="border-b border-[var(--up-rule)] last:border-b-0">
+                  <Link to={path} className="flex min-h-[65px] items-center gap-3 py-2 hover:text-[var(--up-blue)]">
+                    <Icon size={20} className="shrink-0 text-[var(--up-blue)]" aria-hidden="true" />
+                    <span className="min-w-0 flex-1 text-sm font-medium">{label}<small className="mt-1 block text-xs font-normal text-[var(--up-graphite)]">{description}</small></span>
+                    <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="up-panel p-5 sm:p-6">
+            <h2 className="mb-3 font-display text-4xl leading-none">Recent activity</h2>
+            {recent && recent.entries.length > 0 ? (
+              <ul>
+                {recent.entries.map(({ id, title, date }) => (
+                  <li key={id} className="flex gap-3 border-b border-[var(--up-rule)] py-3 last:border-b-0">
+                    <FileText size={17} className="shrink-0 text-[var(--up-blue)]" aria-hidden="true" />
+                    <span className="text-sm">{title}<small className="mt-1 block font-mono text-[11px] text-[var(--up-graphite)]">{date}</small></span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm leading-relaxed text-[var(--up-graphite)]" aria-live="polite">
+                {recent?.failed ? 'Recent activity is currently unavailable.' : recent ? 'Your generated study plans will appear here.' : 'Loading recent activity…'}
+              </p>
+            )}
+          </section>
+
+          <section className="up-panel p-5 sm:p-6">
+            <h2 className="mb-3 font-display text-4xl leading-none">Travel and arrival</h2>
+            <ul className="grid gap-1">
+              <li><a href="https://www.makemytrip.com/flights/" target="_blank" rel="noopener noreferrer" className="up-text-link"><Plane size={17} aria-hidden="true" /> Find flights <ArrowUpRight size={14} aria-hidden="true" /></a></li>
+              <li><Link to="/housing" className="up-text-link"><House size={17} aria-hidden="true" /> Find accommodation</Link></li>
+              <li><Link to="/funding" className="up-text-link"><CreditCard size={17} aria-hidden="true" /> Plan living costs</Link></li>
+            </ul>
+          </section>
+        </div>
       </div>
     </div>
   );

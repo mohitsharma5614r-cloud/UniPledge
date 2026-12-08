@@ -210,46 +210,39 @@ export default function AIAgentSOPGenerator() {
   };
 
   return (
-    <div className="min-h-screen pt-24 px-4 pb-24 bg-white dark:bg-[#0a0a0a]">
+    <div className="up-shell up-interior min-h-screen">
       <div className="max-w-5xl mx-auto">
         
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 text-[9px] font-serif uppercase tracking-[0.2em] mb-6">
-            <ShieldCheck className="w-3.5 h-3.5" /> Proprietary Analysis Engine
-          </div>
-          <h1 className="text-3xl md:text-5xl font-serif font-bold mb-4 text-slate-900 dark:text-white tracking-tight">
-            Automated Strategy Architect
-          </h1>
-          <p className="text-sm md:text-base max-w-2xl mx-auto leading-relaxed text-zinc-500 font-serif italic">
-            A strictly confidential, data-driven system engineered to draft your Master Dossier, formulate Ivy-League narratives, and secure maximum capital funding.
-          </p>
-        </div>
+        <header className="up-page-heading">
+          <p className="up-label">AI Consultant</p>
+          <h1 className="up-display">Build your study plan.</h1>
+          <p>Get a roadmap for your applications, draft a statement of purpose and prepare for funding and visa requirements.</p>
+        </header>
 
         <AnimatePresence mode="wait">
           
           {!hasPaid ? (
             <motion.div key="paywall" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }}
-              className="max-w-3xl mx-auto mt-8 p-8 md:p-12 rounded-none border-[1.5px] border-[#e6dcc8] dark:border-zinc-800 bg-gradient-to-b from-[#fdfbf7] to-[#f4f1ea] dark:from-zinc-900 dark:to-zinc-950 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] relative">
+              className="up-panel relative mx-auto mt-8 max-w-3xl p-6 md:p-12">
               <div className="relative z-10 text-center">
-                <div className="w-16 h-16 mx-auto mb-6 rounded-none flex items-center justify-center border border-[#d4c8b3] dark:border-zinc-700 bg-white dark:bg-black text-[#5c5443] dark:text-white">
+                <div className="up-icon-tile mx-auto mb-5 !w-14">
                   <FileCheck className="w-6 h-6" strokeWidth={1.5} />
                 </div>
-                <h2 className="text-3xl md:text-4xl font-serif font-bold mb-4 text-[#3c362a] dark:text-white">Commission Executive Strategy</h2>
-                <p className="text-sm mb-10 max-w-xl mx-auto text-[#8c7f66] dark:text-zinc-400 font-serif leading-relaxed">
-                  Bypass generic consultancy. Commission a fully bespoke, data-backed master plan executed by our proprietary framework.
+                <h2 className="mb-4 font-display text-4xl md:text-5xl">Unlock your study plan</h2>
+                <p className="mx-auto mb-8 max-w-xl text-sm leading-relaxed text-[var(--up-graphite)]">
+                  Generate a plan based on your academic background and destination.
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-4 text-left max-w-2xl mx-auto mb-10">
                   {[
-                    { icon: FileText, text: 'Custom Executive Dossier & SOP' },
-                    { icon: Key, text: 'Restricted Institutional Secrets' },
-                    { icon: Plane, text: 'Strategic Immigration Planning' },
-                    { icon: DollarSign, text: 'Capital Advisory & Grants' }
+                    { icon: FileText, text: 'Study plan and SOP draft' },
+                    { icon: Key, text: 'University application guidance' },
+                    { icon: Plane, text: 'Student visa planning' },
+                    { icon: DollarSign, text: 'Funding and scholarships' }
                   ].map((benefit, i) => (
-                    <div key={i} className="flex items-center gap-4 p-5 rounded-none border border-[#e6dcc8] dark:border-zinc-800 bg-white dark:bg-zinc-900 transition-colors">
-                      <benefit.icon className="w-4 h-4 text-[#a0937d] dark:text-amber-600 shrink-0" strokeWidth={1.5} />
-                      <span className="text-xs font-serif font-bold tracking-widest uppercase text-[#3c362a] dark:text-white">{benefit.text}</span>
+                    <div key={i} className="flex items-center gap-3 rounded-xl border border-[var(--up-rule)] bg-[var(--up-paper)] p-4">
+                      <benefit.icon className="h-4 w-4 shrink-0 text-[var(--up-blue)]" strokeWidth={1.5} />
+                      <span className="text-sm font-medium">{benefit.text}</span>
                     </div>
                   ))}
                 </div>
@@ -257,11 +250,10 @@ export default function AIAgentSOPGenerator() {
                 <button 
                   onClick={handlePayment}
                   disabled={loading}
-                  className="px-10 py-4 bg-slate-900 text-white rounded-none font-serif font-bold text-[11px] uppercase tracking-[0.2em] flex items-center justify-center gap-3 mx-auto hover:bg-slate-800 transition-colors shadow-xl disabled:opacity-50"
+                  className="up-button up-button-blue"
                 >
-                  {loading ? 'Processing...' : 'Commission Strategy — ₹49'} <ChevronRight className="w-4 h-4" />
+                  {loading ? 'Processing...' : 'Unlock study plan · ₹49'} <ChevronRight className="w-4 h-4" />
                 </button>
-                <p className="mt-5 text-[9px] font-bold uppercase tracking-[0.2em] text-[#a0937d] dark:text-zinc-500">Strictly Confidential &middot; Instant Execution</p>
               </div>
             </motion.div>
           ) : (

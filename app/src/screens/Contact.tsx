@@ -115,7 +115,7 @@ export default function Contact() {
                 <textarea required rows={4} className="w-full px-4 py-3 rounded-xl border bg-transparent focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] transition-all resize-none" style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }} placeholder="How can we help you?"></textarea>
               </div>
 
-              <button type="submit" className="w-full py-4 rounded-xl font-bold text-white flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform shadow-lg" style={{ backgroundColor: 'var(--cta)' }}>
+              <button type="submit" className="w-full py-4 rounded-xl font-bold text-white flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform shadow-lg" style={{ backgroundColor: 'var(--primary-color)' }}>
                 Send Message <Send className="w-5 h-5" />
               </button>
             </form>

@@ -8,31 +8,25 @@ import {
 import * as Accordion from '@radix-ui/react-accordion';
 import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
+import CampusImage from './CampusImage';
 
 interface Props {
-  university: University | null;
-  isOpen: boolean;
+  university: University;
   onClose: () => void;
 }
 
-export function UniversityDetailSheet({ university, isOpen, onClose }: Props) {
+export function UniversityDetailSheet({ university, onClose }: Props) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [showMentorPopup, setShowMentorPopup] = useState(false);
   const navigate = useNavigate();
 
-  // Reset state when opening a new university
   useEffect(() => {
-    if (isOpen) {
-      setStep(1);
-      setSelectedCategory(null);
-      setSelectedCourse(null);
-      setShowMentorPopup(false);
-    }
-  }, [isOpen, university]);
-
-  if (!university) return null;
+    if (step !== 3) return;
+    const timer = window.setTimeout(() => setShowMentorPopup(true), 2000);
+    return () => window.clearTimeout(timer);
+  }, [step, selectedCourse]);
 
   // Derive unique categories from the programs array
   const categories = Array.from(new Set(university.programs?.map(p => p.category) || []));
@@ -47,30 +41,24 @@ export function UniversityDetailSheet({ university, isOpen, onClose }: Props) {
 
   const handleCourseSelect = (course: Course) => {
     setSelectedCourse(course);
+    setShowMentorPopup(false);
     setStep(3);
-    // Show mentor popup shortly after reaching the detailed guide
-    setTimeout(() => {
-      setShowMentorPopup(true);
-    }, 2000);
   };
 
   return (
-    <Drawer.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
+    <Drawer.Root open onOpenChange={(open) => !open && onClose()}>
       <Drawer.Portal>
         <Drawer.Overlay className="fixed inset-0 bg-black/40 z-50 backdrop-blur-sm" />
-        <Drawer.Content className="bg-white dark:bg-zinc-950 flex flex-col rounded-t-[32px] mt-24 max-h-[90vh] fixed bottom-0 left-0 right-0 z-50 border border-zinc-200 dark:border-zinc-800 shadow-2xl focus:outline-none overflow-hidden">
+        <Drawer.Content aria-describedby={undefined} className="bg-white dark:bg-zinc-950 flex flex-col rounded-t-[32px] mt-24 max-h-[90vh] fixed bottom-0 left-0 right-0 z-50 border border-zinc-200 dark:border-zinc-800 shadow-2xl focus:outline-none overflow-hidden">
           <div className="absolute top-4 left-1/2 -translate-x-1/2 w-12 h-1.5 bg-zinc-300 dark:bg-zinc-700 rounded-full z-10" />
           
           <div className="flex-1 overflow-y-auto w-full mx-auto pb-24 relative hide-scrollbar">
             {/* Header Image */}
             <div className="h-56 md:h-72 relative w-full">
-              <img 
-                src={university.image} 
-                alt={university.name} 
-                className="w-full h-full object-cover"
-              />
+              <CampusImage key={university.id} src={university.image} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
               <button 
+                aria-label="Close university details"
                 onClick={onClose}
                 className="absolute top-6 right-6 p-2 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full text-white transition-colors z-10"
               >
@@ -80,6 +68,7 @@ export function UniversityDetailSheet({ university, isOpen, onClose }: Props) {
               {/* Back Button for multi-step navigation */}
               {step > 1 && (
                 <button 
+                  aria-label="Back to previous step"
                   onClick={() => setStep((prev) => (prev - 1) as 1 | 2)}
                   className="absolute top-6 left-6 p-2 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full text-white transition-colors z-10"
                 >
@@ -92,9 +81,9 @@ export function UniversityDetailSheet({ university, isOpen, onClose }: Props) {
                   <MapPin className="w-4 h-4" />
                   {university.city}, {university.country}
                 </div>
-                <h2 className="text-2xl md:text-4xl font-bold mb-2">
+                <Drawer.Title className="font-display text-4xl md:text-6xl mb-2">
                   {step === 3 && selectedCourse ? selectedCourse.name : university.name}
-                </h2>
+                </Drawer.Title>
                 <div className="flex flex-wrap items-center gap-4 text-sm opacity-90 mt-3">
                   {step === 3 && selectedCourse ? (
                     <>

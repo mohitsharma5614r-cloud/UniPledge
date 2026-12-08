@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { 
-  Globe, Plane, DollarSign, Calendar, MapPin, 
+  Plane, DollarSign, Calendar, MapPin,
   ShieldCheck, Lock, ChevronRight, Search, 
   Filter, ArrowUpRight
 } from 'lucide-react';
@@ -25,34 +25,26 @@ export default function ExchangePrograms() {
   });
 
   return (
-    <div className="min-h-screen pt-24 pb-24 bg-[#faf9f6] dark:bg-[#0a0a0a]">
-      <div className="max-w-7xl mx-auto px-4 space-y-12">
+    <div className="up-shell up-interior min-h-screen">
+      <div className="space-y-7">
         
-        {/* Header Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-200 dark:border-zinc-800 pb-8">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-500 text-[10px] font-bold uppercase tracking-widest mb-6">
-              <Globe className="w-3.5 h-3.5" /> Fully Funded Opportunities
-            </div>
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white leading-tight mb-4">
-              Global Exchange Syndicate
-            </h1>
-            <p className="text-sm font-serif italic text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Exclusive short-term mobility programs fully sponsored by governments and elite institutions. Gain international exposure without the financial burden of a full degree.
-            </p>
-          </div>
-        </div>
+        <header className="up-page-heading">
+          <p className="up-label">Exchange programs</p>
+          <h1 className="up-display">Go abroad for a while.</h1>
+          <p>Browse funded short-term programs and check their eligibility and application deadlines.</p>
+        </header>
 
         {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="relative flex-1 max-w-md">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
             <input 
-              type="text"
+              type="search"
+              aria-label="Search programs or countries"
               placeholder="Search programs or countries..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm font-serif outline-none focus:border-amber-500 transition-colors text-slate-900 dark:text-white"
+              className="up-input pl-12"
             />
           </div>
           <div className="flex gap-2 overflow-x-auto pb-2 sm:pb-0 hide-scrollbar">
@@ -60,11 +52,8 @@ export default function ExchangePrograms() {
               <button 
                 key={region}
                 onClick={() => setRegionFilter(region)}
-                className={`px-6 py-3 border whitespace-nowrap text-[10px] font-bold uppercase tracking-widest transition-colors ${
-                  regionFilter === region 
-                  ? 'border-slate-900 dark:border-white bg-slate-900 dark:bg-white text-white dark:text-black' 
-                  : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-600 dark:text-zinc-400 hover:border-slate-400'
-                }`}
+                aria-pressed={regionFilter === region}
+                className="up-filter whitespace-nowrap"
               >
                 {region}
               </button>
@@ -78,19 +67,19 @@ export default function ExchangePrograms() {
             <motion.div 
               key={program.id} 
               variants={item}
-              className="group flex flex-col bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 hover:border-amber-500/50 transition-colors overflow-hidden"
+              className="up-panel group flex flex-col overflow-hidden transition-colors hover:!border-[var(--up-blue)]"
             >
               <div className="p-6 flex-1 flex flex-col">
                 <div className="flex justify-between items-start mb-6">
-                  <div className="w-12 h-12 flex items-center justify-center border border-zinc-200 dark:border-zinc-800 bg-[#faf9f6] dark:bg-zinc-900 group-hover:scale-110 transition-transform">
-                    <Plane className="w-5 h-5 text-slate-900 dark:text-white" />
+                  <div className="up-icon-tile">
+                    <Plane className="w-5 h-5" />
                   </div>
                   <span className="px-3 py-1 bg-amber-50 dark:bg-amber-900/10 text-amber-700 dark:text-amber-500 text-[9px] font-bold uppercase tracking-widest border border-amber-200 dark:border-amber-800">
                     Fully Funded
                   </span>
                 </div>
                 
-                <h3 className="text-xl font-serif font-bold text-slate-900 dark:text-white mb-2">{program.name}</h3>
+                <h3 className="mb-2 font-display text-3xl leading-none">{program.name}</h3>
                 <p className="text-[10px] uppercase tracking-widest text-zinc-500 mb-6">{program.provider}</p>
                 
                 <div className="space-y-3 mb-6 flex-1">

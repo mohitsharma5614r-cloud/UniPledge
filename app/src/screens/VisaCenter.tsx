@@ -20,30 +20,27 @@ export default function VisaCenter() {
   const progressPercent = Math.round((completedCount / currentGuide.documents.length) * 100);
 
   return (
-    <div className="pt-20 px-4 pb-12 min-h-screen" style={{ backgroundColor: 'var(--background)' }}>
-      <div className="max-w-4xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-          <div>
-            <h1 className="font-display text-2xl md:text-3xl font-semibold" style={{ color: 'var(--text-primary)' }}>Consultant-Grade Visa Center</h1>
-            <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>Stop paying agents. Everything you need is right here.</p>
-          </div>
-          
+    <div className="up-shell up-interior min-h-screen">
+      <div className="mx-auto max-w-6xl">
+        <header className="up-page-heading">
+          <p className="up-label">Student visa guides</p>
+          <h1 className="up-display">Prepare for your visa.</h1>
+          <p>Review application steps, timelines and document checklists by country.</p>
+        </header>
+
           {/* Country Selector */}
-          <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+          <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Visa guide country">
             {visaGuides.map(guide => (
               <button 
                 key={guide.id}
                 onClick={() => setSelectedCountryId(guide.id)}
-                className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap border-2 ${selectedCountryId === guide.id ? 'border-[var(--primary-color)]' : 'border-transparent'}`}
-                style={{ 
-                  backgroundColor: selectedCountryId === guide.id ? 'rgba(107,70,193,0.1)' : 'var(--surface)',
-                  color: selectedCountryId === guide.id ? 'var(--primary-color)' : 'var(--text-secondary)'
-                }}>
+                type="button"
+                aria-pressed={selectedCountryId === guide.id}
+                className="up-filter">
                 {guide.countryName}
               </button>
             ))}
           </div>
-        </div>
 
         {/* Dynamic Stats Board */}
         <div className="grid md:grid-cols-3 gap-4 mb-8">
@@ -80,7 +77,7 @@ export default function VisaCenter() {
               <div className="space-y-4">
                 {currentGuide.steps.map((step, i) => (
                   <div key={i} className="flex gap-4 p-4 rounded-xl border relative overflow-hidden" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
-                    <div className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0" style={{ backgroundColor: 'rgba(107,70,193,0.1)', color: 'var(--primary-color)' }}>
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0" style={{ backgroundColor: '#e8edfa', color: 'var(--primary-color)' }}>
                       {step.step}
                     </div>
                     <div>

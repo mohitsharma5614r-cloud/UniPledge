@@ -1,109 +1,125 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Search, SlidersHorizontal, Bookmark, Star, MapPin } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { ArrowUpRight, Bookmark, ChevronDown, MapPin, Search } from 'lucide-react';
 import { universities } from '@/data/universities';
 import { UniversityDetailSheet } from '@/components/UniversityDetailSheet';
+import CampusImage from '@/components/CampusImage';
+import { useAppStore } from '@/store/useAppStore';
 
-const filters = ['All', 'Italy', 'Germany', 'Canada', 'Computer Science', 'Engineering', 'Business', 'Under €5000', 'With Scholarship'];
+const countries = Array.from(new Set(universities.map(({ country }) => country))).sort();
+const filters = ['All', 'Computer Science', 'Engineering', 'Business', 'Under €5000', 'With Scholarship'];
+const courseKeywords: Record<string, string> = { 'Computer Science': 'computer', Engineering: 'engineer', Business: 'business' };
+const euro = new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 
 export default function UniversityExplorer() {
-  const [search, setSearch] = useState('');
+  const [params, setParams] = useSearchParams();
   const [activeFilter, setActiveFilter] = useState('All');
-  const [bookmarked, setBookmarked] = useState<Set<string>>(new Set());
   const [selectedUni, setSelectedUni] = useState<string | null>(null);
+  const detailTrigger = useRef<HTMLButtonElement>(null);
+  const bookmarks = useAppStore((state) => state.bookmarks);
+  const toggleBookmark = useAppStore((state) => state.toggleBookmark);
+  const saved = new Set(bookmarks.filter(({ type }) => type === 'university').map(({ id }) => id));
+  const search = params.get('q') ?? '';
+  const query = search.trim().toLowerCase();
+  const countryParam = params.get('country');
+  const country = countries.find((name) => name === countryParam) ?? '';
+  const courseKeyword = courseKeywords[activeFilter];
+  const selectedUniversity = universities.find((uni) => uni.id === selectedUni);
 
-  const toggleBookmark = (id: string) => {
-    setBookmarked((prev) => { const next = new Set(prev); if (next.has(id)) next.delete(id); else next.add(id); return next; });
-  };
-
-  const filtered = universities.filter((u) => {
-    const matchesSearch = !search || u.name.toLowerCase().includes(search.toLowerCase()) || u.courses.some((c) => c.toLowerCase().includes(search.toLowerCase()));
-    const matchesFilter = activeFilter === 'All' ||
-      (activeFilter === 'Italy' && u.country === 'Italy') ||
-      (activeFilter === 'Germany' && u.country === 'Germany') ||
-      (activeFilter === 'Canada' && u.country === 'Canada') ||
-      (activeFilter === 'Computer Science' && u.courses.some((c) => c.toLowerCase().includes('computer'))) ||
-      (activeFilter === 'Engineering' && u.courses.some((c) => c.toLowerCase().includes('engineer'))) ||
-      (activeFilter === 'Business' && u.courses.some((c) => c.toLowerCase().includes('business'))) ||
-      (activeFilter === 'Under €5000' && u.tuition < 5000) ||
-      (activeFilter === 'With Scholarship' && u.hasScholarship);
-    return matchesSearch && matchesFilter;
+  const filtered = universities.filter((uni) => {
+    if (country && uni.country !== country) return false;
+    const matchesQuery = [uni.name, uni.city, uni.country, ...uni.courses].some((value) => value.toLowerCase().includes(query));
+    if (!matchesQuery) return false;
+    if (courseKeyword) return uni.courses.some((course) => course.toLowerCase().includes(courseKeyword));
+    if (activeFilter === 'Under €5000') return uni.tuition < 5000;
+    if (activeFilter === 'With Scholarship') return uni.hasScholarship;
+    return true;
   });
 
-  const selectedUniversity = universities.find((u) => u.id === selectedUni);
+  function updateParam(name: string, value: string) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(name, value);
+    else next.delete(name);
+    setParams(next, { replace: name === 'q', preventScrollReset: true });
+  }
 
   return (
-    <div className="pt-20 px-4 pb-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Search */}
-        <div className="sticky top-16 z-30 -mx-4 px-4 py-3" style={{ backgroundColor: 'var(--canvas)' }}>
-          <div className="flex gap-2">
-            <div className="flex-1 flex items-center rounded-xl px-4 h-12" style={{ backgroundColor: 'var(--surface)', border: '1.5px solid var(--border)' }}>
-              <Search className="w-5 h-5 mr-3 flex-shrink-0" style={{ color: 'var(--text-tertiary)' }} />
-              <input type="text" placeholder="Search universities, courses, countries..." className="flex-1 bg-transparent text-sm outline-none" style={{ color: 'var(--text-primary)' }} value={search} onChange={(e) => setSearch(e.target.value)} />
-            </div>
-            <button className="px-3 rounded-xl border flex items-center justify-center" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}>
-              <SlidersHorizontal className="w-5 h-5" style={{ color: 'var(--text-secondary)' }} />
-            </button>
-          </div>
+    <div className="up-shell up-interior">
+      <header className="up-page-heading">
+        <p className="up-label">University explorer</p>
+        <h1 className="up-display">Find your place.</h1>
+        <p>Compare programs, tuition and funding across universities abroad.</p>
+      </header>
 
-          {/* Filter Chips */}
-          <div className="flex gap-2 mt-3 overflow-x-auto scrollbar-hide pb-1">
-            {filters.map((f) => (
-              <button key={f} onClick={() => setActiveFilter(f)}
-                className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap flex-shrink-0 transition-all ${activeFilter === f ? 'text-white' : ''}`}
-                style={activeFilter === f ? { backgroundColor: 'var(--primary-color)' } : { backgroundColor: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--text-secondary)' }}>
-                {f}
-              </button>
-            ))}
+      <div className="up-panel p-4 sm:p-5">
+        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(175px,0.28fr)]">
+          <div className="relative min-w-0">
+            <Search size={19} className="pointer-events-none absolute left-4 top-[15px] text-[var(--up-blue)]" aria-hidden="true" />
+            <label htmlFor="university-search" className="sr-only">Search universities, courses or cities</label>
+            <input id="university-search" type="search" autoComplete="off" className="up-input pl-12" placeholder="Search universities, courses or cities" value={search} onChange={(event) => updateParam('q', event.target.value)} />
+          </div>
+          <div className="relative">
+            <label htmlFor="university-country" className="sr-only">Country</label>
+            <select id="university-country" className="up-input appearance-none pr-10" value={country} onChange={(event) => updateParam('country', event.target.value)}>
+              <option value="">All countries</option>
+              {countries.map((name) => <option key={name}>{name}</option>)}
+            </select>
+            <ChevronDown size={17} className="pointer-events-none absolute right-4 top-[16px]" aria-hidden="true" />
           </div>
         </div>
 
-        {/* Grid */}
-        <motion.div layout className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-4">
-          {filtered.map((uni, i) => (
-            <motion.div key={uni.id} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}
-              className="rounded-xl overflow-hidden cursor-pointer card-hover" style={{ backgroundColor: 'var(--surface)', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}
-              onClick={() => setSelectedUni(uni.id)}>
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <img src={uni.image} alt={uni.name} className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                <button onClick={(e) => { e.stopPropagation(); toggleBookmark(uni.id); }}
-                  className="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(255,255,255,0.8)' }}>
-                  <Bookmark className={`w-4 h-4 ${bookmarked.has(uni.id) ? 'fill-[var(--primary-color)] text-[var(--primary-color)]' : 'text-[var(--text-secondary)]'}`} />
-                </button>
-                <span className="absolute bottom-2 left-2 text-[10px] text-white/80 bg-black/30 px-2 py-0.5 rounded-full">Acceptance: {uni.acceptanceRate}%</span>
-              </div>
-              <div className="p-3">
-                <h3 className="text-sm font-semibold line-clamp-1" style={{ color: 'var(--text-primary)' }}>{uni.name}</h3>
-                <div className="flex items-center gap-1 mt-1">
-                  <MapPin className="w-3 h-3" style={{ color: 'var(--text-tertiary)' }} />
-                  <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>{uni.city}, {uni.country}</span>
-                </div>
-                <div className="flex gap-1 mt-2 flex-wrap">
-                  {uni.courses.slice(0, 2).map((c) => (
-                    <span key={c} className="px-2 py-0.5 rounded-full text-[9px] font-medium" style={{ backgroundColor: 'var(--surface-secondary)', color: 'var(--text-secondary)' }}>{c}</span>
-                  ))}
-                </div>
-                <div className="flex items-center justify-between mt-2">
-                  <span className="text-xs font-semibold" style={{ color: 'var(--primary-color)' }}>&#x20AC;{uni.tuition.toLocaleString()}/yr</span>
-                  <div className="flex items-center gap-0.5">
-                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                    <span className="text-[10px]" style={{ color: 'var(--text-secondary)' }}>{uni.rating}</span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by study area or funding">
+          {filters.map((filter) => (
+            <button type="button" className="up-filter" key={filter} aria-pressed={activeFilter === filter} onClick={() => setActiveFilter(filter)}>{filter}</button>
           ))}
-        </motion.div>
-
-        {/* Detail Sheet */}
-        <UniversityDetailSheet 
-          university={selectedUniversity || null} 
-          isOpen={!!selectedUniversity} 
-          onClose={() => setSelectedUni(null)} 
-        />
+        </div>
       </div>
+
+      <p className="up-label mb-4 mt-7 text-[var(--up-graphite)]" aria-live="polite">
+        {filtered.length} {filtered.length === 1 ? 'university' : 'universities'}{country && ` in ${country}`}
+      </p>
+
+      {filtered.length ? (
+        <div className="grid grid-cols-1 gap-4 min-[570px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {filtered.map((uni) => (
+            <article key={uni.id} className="up-panel up-university-card relative flex min-w-0 flex-col overflow-hidden">
+              <div className="aspect-[1.65] overflow-hidden bg-[var(--up-periwinkle)]">
+                <CampusImage src={uni.image} lazy />
+              </div>
+              <button type="button" className="up-circle absolute right-3 top-3 z-10 bg-[var(--surface)] text-[var(--up-blue)]" aria-label={`Save ${uni.name}`} aria-pressed={saved.has(uni.id)} onClick={() => toggleBookmark('university', uni.id)}>
+                <Bookmark size={18} fill={saved.has(uni.id) ? 'currentColor' : 'none'} aria-hidden="true" />
+              </button>
+              <div className="flex flex-1 flex-col gap-3 p-4">
+                <p className="up-label !tracking-wide text-[var(--up-blue)]"><MapPin size={14} className="shrink-0" aria-hidden="true" /> {uni.city}, {uni.country}</p>
+                <h2 className="font-display text-[29px] leading-none">
+                  <button type="button" className="up-card-trigger text-left" onClick={(event) => {
+                    detailTrigger.current = event.currentTarget;
+                    setSelectedUni(uni.id);
+                  }}>{uni.name}</button>
+                </h2>
+                <div className="flex flex-wrap gap-1.5">
+                  {uni.courses.slice(0, 2).map((course) => <span className="rounded-full bg-[var(--surface-secondary)] px-2.5 py-1 text-[11px]" key={course}>{course}</span>)}
+                </div>
+                <div className="mt-auto flex items-center justify-between gap-2 border-t border-[var(--up-rule)] pt-3 font-mono text-xs">
+                  <span>{euro.format(uni.tuition)} / year</span>
+                  <ArrowUpRight size={17} className="text-[var(--up-blue)]" aria-hidden="true" />
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div className="up-panel p-8 text-center sm:p-12">
+          <h2 className="font-display text-4xl">No matching universities</h2>
+          <p className="mt-2 text-sm text-[var(--up-graphite)]">Try a different search or clear the filters.</p>
+          <button type="button" className="up-button up-button-outline mt-5" onClick={() => { setActiveFilter('All'); setParams({}); }}>Clear filters</button>
+        </div>
+      )}
+
+      {selectedUniversity && <UniversityDetailSheet key={selectedUniversity.id} university={selectedUniversity} onClose={() => {
+        setSelectedUni(null);
+        window.requestAnimationFrame(() => detailTrigger.current?.focus());
+      }} />}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import './theme.css';
 
 @tailwind base;
 @tailwind components;
@@ -6,41 +6,43 @@
 
 @layer base {
   :root {
-    --background: 50 8% 90%;
-    --foreground: 246 50% 12%;
-    --card: 0 0% 100%;
-    --card-foreground: 246 50% 12%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 246 50% 12%;
-    --primary: 263 56% 52%;
+    --background: 24 22% 95%;
+    --foreground: 0 0% 14%;
+    --card: 30 33% 98%;
+    --card-foreground: 0 0% 14%;
+    --popover: 30 33% 98%;
+    --popover-foreground: 0 0% 14%;
+    --primary: 223 66% 49%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 50 8% 93%;
-    --secondary-foreground: 246 50% 12%;
-    --muted: 50 8% 93%;
-    --muted-foreground: 220 9% 46%;
-    --accent: 75 100% 50%;
-    --accent-foreground: 246 50% 12%;
+    --secondary: 30 17% 92%;
+    --secondary-foreground: 0 0% 14%;
+    --muted: 30 17% 92%;
+    --muted-foreground: 24 5% 37%;
+    --accent: 223 66% 89%;
+    --accent-foreground: 223 64% 25%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 13% 83%;
-    --input: 220 13% 83%;
-    --ring: 263 56% 52%;
+    --border: var(--up-rule);
+    --input: 20 6% 80%;
+    --ring: 223 66% 49%;
     --radius: 0.75rem;
 
-    --canvas: #E8E8E3;
-    --canvas-dark: #1A1033;
-    --surface: #FFFFFF;
-    --surface-secondary: #F0EFE9;
-    --primary-color: #6B46C1;
-    --primary-dark: #4C1D95;
-    --cta: #D4FF00;
-    --cta-hover: #C2EE00;
-    --text-primary: #1E1B4B;
-    --text-secondary: #4B5563;
-    --text-tertiary: #9CA3AF;
-    --success: #10B981;
-    --warning: #F59E0B;
-    --danger: #EF4444;
+    --canvas: var(--up-paper);
+    --canvas-dark: #173575;
+    --surface: #fcfaf8;
+    --surface-secondary: #eeebe6;
+    --primary-color: var(--up-blue);
+    --primary-dark: #1c3e85;
+    --cta: var(--up-periwinkle);
+    --cta-hover: #bcccf2;
+    --text-primary: var(--up-ink);
+    --text-secondary: var(--up-graphite);
+    --text-tertiary: #6a6460;
+    --success: #147852;
+    --warning: #975802;
+    --danger: #b42432;
+    --error: var(--danger);
+    --info: var(--up-blue);
   }
 
   body {
@@ -52,7 +54,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--up-display-font);
   }
 
   * {
@@ -62,7 +64,7 @@
 
 @layer components {
   .font-display {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--up-display-font);
   }
 
   .font-body {
@@ -70,20 +72,20 @@
   }
 
   .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--up-mono);
   }
 
   .gradient-purple {
-    background: linear-gradient(135deg, #6B46C1 0%, #4C1D95 100%);
+    background: linear-gradient(135deg, var(--up-blue), var(--primary-dark));
   }
 
   .gradient-lime {
-    background: linear-gradient(135deg, #D4FF00 0%, #A3E635 100%);
+    background: linear-gradient(135deg, var(--up-periwinkle), var(--cta-hover));
   }
 
   .ai-insight-border {
     border-left: 3px solid var(--primary-color);
-    background: linear-gradient(135deg, rgba(107,70,193,0.08) 0%, rgba(212,255,0,0.05) 100%);
+    background: #e8edfa;
   }
 
   .card-hover {

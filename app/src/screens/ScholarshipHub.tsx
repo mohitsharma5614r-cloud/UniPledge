@@ -1,13 +1,20 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Trophy, CheckCircle2, ChevronDown, AlertTriangle, ArrowRight, Banknote, Calendar, Circle, XCircle, FileText, Clock, ShieldCheck, CreditCard, Building2, Filter, Lock } from 'lucide-react';
+import { CheckCircle2, ChevronDown, AlertTriangle, ArrowRight, Banknote, Calendar, Circle, FileText, Clock, ShieldCheck, CreditCard, Building2, Lock } from 'lucide-react';
 import { scholarships } from '@/data/scholarships';
 import { Link } from 'react-router-dom';
 import { useUnlock } from '@/context/UnlockContext';
+import type { Scholarship } from '@/types';
+
+const eligibilityOptions: { id: Scholarship['eligibility']; label: string }[] = [
+  { id: 'eligible', label: 'High probability' },
+  { id: 'maybe', label: 'Stretch matches' },
+  { id: 'not-eligible', label: 'Not eligible' },
+];
 
 export default function ScholarshipHub() {
   const { isUnlocked, setShowUnlockModal } = useUnlock();
-  const [activeTab, setActiveTab] = useState<'eligible' | 'maybe' | 'not-eligible'>('eligible');
+  const [activeTab, setActiveTab] = useState<Scholarship['eligibility']>('eligible');
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [completedDocs, setCompletedDocs] = useState<Record<string, boolean>>({});
 
@@ -56,138 +63,67 @@ export default function ScholarshipHub() {
     return matchesTab && matchesCountry && matchesUni && matchesCourse;
   });
 
-  const totalEligible = scholarships.filter(s => s.eligibility === 'eligible').length;
-  const totalAmount = scholarships
-    .filter(s => s.eligibility === 'eligible')
-    .reduce((sum, s) => sum + s.amountValue, 0);
-
-  const formatCurrency = (val: number) => {
-    return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(val * 90);
-  };
-
   const toggleDoc = (docId: string, e: React.MouseEvent) => {
     e.stopPropagation();
     setCompletedDocs(prev => ({ ...prev, [docId]: !prev[docId] }));
   };
 
   return (
-    <div className="pt-20 px-4 pb-12 min-h-screen" style={{ backgroundColor: 'var(--background)' }}>
-      <div className="max-w-5xl mx-auto">
+    <div className="up-shell up-interior">
+      <div className="mx-auto max-w-6xl">
+        <header className="up-page-heading">
+          <p className="up-label">Scholarship directory</p>
+          <h1 className="up-display">Fund your next chapter.</h1>
+          <p>Find awards by country, university and course. Compare eligibility, deadlines and application steps.</p>
+        </header>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-          <div>
-            <h1 className="font-display text-2xl md:text-3xl font-semibold flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
-              <Trophy className="w-6 h-6 text-amber-500" /> Exhaustive Scholarship Intelligence
-            </h1>
-            <p className="text-sm mt-2 max-w-2xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              We've unlocked the deepest layers of scholarship data. View precise disbursement timelines, maintenance rules, banking requirements, and exact ISEE Parificato strategies.
-            </p>
+        <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="up-panel p-5">
+            <p className="up-label text-[var(--up-graphite)]">Funding listings</p>
+            <p className="mt-2 font-display text-5xl leading-none">{scholarships.length}</p>
+          </div>
+          <div className="up-panel p-5">
+            <p className="up-label text-[var(--up-graphite)]">Countries covered</p>
+            <p className="mt-2 font-display text-5xl leading-none">{countries.length - 1}</p>
+          </div>
+          <div className="up-panel col-span-2 flex flex-wrap items-center justify-between gap-x-3 !border-[#bcccf2] !bg-[#e8edfa] px-5 py-2 sm:col-span-1 sm:block sm:py-5">
+            <p className="up-label text-[var(--up-blue)]">Applying in Italy?</p>
+            <Link to="/mentors" className="up-text-link">Get help with ISEE <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
         </div>
 
-        {/* Dynamic Stats Board */}
-        <div className="grid md:grid-cols-3 gap-4 mb-8">
-          <div className="p-5 rounded-2xl border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
-            <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: 'var(--text-tertiary)' }}>Total Funding Potential</p>
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-4xl font-bold" style={{ color: 'var(--success)' }}>{formatCurrency(totalAmount)}</span>
+        <div className="up-panel mb-6 p-4 sm:p-5">
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="min-w-0">
+              <label htmlFor="scholarship-country" className="up-label mb-2">Country</label>
+              <select id="scholarship-country" className="up-input" value={selectedCountry} onChange={handleCountryChange}>
+                {countries.map((country) => <option key={country} value={country}>{country === 'All' ? 'All countries' : country}</option>)}
+              </select>
             </div>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>Across {totalEligible} high-probability matches</p>
+            <div className="min-w-0">
+              <label htmlFor="scholarship-university" className="up-label mb-2">University</label>
+              <select id="scholarship-university" className="up-input" value={selectedUniversity} onChange={handleUniversityChange} disabled={universities.length <= 1}>
+                {universities.map((university) => <option key={university} value={university}>{university === 'All' ? 'All universities' : university}</option>)}
+              </select>
+            </div>
+            <div className="min-w-0">
+              <label htmlFor="scholarship-course" className="up-label mb-2">Course category</label>
+              <select id="scholarship-course" className="up-input" value={selectedCourse} onChange={(event) => setSelectedCourse(event.target.value)} disabled={courses.length <= 1}>
+                {courses.map((course) => <option key={course} value={course}>{course === 'All' ? 'All courses' : course}</option>)}
+              </select>
+            </div>
           </div>
-          <div className="p-5 rounded-2xl border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
-            <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: 'var(--text-tertiary)' }}>Highest Match</p>
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>DSU Toscana (87%)</span>
-            </div>
-            <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>Matches your ISEE & GPA profile</p>
-          </div>
-          <div className="p-5 rounded-2xl border flex flex-col justify-center" style={{ backgroundColor: 'rgba(107,70,193,0.05)', borderColor: 'rgba(107,70,193,0.2)' }}>
-            <p className="text-sm font-semibold mb-2" style={{ color: 'var(--primary-color)' }}>ISEE Calculation Help?</p>
-            <Link to="/mentors" className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-bold text-white bg-[var(--primary-color)] transition-transform hover:scale-[1.02]">
-              Book an ISEE Expert <ArrowRight className="w-3 h-3" />
-            </Link>
-          </div>
-        </div>
 
-        {/* Filters Section */}
-        <div className="p-5 rounded-2xl border mb-6" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
-          <h3 className="text-sm font-semibold mb-4 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
-            <Filter className="w-4 h-4 text-[var(--primary-color)]" /> Target Your Search
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-
-            {/* Country Filter */}
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5" style={{ color: 'var(--text-tertiary)' }}>Country</label>
-              <div className="relative">
-                <select
-                  value={selectedCountry}
-                  onChange={handleCountryChange}
-                  className="w-full appearance-none p-3 pr-10 rounded-xl border text-sm font-medium outline-none transition-colors focus:ring-2 focus:ring-[var(--primary-color)]"
-                  style={{ backgroundColor: 'var(--surface-secondary)', borderColor: 'var(--border)', color: 'var(--text-primary)' }}
-                >
-                  {countries.map(c => <option key={c} value={c}>{c}</option>)}
-                </select>
-                <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: 'var(--text-tertiary)' }} />
-              </div>
-            </div>
-
-            {/* University Filter */}
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5" style={{ color: 'var(--text-tertiary)' }}>University {selectedCountry !== 'All' && `in ${selectedCountry}`}</label>
-              <div className="relative">
-                <select
-                  value={selectedUniversity}
-                  onChange={handleUniversityChange}
-                  className="w-full appearance-none p-3 pr-10 rounded-xl border text-sm font-medium outline-none transition-colors focus:ring-2 focus:ring-[var(--primary-color)]"
-                  style={{ backgroundColor: 'var(--surface-secondary)', borderColor: 'var(--border)', color: 'var(--text-primary)' }}
-                  disabled={universities.length <= 1}
-                >
-                  {universities.map(u => <option key={u} value={u}>{u}</option>)}
-                </select>
-                <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: 'var(--text-tertiary)' }} />
-              </div>
-            </div>
-
-            {/* Course Filter */}
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider mb-1.5" style={{ color: 'var(--text-tertiary)' }}>Course Category {selectedUniversity !== 'All' && `at ${selectedUniversity}`}</label>
-              <div className="relative">
-                <select
-                  value={selectedCourse}
-                  onChange={(e) => setSelectedCourse(e.target.value)}
-                  className="w-full appearance-none p-3 pr-10 rounded-xl border text-sm font-medium outline-none transition-colors focus:ring-2 focus:ring-[var(--primary-color)]"
-                  style={{ backgroundColor: 'var(--surface-secondary)', borderColor: 'var(--border)', color: 'var(--text-primary)' }}
-                  disabled={courses.length <= 1}
-                >
-                  {courses.map(c => <option key={c} value={c}>{c}</option>)}
-                </select>
-                <ChevronDown className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: 'var(--text-tertiary)' }} />
-              </div>
-            </div>
-
+          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Eligibility filters">
+            {eligibilityOptions.map(({ id, label }) => (
+              <button type="button" className="up-filter" key={id} onClick={() => setActiveTab(id)} aria-pressed={activeTab === id}>{label}</button>
+            ))}
           </div>
         </div>
 
-        {/* Tabs */}
-        <div className="flex gap-2 p-1 rounded-xl mb-6 inline-flex overflow-x-auto max-w-full scrollbar-hide" style={{ backgroundColor: 'var(--surface-secondary)' }}>
-          {[
-            { id: 'eligible', label: 'High Probability', count: scholarships.filter(s => s.eligibility === 'eligible').length, icon: CheckCircle2, color: 'var(--success)' },
-            { id: 'maybe', label: 'Stretch Matches', count: scholarships.filter(s => s.eligibility === 'maybe').length, icon: AlertTriangle, color: 'var(--warning)' },
-            { id: 'not-eligible', label: 'Not Eligible', count: scholarships.filter(s => s.eligibility === 'not-eligible').length, icon: XCircle, color: 'var(--error)' }
-          ].map((tab) => (
-            <button key={tab.id} onClick={() => setActiveTab(tab.id as any)}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap"
-              style={{
-                backgroundColor: activeTab === tab.id ? 'var(--surface)' : 'transparent',
-                color: activeTab === tab.id ? 'var(--text-primary)' : 'var(--text-tertiary)',
-                boxShadow: activeTab === tab.id ? '0 2px 4px rgba(0,0,0,0.05)' : 'none'
-              }}>
-              <tab.icon className="w-4 h-4" style={{ color: activeTab === tab.id ? tab.color : 'inherit' }} />
-              {tab.label} <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-700">{tab.count}</span>
-            </button>
-          ))}
-        </div>
+        <p className="up-label mb-4 text-[var(--up-graphite)]" aria-live="polite">
+          {filtered.length} {filtered.length === 1 ? 'scholarship' : 'scholarships'}{selectedCountry !== 'All' && ` in ${selectedCountry}`}
+        </p>
 
         {/* Scholarship Cards */}
         <div className="space-y-4">
@@ -205,17 +141,17 @@ export default function ScholarshipHub() {
 
                 return (
                   <motion.div key={s.id} layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }}
-                    className="rounded-2xl border overflow-hidden transition-colors"
+                    className="up-panel overflow-hidden transition-colors"
                     style={{ backgroundColor: 'var(--surface)', borderColor: isExpanded ? 'var(--primary-color)' : 'var(--border)' }}>
 
-                    <div className="p-5 cursor-pointer" onClick={() => setExpandedId(isExpanded ? null : s.id)}>
+                    <div className="p-5">
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex items-start gap-4">
-                          <div className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-lg flex-shrink-0" style={{ backgroundColor: 'rgba(107,70,193,0.1)', color: 'var(--primary-color)' }}>
+                          <div className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-lg flex-shrink-0" style={{ backgroundColor: '#e8edfa', color: 'var(--primary-color)' }}>
                             {s.country === 'Italy' ? 'IT' : s.country === 'Germany' ? 'DE' : s.country === 'Canada' ? 'CA' : s.country.substring(0, 2).toUpperCase()}
                           </div>
                           <div>
-                            <h3 className="font-display text-lg font-bold" style={{ color: 'var(--text-primary)' }}>{s.name}</h3>
+                            <h3 className="font-display text-[27px] leading-none" style={{ color: 'var(--text-primary)' }}>{s.name}</h3>
                             <p className="text-sm mt-0.5" style={{ color: 'var(--text-secondary)' }}>{s.description}</p>
                             <div className="flex flex-wrap items-center gap-3 mt-3 text-xs font-semibold">
                               <span className="flex items-center gap-1" style={{ color: 'var(--text-tertiary)' }}><Calendar className="w-3.5 h-3.5" /> Deadline: {s.deadline}</span>
@@ -229,8 +165,8 @@ export default function ScholarshipHub() {
 
                         <div className="flex items-center justify-between md:flex-col md:items-end gap-2 md:min-w-[120px]">
                           <p className="font-display text-xl font-bold" style={{ color: 'var(--primary-color)' }}>{s.amount}</p>
-                          <button className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide px-3 py-1.5 rounded-lg border transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-800" style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}>
-                            {isExpanded ? 'Hide Deep Intel' : 'View Deep Intel'} <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                          <button type="button" aria-expanded={isExpanded} aria-label={`${isExpanded ? "Hide details for" : "View details for"} ${s.name}`} onClick={() => setExpandedId(isExpanded ? null : s.id)} className="up-button up-button-outline !min-h-9 !px-3 !py-1.5">
+                            {isExpanded ? 'Hide details' : 'View details'} <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
                           </button>
                         </div>
                       </div>
@@ -247,7 +183,7 @@ export default function ScholarshipHub() {
                                   <AlertTriangle className="w-16 h-16" />
                                 </div>
                                 <h4 className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 mb-2 text-amber-800 dark:text-amber-500">
-                                  <AlertTriangle className="w-4 h-4" /> The Absolute Truth
+                                  <AlertTriangle className="w-4 h-4" /> Application advice
                                 </h4>
                                 <div className="relative">
                                   <p
@@ -271,7 +207,7 @@ export default function ScholarshipHub() {
 
                               <div className="p-4 rounded-xl border border-red-100 bg-red-50 dark:border-red-900/30 dark:bg-red-950/20">
                                 <h4 className="text-sm font-bold flex items-center gap-2 mb-3 text-red-800 dark:text-red-400">
-                                  <ShieldCheck className="w-4 h-4" /> How to NOT Lose the Scholarship
+                                  <ShieldCheck className="w-4 h-4" /> Keeping your scholarship
                                 </h4>
                                 <ul className="space-y-2">
                                   {s.maintenanceRules.map((rule, idx) => (
@@ -318,7 +254,7 @@ export default function ScholarshipHub() {
                             <div className="space-y-6">
                               <div>
                                 <h4 className="text-sm font-bold flex items-center gap-2 mb-4" style={{ color: 'var(--text-primary)' }}>
-                                  <Clock className="w-4 h-4 text-purple-500" /> Realistic Timeline
+                                  <Clock className="w-4 h-4 text-purple-500" /> Timeline
                                 </h4>
                                 <div className="relative border-l-2 ml-2 space-y-4 pb-2" style={{ borderColor: 'var(--border)' }}>
                                   {s.timeline.map((event, idx) => (
@@ -333,7 +269,7 @@ export default function ScholarshipHub() {
 
                               <div>
                                 <h4 className="text-sm font-bold flex items-center gap-2 mb-3" style={{ color: 'var(--text-primary)' }}>
-                                  <ArrowRight className="w-4 h-4 text-orange-500" /> Exact Action Plan
+                                  <ArrowRight className="w-4 h-4 text-orange-500" /> How to apply
                                 </h4>
                                 <div className="space-y-3">
                                   {s.applicationSteps.map((step, i) => (
@@ -353,7 +289,7 @@ export default function ScholarshipHub() {
 
                               <div>
                                 <h4 className="text-sm font-bold flex items-center justify-between mb-3" style={{ color: 'var(--text-primary)' }}>
-                                  <span className="flex items-center gap-2"><FileText className="w-4 h-4 text-emerald-600" /> Flawless Document Checklist</span>
+                                  <span className="flex items-center gap-2"><FileText className="w-4 h-4 text-emerald-600" /> Document checklist</span>
                                 </h4>
                                 <p className="text-xs mb-3 text-zinc-500">Track documents exactly as the consulate/university demands them.</p>
                                 <div className="space-y-2">

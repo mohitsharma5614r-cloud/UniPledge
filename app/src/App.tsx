@@ -1,6 +1,6 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Suspense, lazy } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
+import { Suspense, lazy, useLayoutEffect, useRef } from 'react';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import MobileBottomNav from '@/components/MobileBottomNav';
@@ -44,7 +44,8 @@ function AppLayout({ children, hideFooter = false }: { children: React.ReactNode
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--canvas)' }}>
       <Navbar />
-      <main className="min-h-screen pb-20 lg:pb-0">{children}</main>
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] up-button up-button-blue">Skip to content</a>
+      <main id="main-content" tabIndex={-1} className={hideFooter ? 'min-h-screen max-lg:pb-16' : 'min-h-screen'}>{children}</main>
       {!hideFooter && <Footer />}
       <MobileBottomNav />
       <GiveToGetModal />
@@ -53,6 +54,15 @@ function AppLayout({ children, hideFooter = false }: { children: React.ReactNode
 }
 
 function AppRoutes() {
+  const { pathname, hash } = useLocation();
+  const navigationType = useNavigationType();
+  const previousPath = useRef(pathname);
+
+  useLayoutEffect(() => {
+    if (previousPath.current !== pathname && navigationType !== 'POP' && !hash) window.scrollTo(0, 0);
+    previousPath.current = pathname;
+  }, [pathname, hash, navigationType]);
+
   return (
     <AnimatePresence mode="wait">
       <Routes>
@@ -96,9 +106,11 @@ export default function App() {
     <AuthProvider>
       <UnlockProvider>
         <BrowserRouter>
-          <Suspense fallback={<LoadingScreen />}>
-            <AppRoutes />
-          </Suspense>
+          <MotionConfig reducedMotion="user">
+            <Suspense fallback={<LoadingScreen />}>
+              <AppRoutes />
+            </Suspense>
+          </MotionConfig>
         </BrowserRouter>
       </UnlockProvider>
     </AuthProvider>

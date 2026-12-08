@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowBigUp, ArrowBigDown, MessageCircle, Share2, Bookmark, Image as ImageIcon, BarChart3, Link2, Send, BadgeCheck, Flame, TrendingUp, Users, Award, Hash, MoreHorizontal, ShieldAlert, FileText, ChevronRight } from 'lucide-react';
+import { ArrowBigUp, ArrowBigDown, MessageCircle, Share2, Bookmark, Image as ImageIcon, BarChart3, Link2, Send, BadgeCheck, Flame, TrendingUp, Users, Award, Hash, MoreHorizontal, FileText, ChevronRight } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { channels, communityPosts as initialPosts } from '@/data';
 
@@ -32,21 +32,14 @@ export default function Community() {
   };
 
   return (
-    <div className="pt-24 px-4 pb-20 min-h-screen bg-[#faf9f6] dark:bg-[#0a0a0a]">
+    <div className="up-shell up-interior min-h-screen">
       <div className="max-w-6xl mx-auto">
         
-        {/* Header Area */}
-        <div className="mb-12 border-b border-zinc-200 dark:border-zinc-800 pb-8 text-center relative">
-          <div className="absolute left-1/2 -top-4 -translate-x-1/2 bg-[#faf9f6] dark:bg-[#0a0a0a] px-4 text-zinc-400">
-            <ShieldAlert className="w-5 h-5" strokeWidth={1.5} />
-          </div>
-          <h1 className="text-3xl md:text-5xl font-serif font-bold text-slate-900 dark:text-white tracking-tight uppercase mt-6">
-            The Syndicate
-          </h1>
-          <p className="text-sm mt-4 max-w-xl mx-auto font-serif italic text-zinc-500">
-            A highly secure, encrypted network for private clients to exchange admissions alpha, institutional intel, and capital strategies.
-          </p>
-        </div>
+        <header className="up-page-heading">
+          <p className="up-label">Student community</p>
+          <h1 className="up-display">Find your people.</h1>
+          <p>Ask questions and share what you’re learning with other students planning a move abroad.</p>
+        </header>
 
         <div className="flex flex-col lg:flex-row gap-8">
           
@@ -54,14 +47,14 @@ export default function Community() {
           <div className="lg:w-64 flex-shrink-0">
             <div className="sticky top-28 space-y-6">
               
-              <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-sm p-5">
+              <div className="up-panel p-5">
                 <h3 className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-6 flex items-center gap-2">
-                  <Flame className="w-3.5 h-3.5 text-amber-600" /> Active Sectors
+                  <Flame className="w-3.5 h-3.5 text-amber-600" /> Discussion channels
                 </h3>
                 <div className="space-y-1">
                   {channels.map((ch) => (
-                    <button key={ch.id} onClick={() => setActiveChannel(ch.id)}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 text-left transition-colors group border-l-2 ${activeChannel === ch.id ? 'border-amber-600 bg-slate-50 dark:bg-zinc-900' : 'border-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900'}`}>
+                    <button key={ch.id} aria-pressed={activeChannel === ch.id} onClick={() => setActiveChannel(ch.id)}
+                      className={`w-full flex items-center justify-between px-3 py-2.5 text-left transition-colors group border-l-2 ${activeChannel === ch.id ? 'border-[var(--up-blue)] bg-[#e8edfa]' : 'border-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900'}`}>
                       <div className="flex items-center gap-3">
                         <span className={`text-xs font-serif font-bold tracking-widest uppercase ${activeChannel === ch.id ? 'text-slate-900 dark:text-white' : 'text-zinc-500 group-hover:text-slate-700 dark:group-hover:text-zinc-300'}`}>
                           {ch.name}
@@ -95,7 +88,7 @@ export default function Community() {
             {activeChannelData && (
               <div className="flex items-center justify-between mb-8 border-b border-zinc-200 dark:border-zinc-800 pb-4">
                 <div>
-                  <h2 className="text-lg font-serif font-bold text-slate-900 dark:text-white uppercase tracking-widest">{activeChannelData.name} Sector</h2>
+                  <h2 className="font-display text-3xl leading-none">{activeChannelData.name}</h2>
                   <p className="text-[10px] font-serif italic text-zinc-500 mt-1">{activeChannelData.memberCount.toLocaleString()} operatives &middot; 342 active now</p>
                 </div>
                 <div className="px-3 py-1 bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-900 text-amber-700 dark:text-amber-500 text-[9px] uppercase tracking-widest font-bold">
@@ -105,7 +98,7 @@ export default function Community() {
             )}
 
             {/* Create Post Compose Area */}
-            <div className="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-6 mb-8 shadow-sm">
+            <div className="up-panel p-6 mb-8">
               <div className="flex gap-4">
                 <div className="w-10 h-10 flex-shrink-0 flex items-center justify-center text-xs font-serif font-bold text-white bg-slate-900 dark:bg-zinc-800 border border-slate-700">
                   EX
@@ -114,7 +107,8 @@ export default function Community() {
                   <textarea
                     value={newPost}
                     onChange={(e) => setNewPost(e.target.value)}
-                    placeholder={`Transmit intel to the ${activeChannelData?.name || 'network'} sector...`}
+                    aria-label="Write a post"
+                    placeholder={`Share a question or update in ${activeChannelData?.name || 'the community'}…`}
                     className="w-full bg-transparent text-sm font-serif outline-none resize-none min-h-[60px] text-slate-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600"
                   />
                   <div className="flex items-center justify-between mt-4 pt-4 border-t border-zinc-100 dark:border-zinc-900">
@@ -251,7 +245,7 @@ export default function Community() {
                     <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center border border-zinc-200 dark:border-zinc-800 bg-[#faf9f6] dark:bg-zinc-900">
                       <FileText className="w-6 h-6 text-zinc-400" strokeWidth={1.5} />
                     </div>
-                    <h3 className="text-lg font-serif font-bold mb-2 text-slate-900 dark:text-white">No Intel In This Sector</h3>
+                    <h3 className="mb-2 font-display text-3xl leading-none">No posts yet</h3>
                     <p className="text-sm font-serif italic text-zinc-500 mb-8 max-w-sm mx-auto">Be the first to transmit classified information to the syndicate network.</p>
                     <button onClick={() => { document.querySelector('textarea')?.focus(); }} className="px-8 py-3 bg-slate-900 dark:bg-white text-white dark:text-black text-[10px] font-bold uppercase tracking-[0.2em] transition-colors hover:bg-slate-800 dark:hover:bg-zinc-200">
                       Transmit Intel

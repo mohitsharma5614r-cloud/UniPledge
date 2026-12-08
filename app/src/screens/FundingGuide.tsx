@@ -145,17 +145,12 @@ export default function FundingGuide() {
   const [activeRoute, setActiveRoute] = useState<string>(fundingRoutes[0].id);
 
   return (
-    <div className="min-h-screen pt-24 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="mb-12">
-        <h1 className="text-4xl lg:text-5xl font-display font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-          Funding & Financial Aid <span style={{ color: 'var(--primary-color)' }}>Secrets</span>
-        </h1>
-        <p className="text-lg lg:text-xl max-w-3xl" style={{ color: 'var(--text-secondary)' }}>
-          Studying abroad is NOT just for the rich. Whether you are from a farming background, a middle-class family, or simply cannot afford massive tuition fees, there is a legal, proven route for you. 
-          <br/><br/>
-          Select a funding path below to uncover consultant-level secrets.
-        </p>
-      </div>
+    <div className="up-shell up-interior min-h-screen">
+      <header className="up-page-heading">
+        <p className="up-label">Funding guide</p>
+        <h1 className="up-display">Make a funding plan.</h1>
+        <p>Compare ways to pay for tuition and living costs, including scholarships, loans and part-time work.</p>
+      </header>
 
       <div className="grid lg:grid-cols-12 gap-8">
         {/* Left Sidebar: Route Selector */}
@@ -164,6 +159,7 @@ export default function FundingGuide() {
             <button
               key={route.id}
               onClick={() => setActiveRoute(route.id)}
+              aria-pressed={activeRoute === route.id}
               className="flex items-start gap-4 p-4 rounded-xl text-left transition-all border"
               style={{
                 backgroundColor: activeRoute === route.id ? route.bgColor : 'var(--surface)',
