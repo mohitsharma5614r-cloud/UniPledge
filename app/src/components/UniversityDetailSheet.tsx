@@ -16,6 +16,7 @@ interface Props {
 }
 
 export function UniversityDetailSheet({ university, onClose }: Props) {
+  const { photoCredit } = university;
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
@@ -101,6 +102,18 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                 </div>
               </div>
             </div>
+
+            {photoCredit && (
+              <p className="mx-auto max-w-4xl px-6 pt-3 text-xs leading-relaxed text-[var(--text-secondary)] md:px-8">
+                {photoCredit.context && <><span className="font-medium">{photoCredit.context}</span>{' · '}</>}
+                Photo by <a href={photoCredit.source} target="_blank" rel="noreferrer" className="underline underline-offset-2">{photoCredit.author}</a>
+                {' · '}
+                {photoCredit.licenseUrl ? (
+                  <a href={photoCredit.licenseUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">{photoCredit.license}</a>
+                ) : <span>{photoCredit.license}</span>}
+                {' · Sized and cropped for display'}
+              </p>
+            )}
 
             <div className="p-6 md:p-8 max-w-4xl mx-auto">
               {/* STEP 1: Category Selection */}

@@ -44,6 +44,13 @@ export interface University {
   courses: string[];
   programs?: Course[];
   image: string;
+  photoCredit?: {
+    author: string;
+    source: string;
+    license: string;
+    licenseUrl?: string;
+    context?: string;
+  };
   description: string;
   hasScholarship?: boolean;
   rating?: number;

@@ -49,6 +49,17 @@
 .explorer-card-image img { transition: transform 230ms ease; }
 .up-university-card:is(:hover, :focus-within) .explorer-card-image img { transform: scale(1.035); }
 
+.explorer-photo-context {
+  position: absolute;
+  inset: auto auto 12px 12px;
+  max-width: calc(100% - 24px);
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: white;
+  background: #14213e;
+  font: 500 10px / 1.4 var(--up-mono);
+}
+
 .explorer-save, .explorer-card-arrow {
   color: var(--up-blue);
   background: var(--surface);

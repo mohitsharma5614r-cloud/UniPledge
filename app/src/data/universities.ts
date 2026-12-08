@@ -5,7 +5,13 @@ export const universities: University[] = [
     id: '1', name: 'University of Padua', country: 'Italy', city: 'Padua',
     ranking: 1, acceptanceRate: 45, tuition: 2500,
     courses: ['Computer Science', 'Engineering', 'Medicine', 'Business', 'Humanities', 'Science'],
-    image: '/images/uni-padua.jpg',
+    image: '/images/palazzo-bo.webp',
+    photoCredit: {
+      author: 'Didier Descouens',
+      source: 'https://commons.wikimedia.org/wiki/File:Palazzo_Bo_(Padua).jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'One of the oldest universities in the world, founded in 1222. Excellent for STEM, Medicine, and Humanities with over 70 English-taught programs.',
     hasScholarship: true, rating: 4.5,
     programs: [
@@ -521,7 +527,13 @@ export const universities: University[] = [
     id: '2', name: 'Politecnico di Torino', country: 'Italy', city: 'Turin',
     ranking: 2, acceptanceRate: 55, tuition: 2800,
     courses: ['Engineering', 'Architecture', 'Data Science', 'Design'],
-    image: '/images/uni-polito.jpg',
+    image: '/images/universities/politecnico-di-torino.webp',
+    photoCredit: {
+      author: 'Gabridelca',
+      source: 'https://commons.wikimedia.org/wiki/File:Politecnico_Torino.JPG',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
     description: 'Italy\'s top technical university. Extremely strong industry connections (e.g., Fiat/Stellantis) and top-tier research output in engineering and architecture.',
     hasScholarship: true, rating: 4.6,
     programs: [
@@ -884,7 +896,13 @@ export const universities: University[] = [
     id: '3', name: 'University of Milan', country: 'Italy', city: 'Milan',
     ranking: 3, acceptanceRate: 50, tuition: 3500,
     courses: ['Medicine', 'Science', 'Humanities', 'Politics'],
-    image: '/images/uni-milan.jpg',
+    image: '/images/universities/university-of-milan.webp',
+    photoCredit: {
+      author: 'Goldmund100',
+      source: 'https://commons.wikimedia.org/wiki/File:Festa_del_Perdono_Facciata_Milano.jpg',
+      license: 'CC BY 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/3.0',
+    },
     description: 'La Statale (University of Milan) is a leading public teaching and research university. Highly prestigious for Medicine (IMS), Law, and Political Sciences.',
     hasScholarship: true, rating: 4.3,
     programs: [
@@ -1122,7 +1140,13 @@ export const universities: University[] = [
     id: '4', name: 'Sapienza University', country: 'Italy', city: 'Rome',
     ranking: 4, acceptanceRate: 60, tuition: 2200,
     courses: ['Engineering', 'Computer Science', 'Business', 'Humanities', 'Medicine'],
-    image: '/images/uni-sapienza.jpg',
+    image: '/images/universities/sapienza-university.webp',
+    photoCredit: {
+      author: 'Melirius',
+      source: 'https://commons.wikimedia.org/wiki/File:Sapienza_entrance_(20040201351).jpg',
+      license: 'CC BY-SA 2.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
+    },
     description: 'Europe\'s largest university by enrollment. Founded in 1303, offering a rich history and numerous English-taught programs right in the heart of Rome.',
     hasScholarship: true, rating: 4.4,
     programs: [
@@ -1400,7 +1424,13 @@ export const universities: University[] = [
     id: '5', name: 'TU Munich', country: 'Germany', city: 'Munich',
     ranking: 5, acceptanceRate: 35, tuition: 0,
     courses: ['Engineering', 'Data Science', 'Business'],
-    image: '/images/uni-aerial.jpg',
+    image: '/images/universities/tu-munich.webp',
+    photoCredit: {
+      author: 'Rufus46',
+      source: 'https://commons.wikimedia.org/wiki/File:Technische_Universitaet_Muenchen-1.jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
     description: 'Germany\'s top technical university. Known globally for its engineering excellence, extremely strong industry ties, and mostly tuition-free education.',
     hasScholarship: false, rating: 4.7,
     programs: [
@@ -1638,7 +1668,13 @@ export const universities: University[] = [
     id: '6', name: 'University of Bologna', country: 'Italy', city: 'Bologna',
     ranking: 6, acceptanceRate: 65, tuition: 2000,
     courses: ['Medicine', 'Economics', 'Science', 'Humanities'],
-    image: '/images/uni-padua.jpg',
+    image: '/images/universities/university-of-bologna.webp',
+    photoCredit: {
+      author: 'Mattia Barci',
+      source: 'https://commons.wikimedia.org/wiki/File:Palazzo_Poggi_UniBo.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'The oldest university in the Western world (founded 1088). A beautiful, historic city with a massive and vibrant international student population.',
     hasScholarship: true, rating: 4.5,
     programs: [
@@ -1878,7 +1914,13 @@ export const universities: University[] = [
     id: '7', name: 'RWTH Aachen', country: 'Germany', city: 'Aachen',
     ranking: 7, acceptanceRate: 40, tuition: 0,
     courses: ['Engineering', 'Data Science', 'Biomedical'],
-    image: '/images/uni-polito.jpg',
+    image: '/images/universities/rwth-aachen.webp',
+    photoCredit: {
+      author: 'Hendrik Brixius',
+      source: 'https://commons.wikimedia.org/wiki/File:1196-18-rwth-aachen-hg-von-hendrik-brixius.jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
     description: 'Germany\'s largest technical university and part of the elite TU9 network. Extremely rigorous, with close ties to the German automotive and manufacturing industries.',
     hasScholarship: false, rating: 4.6,
     programs: [
@@ -2020,7 +2062,13 @@ export const universities: University[] = [
     id: '8', name: 'University of Toronto', country: 'Canada', city: 'Toronto',
     ranking: 8, acceptanceRate: 30, tuition: 60000,
     courses: ['Computer Science', 'Business', 'Life Sciences'],
-    image: '/images/uni-milan.jpg',
+    image: '/images/universities/university-of-toronto.webp',
+    photoCredit: {
+      author: 'KTMAR',
+      source: 'https://commons.wikimedia.org/wiki/File:Facing_North.jpg',
+      license: 'CC BY 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/3.0',
+    },
     description: 'Canada\'s top-ranked university. World-class research, particularly famous for its contributions to Artificial Intelligence (Deep Learning) and Medicine.',
     hasScholarship: true, rating: 4.8,
     programs: [
@@ -2215,7 +2263,13 @@ export const universities: University[] = [
     id: '9', name: 'Sorbonne University', country: 'France', city: 'Paris',
     ranking: 9, acceptanceRate: 35, tuition: 3770,
     courses: ['Computer Science', 'Physics', 'Biology'],
-    image: '/images/uni-sapienza.jpg',
+    image: '/images/universities/sorbonne-university.webp',
+    photoCredit: {
+      author: 'Moonik',
+      source: 'https://commons.wikimedia.org/wiki/File:Chapelle_Sainte-Ursule_de_la_Sorbonne,_Paris_001.jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    },
     description: 'A world-class research university in the heart of Paris, renowned for its Faculty of Science and Engineering. Note: Almost all English-taught programs are at the Master\'s level.',
     hasScholarship: true, rating: 4.6,
     programs: [
@@ -2401,7 +2455,13 @@ export const universities: University[] = [
     id: '10', name: 'École Polytechnique', country: 'France', city: 'Palaiseau',
     ranking: 10, acceptanceRate: 15, tuition: 15000,
     courses: ['Engineering', 'Mathematics', 'Physics'],
-    image: '/images/uni-aerial.jpg',
+    image: '/images/universities/ecole-polytechnique.webp',
+    photoCredit: {
+      author: 'David Monniaux',
+      source: 'https://commons.wikimedia.org/wiki/File:Ecole_Polytechnique_France_seen_from_lake_DSC03389.JPG',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
     description: 'France\'s leading institution for science and engineering with highly selective admissions.',
     hasScholarship: true, rating: 4.9,
     programs: [
@@ -2449,7 +2509,13 @@ export const universities: University[] = [
     id: '13', name: 'Technical University of Berlin (TU Berlin)', country: 'Germany', city: 'Berlin',
     ranking: 3, acceptanceRate: 18, tuition: 0,
     courses: ['Computer Science', 'Architecture', 'Urban Mobility', 'Innovation Management'],
-    image: 'https://images.unsplash.com/photo-1560930950-5ce20d8024fb?w=800&q=80',
+    image: '/images/universities/technical-university-of-berlin-tu-berlin.webp',
+    photoCredit: {
+      author: 'Fridolin freudenfett (Peter Kuley)',
+      source: 'https://commons.wikimedia.org/wiki/File:Charlottenburg_TU_Hauptgeb%C3%A4ude_Westfassade.JPG',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    },
     description: 'Located in the heart of Europe\'s startup capital. Excellent for CS and Innovation. No tuition fees, only a small semester contribution.',
     hasScholarship: true, rating: 4.6,
     programs: [
@@ -2500,7 +2566,13 @@ export const universities: University[] = [
     id: '14', name: 'University of Stuttgart', country: 'Germany', city: 'Stuttgart',
     ranking: 5, acceptanceRate: 25, tuition: 3000,
     courses: ['Automotive Engineering', 'Aerospace Engineering', 'Computer Science', 'Data Science'],
-    image: 'https://images.unsplash.com/photo-1582650894038-f7b76251b544?w=800&q=80',
+    image: '/images/universities/university-of-stuttgart.webp',
+    photoCredit: {
+      author: 'Zinnmann',
+      source: 'https://commons.wikimedia.org/wiki/File:Stuttgart_-_Keplerstra%C3%9Fe_7.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'Located in the heart of Germany\'s automotive industry. Extremely close ties to Mercedes-Benz, Porsche, and Bosch. Note: Charges €1,500/semester for non-EU students.',
     hasScholarship: false, rating: 4.5,
     programs: [
@@ -2550,7 +2622,13 @@ export const universities: University[] = [
     id: '15', name: 'Frankfurt School of Finance & Management', country: 'Germany', city: 'Frankfurt am Main',
     ranking: 1, acceptanceRate: 35, tuition: 38500,
     courses: ['Finance', 'Management', 'Data Analytics', 'MBA'],
-    image: 'https://images.unsplash.com/photo-1506509653139-2a95c9540b0d?w=800&q=80',
+    image: '/images/universities/frankfurt-school-of-finance-management.webp',
+    photoCredit: {
+      author: 'K.Xhab',
+      source: 'https://commons.wikimedia.org/wiki/File:Frankfurt_School_of_Finance_%26_Management_Main_Campus_in_Frankfurt_am_Main.jpg',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0',
+    },
     description: 'Germany\'s premier private business school. High tuition fees but boasts unparalleled placement rates into Investment Banking and MBB Consulting in Frankfurt.',
     hasScholarship: true, rating: 4.8,
     programs: [
@@ -2604,7 +2682,13 @@ export const universities: University[] = [
     id: '16', name: 'Ludwig Maximilian University of Munich (LMU)', country: 'Germany', city: 'Munich',
     ranking: 1, acceptanceRate: 14, tuition: 0,
     courses: ['Biology', 'Physics', 'Psychology', 'Data Science', 'Humanities'],
-    image: 'https://images.unsplash.com/photo-1599839619722-39751411ea63?w=800&q=80',
+    image: '/images/universities/ludwig-maximilian-university-of-munich-lmu.webp',
+    photoCredit: {
+      author: 'Diego Delso',
+      source: 'https://commons.wikimedia.org/wiki/File:Facultad_de_Derecho_de_la_Universidad_Ludwig-Maximilian,_M%C3%BAnich,_Alemania,_2012-04-30,_DD_02.jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    },
     description: 'Germany\'s premier university for natural sciences, humanities, and medicine. Consistently ranked alongside TUM as the best in the country. No tuition fees.',
     hasScholarship: true, rating: 4.8,
     programs: [
@@ -2654,7 +2738,13 @@ export const universities: University[] = [
     id: '17', name: 'Karlsruhe Institute of Technology (KIT)', country: 'Germany', city: 'Karlsruhe',
     ranking: 4, acceptanceRate: 20, tuition: 3000,
     courses: ['Informatics', 'Mechanical Engineering', 'Energy Technologies', 'Optics'],
-    image: 'https://images.unsplash.com/photo-1541888052195-23db07542d99?w=800&q=80',
+    image: '/images/universities/karlsruhe-institute-of-technology-kit.webp',
+    photoCredit: {
+      author: 'AlterVista at German Wikipedia',
+      source: 'https://commons.wikimedia.org/wiki/File:Karlsruhe_Uni_Hauptgebaeude.jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
     description: 'A prestigious TU9 university known as the "MIT of Germany". Famous for its deep research focus and rigorous engineering curriculum.',
     hasScholarship: false, rating: 4.6,
     programs: [
@@ -2705,7 +2795,13 @@ export const universities: University[] = [
     id: '18', name: 'Heidelberg University', country: 'Germany', city: 'Heidelberg',
     ranking: 3, acceptanceRate: 16, tuition: 3000,
     courses: ['Medicine', 'Life Sciences', 'Physics', 'Data Science'],
-    image: 'https://images.unsplash.com/photo-1600861194942-f883de0dfe96?w=800&q=80',
+    image: '/images/universities/heidelberg-university.webp',
+    photoCredit: {
+      author: 'Pumuckel42 at German Wikipedia',
+      source: 'https://commons.wikimedia.org/wiki/File:Alte_Universitaet.JPG',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
     description: 'Germany\'s oldest university, founded in 1386. A global powerhouse for Medicine and Life Sciences. Note: Charges €1,500/semester for non-EU students.',
     hasScholarship: false, rating: 4.8,
     programs: [
@@ -2755,7 +2851,13 @@ export const universities: University[] = [
     id: '19', name: 'Technical University of Darmstadt (TU Darmstadt)', country: 'Germany', city: 'Darmstadt',
     ranking: 6, acceptanceRate: 22, tuition: 0,
     courses: ['Computer Science', 'Cybersecurity', 'Mechanical Engineering', 'AI'],
-    image: 'https://images.unsplash.com/photo-1555529902-14060abce865?w=800&q=80',
+    image: '/images/universities/technical-university-of-darmstadt-tu-darmstadt.webp',
+    photoCredit: {
+      author: 'Grffine',
+      source: 'https://commons.wikimedia.org/wiki/File:Karo5_Eingangsgebaeude_Verwaltungsgebaeude_TU_Darmstadt.jpg',
+      license: 'CC0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+    },
     description: 'A top TU9 university known for its world-class Cybersecurity, AI, and Engineering programs. Located very close to Frankfurt, offering excellent industry connections.',
     hasScholarship: false, rating: 4.5,
     programs: [
@@ -2805,7 +2907,13 @@ export const universities: University[] = [
     id: '20', name: 'University of Freiburg', country: 'Germany', city: 'Freiburg',
     ranking: 5, acceptanceRate: 18, tuition: 3000,
     courses: ['Environmental Sciences', 'Medicine', 'Computer Science', 'Humanities'],
-    image: 'https://images.unsplash.com/photo-1621245089304-48602b9f3154?w=800&q=80',
+    image: '/images/universities/university-of-freiburg.webp',
+    photoCredit: {
+      author: 'Dietmar Rabich',
+      source: 'https://commons.wikimedia.org/wiki/File:Freiburg_im_Breisgau,_Universit%C3%A4t,_Kollegiengeb%C3%A4ude_I_--_2025_--_8065.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'One of Germany\'s most traditional and prestigious universities, located in the edge of the Black Forest. Highly regarded for Environmental Sciences. Note: Charges €1,500/semester for non-EU students.',
     hasScholarship: false, rating: 4.6,
     programs: [
@@ -2855,7 +2963,12 @@ export const universities: University[] = [
     id: '21', name: 'University of Bonn', country: 'Germany', city: 'Bonn',
     ranking: 4, acceptanceRate: 20, tuition: 0,
     courses: ['Mathematics', 'Economics', 'Physics', 'Agriculture'],
-    image: 'https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=800&q=80',
+    image: '/images/universities/university-of-bonn.webp',
+    photoCredit: {
+      author: 'Daniel Tibi (Dti)',
+      source: 'https://commons.wikimedia.org/wiki/File:University-bonn_2005-11-18.jpg',
+      license: 'Public domain',
+    },
     description: 'Located in the former West German capital. One of the world\'s leading universities for Mathematics and Economics (home to multiple Nobel and Fields Medal winners). No tuition fees.',
     hasScholarship: true, rating: 4.7,
     programs: [
@@ -2906,7 +3019,13 @@ export const universities: University[] = [
     id: '22', name: 'University of Mannheim', country: 'Germany', city: 'Mannheim',
     ranking: 8, acceptanceRate: 15, tuition: 3000,
     courses: ['Business Administration', 'Economics', 'Data Science', 'Psychology'],
-    image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80',
+    image: '/images/universities/university-of-mannheim.webp',
+    photoCredit: {
+      author: 'Stefanie Eichler',
+      source: 'https://commons.wikimedia.org/wiki/File:Universitaet_Mannheim_Schloss_Ehrenhof.jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    },
     description: 'Often called the "Harvard of Germany" for Business and Economics. Housed in a stunning Baroque palace. Note: Charges €1,500/semester for non-EU students.',
     hasScholarship: false, rating: 4.8,
     programs: [
@@ -2956,7 +3075,13 @@ export const universities: University[] = [
     id: '23', name: 'Technical University of Dresden (TU Dresden)', country: 'Germany', city: 'Dresden',
     ranking: 9, acceptanceRate: 25, tuition: 0,
     courses: ['Microelectronics', 'Materials Science', 'Civil Engineering', 'Computer Science'],
-    image: 'https://images.unsplash.com/photo-1590035825316-64fa72c3d52d?w=800&q=80',
+    image: '/images/universities/technical-university-of-dresden-tu-dresden.webp',
+    photoCredit: {
+      author: 'Hullbr3ach',
+      source: 'https://commons.wikimedia.org/wiki/File:TU-Dresden-Georg-Schumann-Bau.jpg',
+      license: 'CC BY-SA 2.5',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5',
+    },
     description: 'A major TU9 university located in eastern Germany ("Silicon Saxony"). Renowned for Microelectronics and Engineering. Very low cost of living compared to Munich/Berlin.',
     hasScholarship: true, rating: 4.4,
     programs: [
@@ -3005,7 +3130,13 @@ export const universities: University[] = [
     id: '25', name: 'University of Turin (UniTo)', country: 'Italy', city: 'Turin',
     ranking: 6, acceptanceRate: 40, tuition: 2800,
     courses: ['Business Administration', 'Economics', 'Artificial Intelligence', 'Law'],
-    image: 'https://images.unsplash.com/photo-1549487532-a5d6fbb6b907?w=800&q=80',
+    image: '/images/universities/university-of-turin-unito.webp',
+    photoCredit: {
+      author: 'Derbrauni',
+      source: 'https://commons.wikimedia.org/wiki/File:Palazzo_dell%27Universit%C3%A0_(Turin).jpg',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0',
+    },
     description: 'A historic and prestigious university in the beautiful city of Turin. Outstanding for Business, Economics, and Sciences. Turin offers a much lower cost of living than Milan.',
     hasScholarship: true, rating: 4.6,
     programs: [
@@ -3059,7 +3190,13 @@ export const universities: University[] = [
     id: '27', name: 'University of Florence (UniFI)', country: 'Italy', city: 'Florence',
     ranking: 8, acceptanceRate: 45, tuition: 2500,
     courses: ['Architecture', 'Fashion System Design', 'Economics', 'International Relations'],
-    image: 'https://images.unsplash.com/photo-1543429776-278263dd1ae9?w=800&q=80',
+    image: '/images/universities/university-of-florence-unifi.webp',
+    photoCredit: {
+      author: 'sailko',
+      source: 'https://commons.wikimedia.org/wiki/File:Palazzo_dell%27universit%C3%A0_di_firenze,_piazza_san_marco.JPG',
+      license: 'CC BY 2.5',
+      licenseUrl: 'https://creativecommons.org/licenses/by/2.5',
+    },
     description: 'Located in the birthplace of the Renaissance. An incredible university for Architecture, Arts, and Humanities, heavily supported by the generous DSU Toscana scholarship.',
     hasScholarship: true, rating: 4.5,
     programs: [
@@ -3113,7 +3250,13 @@ export const universities: University[] = [
     id: '30', name: 'Massachusetts Institute of Technology (MIT)', country: 'USA', city: 'Cambridge, MA',
     ranking: 1, acceptanceRate: 4, tuition: 60000,
     courses: ['Computer Science', 'Engineering', 'Physics', 'Mathematics'],
-    image: 'https://images.unsplash.com/photo-1558025246-ff7923aac65d?w=800&q=80',
+    image: '/images/universities/massachusetts-institute-of-technology-mit.webp',
+    photoCredit: {
+      author: 'Fcb981, this edited version by Thermos',
+      source: 'https://commons.wikimedia.org/wiki/File:MIT_Dome_night1_Edit.jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
     description: 'The world\'s #1 university for STEM. Extremely competitive. Located in the Boston area, a global hub for research and innovation.',
     hasScholarship: true, rating: 5.0,
     programs: [
@@ -3190,7 +3333,13 @@ export const universities: University[] = [
     id: '31', name: 'Stanford University', country: 'USA', city: 'Stanford, CA',
     ranking: 2, acceptanceRate: 4, tuition: 65000,
     courses: ['Computer Science', 'Business (MBA)', 'Artificial Intelligence', 'Engineering'],
-    image: 'https://images.unsplash.com/photo-1510442650500-9321f42220d5?w=800&q=80',
+    image: '/images/universities/stanford-university.webp',
+    photoCredit: {
+      author: 'King of Hearts',
+      source: 'https://commons.wikimedia.org/wiki/File:Stanford_Oval_May_2011_panorama.jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    },
     description: 'Located in the heart of Silicon Valley. Unparalleled access to top tech companies, venture capital, and start-up culture.',
     hasScholarship: true, rating: 4.9,
     programs: [
@@ -3267,7 +3416,13 @@ export const universities: University[] = [
     id: '32', name: 'Carnegie Mellon University (CMU)', country: 'USA', city: 'Pittsburgh, PA',
     ranking: 5, acceptanceRate: 11, tuition: 55000,
     courses: ['Computer Science', 'Artificial Intelligence', 'Robotics', 'Information Systems'],
-    image: 'https://images.unsplash.com/photo-1601004128526-a070e1762cba?w=800&q=80',
+    image: '/images/universities/carnegie-mellon-university-cmu.webp',
+    photoCredit: {
+      author: 'Fortes',
+      source: 'https://commons.wikimedia.org/wiki/File:CMU_campus_Cathedral_Learning_background.jpg',
+      license: 'CC BY-SA 2.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
+    },
     description: 'Arguably the best university in the world for Computer Science and AI. Famous for its incredibly rigorous curriculum and direct pipeline to Big Tech.',
     hasScholarship: true, rating: 4.8,
     programs: [
@@ -3342,7 +3497,13 @@ export const universities: University[] = [
     id: '33', name: 'University of California, Berkeley (UC Berkeley)', country: 'USA', city: 'Berkeley, CA',
     ranking: 4, acceptanceRate: 14, tuition: 35000,
     courses: ['Engineering', 'Data Science', 'Business', 'Social Sciences'],
-    image: 'https://images.unsplash.com/photo-1629824647311-665191de84aa?w=800&q=80',
+    image: '/images/universities/university-of-california-berkeley-uc-berkeley.webp',
+    photoCredit: {
+      author: 'Gku',
+      source: 'https://commons.wikimedia.org/wiki/File:Berkeley_glade_afternoon.jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
     description: 'A premier public university just across the bay from San Francisco. World-renowned for engineering, tech, and its historic campus activism.',
     hasScholarship: true, rating: 4.8,
     programs: [
@@ -3417,7 +3578,13 @@ export const universities: University[] = [
     id: '34', name: 'Harvard University', country: 'USA', city: 'Cambridge, MA',
     ranking: 3, acceptanceRate: 3, tuition: 55000,
     courses: ['Law', 'Business', 'Medicine', 'Public Policy'],
-    image: 'https://images.unsplash.com/photo-1555436169-20e93ea9a7ff?w=800&q=80',
+    image: '/images/universities/harvard-university.webp',
+    photoCredit: {
+      author: 'chensiyuan',
+      source: 'https://commons.wikimedia.org/wiki/File:Sanders_theater_2009y.JPG',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'The oldest and arguably most prestigious university in the USA. Unmatched global alumni network and resources.',
     hasScholarship: true, rating: 5.0,
     programs: [
@@ -3493,7 +3660,13 @@ export const universities: University[] = [
     id: '35', name: 'Columbia University', country: 'USA', city: 'New York, NY',
     ranking: 11, acceptanceRate: 6, tuition: 62000,
     courses: ['Data Science', 'Finance', 'Engineering', 'Journalism'],
-    image: 'https://images.unsplash.com/photo-1568013892705-7f21226bb854?w=800&q=80',
+    image: '/images/universities/columbia-university.webp',
+    photoCredit: {
+      author: 'Ajay Suresh from New York, NY, USA',
+      source: 'https://commons.wikimedia.org/wiki/File:Columbia_University_-_Low_Memorial_Library_(48170370506).jpg',
+      license: 'CC BY 2.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+    },
     description: 'An Ivy League powerhouse located in Manhattan. Incredible access to Wall Street and global media, but notoriously expensive.',
     hasScholarship: true, rating: 4.6,
     programs: [
@@ -3568,7 +3741,13 @@ export const universities: University[] = [
     id: '36', name: 'University of Pennsylvania (UPenn)', country: 'USA', city: 'Philadelphia, PA',
     ranking: 13, acceptanceRate: 6, tuition: 60000,
     courses: ['Business (Wharton)', 'Nursing', 'Engineering', 'Law'],
-    image: 'https://images.unsplash.com/photo-1594389924510-1860a4f5d528?w=800&q=80',
+    image: '/images/universities/university-of-pennsylvania-upenn.webp',
+    photoCredit: {
+      author: 'Michel Alexandre Salim',
+      source: 'https://commons.wikimedia.org/wiki/File:College_Hall,_University_of_Pennsylvania.jpg',
+      license: 'CC BY-SA 2.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
+    },
     description: 'An Ivy League university famous for the Wharton School of Business. Offers exceptional pre-professional networking.',
     hasScholarship: true, rating: 4.7,
     programs: [
@@ -3639,7 +3818,13 @@ export const universities: University[] = [
     id: '37', name: 'Georgia Institute of Technology (Georgia Tech)', country: 'USA', city: 'Atlanta, GA',
     ranking: 33, acceptanceRate: 16, tuition: 30000,
     courses: ['Computer Science', 'Aerospace Engineering', 'Mechanical Engineering', 'Data Science'],
-    image: 'https://images.unsplash.com/photo-1563810166299-6e3e5b15dc6f?w=800&q=80',
+    image: '/images/universities/georgia-institute-of-technology-georgia-tech.webp',
+    photoCredit: {
+      author: 'JJonahJackalope',
+      source: 'https://commons.wikimedia.org/wiki/File:Harrison_Square,_Georgia_Tech.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'An elite public STEM powerhouse. Offers one of the best ROIs in the country due to lower public university tuition and massive tech industry respect.',
     hasScholarship: true, rating: 4.8,
     programs: [
@@ -3710,7 +3895,13 @@ export const universities: University[] = [
     id: '38', name: 'University of Washington (UW)', country: 'USA', city: 'Seattle, WA',
     ranking: 26, acceptanceRate: 53, tuition: 32000,
     courses: ['Computer Science', 'Information Systems', 'Engineering', 'Medicine'],
-    image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80',
+    image: '/images/universities/university-of-washington-uw.webp',
+    photoCredit: {
+      author: 'Martin Kraft',
+      source: 'https://commons.wikimedia.org/wiki/File:MK03244_University_of_Washington_Drumheller_Fountain.jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    },
     description: 'A top-tier public university in the heart of Seattle. Offers a direct pipeline to Amazon, Microsoft, and the booming Pacific Northwest tech scene.',
     hasScholarship: true, rating: 4.7,
     programs: [
@@ -3781,7 +3972,13 @@ export const universities: University[] = [
     id: '39', name: 'University of California, Los Angeles (UCLA)', country: 'USA', city: 'Los Angeles, CA',
     ranking: 15, acceptanceRate: 9, tuition: 33000,
     courses: ['Computer Science', 'Film and Television', 'Medicine', 'Business'],
-    image: 'https://images.unsplash.com/photo-1596423735880-5f2a689b903e?w=800&q=80',
+    image: '/images/universities/university-of-california-los-angeles-ucla.webp',
+    photoCredit: {
+      author: 'Satyriconi',
+      source: 'https://commons.wikimedia.org/wiki/File:Royce_Hall,_University_of_California,_Los_Angeles_(23-09-2003).jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    },
     description: 'Iconic public university located in Westwood, LA. World-class programs across STEM, Arts, and Business, with unparalleled access to Hollywood and Silicon Beach.',
     hasScholarship: true, rating: 4.8,
     programs: [
@@ -3853,7 +4050,13 @@ export const universities: University[] = [
     id: '40', name: 'University of Michigan, Ann Arbor (UMich)', country: 'USA', city: 'Ann Arbor, MI',
     ranking: 23, acceptanceRate: 18, tuition: 54000,
     courses: ['Automotive Engineering', 'Computer Science', 'Business (Ross)', 'Data Science'],
-    image: 'https://images.unsplash.com/photo-1590424756591-620e7df6f50b?w=800&q=80',
+    image: '/images/universities/university-of-michigan-ann-arbor-umich.webp',
+    photoCredit: {
+      author: 'Jha4ceb',
+      source: 'https://commons.wikimedia.org/wiki/File:A_picture_of_the_University_of_Michigan_campus_in_Ann_Arbor,_Michigan,_USA.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'The premier public university in the Midwest. Outstanding engineering and business schools, famous for its massive global alumni network and college town atmosphere.',
     hasScholarship: true, rating: 4.7,
     programs: [
@@ -3925,7 +4128,13 @@ export const universities: University[] = [
     id: '41', name: 'University of Texas at Austin (UT Austin)', country: 'USA', city: 'Austin, TX',
     ranking: 43, acceptanceRate: 31, tuition: 20000,
     courses: ['Computer Science', 'Petroleum Engineering', 'Business', 'Electrical Engineering'],
-    image: 'https://images.unsplash.com/photo-1531218150217-5afc50ba5156?w=800&q=80',
+    image: '/images/universities/university-of-texas-at-austin-ut-austin.webp',
+    photoCredit: {
+      author: 'Kurt Kaiser',
+      source: 'https://commons.wikimedia.org/wiki/File:University_of_Texas_Main_Building_Tower_3.jpg',
+      license: 'CC0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+    },
     description: 'Located in "Silicon Hills". UT Austin offers Ivy-level tech education at a fraction of the cost. The booming Austin tech scene provides unmatched local job opportunities.',
     hasScholarship: true, rating: 4.8,
     programs: [
@@ -3996,7 +4205,13 @@ export const universities: University[] = [
     id: '42', name: 'New York University (NYU)', country: 'USA', city: 'New York, NY',
     ranking: 39, acceptanceRate: 12, tuition: 60000,
     courses: ['Business (Stern)', 'Data Science', 'Film (Tisch)', 'Computer Science'],
-    image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80',
+    image: '/images/universities/new-york-university-nyu.webp',
+    photoCredit: {
+      author: 'Jonathan71',
+      source: 'https://commons.wikimedia.org/wiki/File:NYU07.JPG',
+      license: 'CC BY-SA 2.5',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5',
+    },
     description: 'An elite global university located in the heart of Manhattan. Offers unmatched access to Wall Street, media, and tech, but comes with an incredibly high price tag.',
     hasScholarship: true, rating: 4.6,
     programs: [
@@ -4067,7 +4282,13 @@ export const universities: University[] = [
     id: '43', name: 'University of Southern California (USC)', country: 'USA', city: 'Los Angeles, CA',
     ranking: 28, acceptanceRate: 13, tuition: 63000,
     courses: ['Computer Science', 'Electrical Engineering', 'Cinematic Arts', 'Business'],
-    image: 'https://images.unsplash.com/photo-1588698715833-2fcbd7c75b11?w=800&q=80',
+    image: '/images/universities/university-of-southern-california-usc.webp',
+    photoCredit: {
+      author: 'Bobak Ha\'Eri',
+      source: 'https://commons.wikimedia.org/wiki/File:052607-016-BovardHall-USC.jpg',
+      license: 'CC BY 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/3.0',
+    },
     description: 'A prestigious private university in LA known for its incredibly tight-knit alumni network (The Trojan Family) and massive international student population.',
     hasScholarship: true, rating: 4.7,
     programs: [
@@ -4139,7 +4360,13 @@ export const universities: University[] = [
     id: '45', name: 'University of Illinois Urbana-Champaign (UIUC)', country: 'USA', city: 'Urbana-Champaign, IL',
     ranking: 35, acceptanceRate: 44, tuition: 36000,
     courses: ['Computer Science', 'Civil Engineering', 'Electrical Engineering', 'Accounting'],
-    image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80',
+    image: '/images/universities/university-of-illinois-urbana-champaign-uiuc.webp',
+    photoCredit: {
+      author: 'Daniel Schwen',
+      source: 'https://commons.wikimedia.org/wiki/File:UIUC_Illini_Union_and_Main_Quad.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'A colossal public research university in the Midwest. Its Computer Science and Engineering programs are constantly ranked in the top 5 globally.',
     hasScholarship: true, rating: 4.8,
     programs: [
@@ -4210,7 +4437,13 @@ export const universities: University[] = [
     id: '46', name: 'Texas A&M University (TAMU)', country: 'USA', city: 'College Station, TX',
     ranking: 47, acceptanceRate: 62, tuition: 23000,
     courses: ['Petroleum Engineering', 'Mechanical Engineering', 'Agriculture', 'Computer Science'],
-    image: 'https://images.unsplash.com/photo-1531218150217-5afc50ba5156?w=800&q=80',
+    image: '/images/universities/texas-a-m-university-tamu.webp',
+    photoCredit: {
+      author: 'Srujan1001',
+      source: 'https://commons.wikimedia.org/wiki/File:TAMU_Academic_Building.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'A massive public university in Texas known for its fierce "Aggie" pride, massive alumni network, and top-tier engineering programs at a very low cost.',
     hasScholarship: true, rating: 4.7,
     programs: [
@@ -4281,7 +4514,13 @@ export const universities: University[] = [
     id: '47', name: 'University of California, San Diego (UCSD)', country: 'USA', city: 'La Jolla, CA',
     ranking: 20, acceptanceRate: 24, tuition: 34000,
     courses: ['Bioengineering', 'Computer Science', 'Cognitive Science', 'Oceanography'],
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80',
+    image: '/images/universities/university-of-california-san-diego-ucsd.webp',
+    photoCredit: {
+      author: 'Alex Hansen',
+      source: 'https://commons.wikimedia.org/wiki/File:Price_Center,_UCSD.jpg',
+      license: 'CC BY 2.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+    },
     description: 'Located in sunny La Jolla right by the beach. UCSD is a global powerhouse for STEM, particularly Bioengineering, CS, and AI.',
     hasScholarship: true, rating: 4.8,
     programs: [
@@ -4354,7 +4593,13 @@ export const universities: University[] = [
     id: 'purdue', name: 'Purdue University', country: 'USA', city: 'West Lafayette, IN',
     ranking: 43, acceptanceRate: 53, tuition: 31000,
     courses: ['Engineering', 'Computer Science', 'Business', 'Aviation', 'Agriculture', 'Science'],
-    image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80', // generic uni image
+    image: '/images/universities/purdue-university.webp',
+    photoCredit: {
+      author: 'Abhijitsathe',
+      source: 'https://commons.wikimedia.org/wiki/File:2816_px_-_University_Hall_Purdue_University_Fall_2006.JPG',
+      license: 'CC BY 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/3.0',
+    },
     description: 'A prestigious Big Ten public research university known worldwide for its elite STEM programs, particularly Engineering and Computer Science.',
     hasScholarship: true, rating: 4.8,
     programs: [
@@ -4552,7 +4797,13 @@ export const universities: University[] = [
     id: 'eth-zurich', name: 'ETH Zurich', country: 'Switzerland', city: 'Zurich',
     ranking: 7, acceptanceRate: 27, tuition: 1500,
     courses: ['Computer Science', 'Data Science', 'Robotics', 'Mechanical Engineering', 'Architecture', 'Physics'],
-    image: 'https://images.unsplash.com/photo-1590400185973-5f048d0ab47c?w=800&q=80',
+    image: '/images/universities/eth-zurich.webp',
+    photoCredit: {
+      author: 'Roland zh',
+      source: 'https://commons.wikimedia.org/wiki/File:ETH_Z%C3%BCrich_-_Hauptgeb%C3%A4ude_-_Unispital_2012-07-30_07-57-03_ShiftN.jpg',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    },
     description: 'One of the top universities in the world, renowned for cutting-edge STEM research, famously associated with Albert Einstein. Offers incredibly low tuition with elite education.',
     hasScholarship: true, rating: 4.9,
     programs: [
@@ -4645,7 +4896,13 @@ export const universities: University[] = [
     id: 'epfl', name: 'EPFL (École Polytechnique Fédérale de Lausanne)', country: 'Switzerland', city: 'Lausanne',
     ranking: 14, acceptanceRate: 20, tuition: 1560,
     courses: ['Data Science', 'Life Sciences', 'Microengineering', 'Physics', 'Computer Science'],
-    image: 'https://images.unsplash.com/photo-1596423735880-5c6fa71abf4d?w=800&q=80',
+    image: '/images/universities/epfl-ecole-polytechnique-federale-de-lausanne.webp',
+    photoCredit: {
+      author: 'Mediacom EPFL',
+      source: 'https://commons.wikimedia.org/wiki/File:EPFL_campus_2017.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'The French-speaking counterpart to ETH Zurich, EPFL is situated by Lake Geneva and is a global leader in technology, AI, and Life Sciences.',
     hasScholarship: true, rating: 4.8,
     programs: [
@@ -4699,7 +4956,13 @@ export const universities: University[] = [
     id: 'tcd-01', name: 'Trinity College Dublin (TCD)', country: 'Ireland', city: 'Dublin',
     ranking: 81, acceptanceRate: 33, tuition: 25500,
     courses: ['Computer Science', 'Data Science', 'AI', 'Business', 'Law'],
-    image: '/tcd.jpg',
+    image: '/images/trinity-college.webp',
+    photoCredit: {
+      author: 'Berthold Werner',
+      source: 'https://commons.wikimedia.org/wiki/File:Dublin_Trinity_College_BW_2025-09-09_12-34-38_stitch.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'Ireland\'s most prestigious and historic university, located in the heart of Dublin. A global hub for research and the alma mater of Oscar Wilde and Samuel Beckett.',
     hasScholarship: true, rating: 4.8,
     programs: [
@@ -4750,7 +5013,13 @@ export const universities: University[] = [
     id: 'ucd-01', name: 'University College Dublin (UCD)', country: 'Ireland', city: 'Dublin',
     ranking: 171, acceptanceRate: 40, tuition: 27720,
     courses: ['Finance', 'Business', 'Quantitative', 'Engineering'],
-    image: '/ucd.jpg',
+    image: '/images/universities/university-college-dublin-ucd.webp',
+    photoCredit: {
+      author: 'Leandro Neumann Ciuffo',
+      source: 'https://commons.wikimedia.org/wiki/File:University_College_Dublin_Campus_Photo1.jpg',
+      license: 'CC BY 2.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+    },
     description: 'Ireland\'s Global University. UCD has the largest international student population in Ireland and is known for its sprawling modern campus and strong business/engineering ties.',
     hasScholarship: true, rating: 4.6,
     programs: [
@@ -4798,7 +5067,13 @@ export const universities: University[] = [
     id: 'galway-01', name: 'University of Galway', country: 'Ireland', city: 'Galway',
     ranking: 289, acceptanceRate: 50, tuition: 18500,
     courses: ['MedTech', 'Biomedical', 'Engineering', 'Science'],
-    image: '/galway.jpg',
+    image: '/images/universities/university-of-galway.webp',
+    photoCredit: {
+      author: 'Martie Swart',
+      source: 'https://commons.wikimedia.org/wiki/File:National_University_of_Galway,_Ireland.jpg',
+      license: 'CC BY 2.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+    },
     description: 'Located in the cultural heart of Ireland, Galway is renowned for its MedTech industry connections, vibrant student life, and more affordable living costs compared to Dublin.',
     hasScholarship: true, rating: 4.5,
     programs: [
@@ -4847,7 +5122,13 @@ export const universities: University[] = [
     id: 'catania', name: 'University of Catania', country: 'Italy', city: 'Catania',
     ranking: 800, acceptanceRate: 40, tuition: 1500,
     courses: ['Engineering', 'Medicine', 'Physics', 'Humanities', 'Global Politics'],
-    image: 'https://images.unsplash.com/photo-1596700753234-a7407fa73d6b?auto=format&fit=crop&q=80',
+    image: '/images/universities/university-of-catania.webp',
+    photoCredit: {
+      author: 'Berthold Werner',
+      source: 'https://commons.wikimedia.org/wiki/File:Catania_BW_2012-10-06_11-26-20.JPG',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+    },
     description: 'The oldest university in Sicily, founded in 1434. Very affordable tuition and an increasing number of English-taught masters programs.',
     hasScholarship: true, rating: 4.1,
     programs: [
@@ -4948,7 +5229,13 @@ export const universities: University[] = [
     acceptanceRate: 52,
     tuition: 45000,
     courses: ['Computer Science', 'Data Science', 'Business', 'Engineering'],
-    image: 'https://images.unsplash.com/photo-1590424558550-9d1a3c773950?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/university-of-british-columbia.webp',
+    photoCredit: {
+      author: 'CjayD',
+      source: 'https://commons.wikimedia.org/wiki/File:Irving_K._Barber_Library.jpg',
+      license: 'CC BY 2.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+    },
     description: 'A global center for research and teaching, consistently ranked among the top 40 universities in the world. Located in Vancouver, Canada\'s tech hub.',
     programs: [
       {
@@ -5016,7 +5303,13 @@ export const universities: University[] = [
     acceptanceRate: 53,
     tuition: 48000,
     courses: ['Computer Science', 'Software Engineering', 'Mathematics', 'AI'],
-    image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/university-of-waterloo.webp',
+    photoCredit: {
+      author: 'JFVoll',
+      source: 'https://commons.wikimedia.org/wiki/File:University_of_Waterloo_(Waterloo_Campus)_-_Waterloo,_Ontario.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'Renowned globally for its cooperative education (co-op) programs and its heavy focus on STEM. A major feeder to Silicon Valley.',
     programs: [
       {
@@ -5076,7 +5369,13 @@ export const universities: University[] = [
     acceptanceRate: 46,
     tuition: 35000,
     courses: ['Medicine', 'Engineering', 'Law', 'Arts'],
-    image: 'https://images.unsplash.com/photo-1581345914102-140b991b1c74?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/mcgill-university.webp',
+    photoCredit: {
+      author: 'D. Benjamin Miller',
+      source: 'https://commons.wikimedia.org/wiki/File:Arts_Building,_McGill_University,_Aug_31_2022.jpg',
+      license: 'CC0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+    },
     description: 'Often called the Harvard of Canada. Located in vibrant Montreal, offering top-tier research opportunities and a diverse international student body.',
     programs: [
       {
@@ -5137,7 +5436,12 @@ export const universities: University[] = [
     acceptanceRate: 58,
     tuition: 30000,
     courses: ['Engineering', 'Computer Science', 'Business', 'Nursing'],
-    image: 'https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/university-of-alberta.webp',
+    photoCredit: {
+      author: 'WinterforceMedia (WinterE229)',
+      source: 'https://commons.wikimedia.org/wiki/File:Convocation_Hall_University_of_Alberta_Edmonton_Alberta_Canada_02.jpg',
+      license: 'Public domain',
+    },
     description: 'A top 5 Canadian university known for its massive research output, especially in Artificial Intelligence, Energy, and Health Sciences. Located in the capital of Alberta.',
     programs: [
       {
@@ -5197,7 +5501,13 @@ export const universities: University[] = [
     acceptanceRate: 20,
     tuition: 26000,
     courses: ['Engineering', 'Business', 'Kinesiology', 'Data Science'],
-    image: 'https://images.unsplash.com/photo-1519452336696-24ba04cb31ec?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/university-of-calgary.webp',
+    photoCredit: {
+      author: 'Jgcab',
+      source: 'https://commons.wikimedia.org/wiki/File:Taylor-Institute-east-exterior-schulich.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'Located in Canada\'s energy capital, UCalgary is a young, dynamic university with incredibly strong ties to industry and a high graduate employment rate.',
     programs: [
       {
@@ -5255,7 +5565,13 @@ export const universities: University[] = [
     acceptanceRate: 58,
     tuition: 38000,
     courses: ['Business (Ivey)', 'Medicine', 'Engineering', 'Social Sciences'],
-    image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/western-university.webp',
+    photoCredit: {
+      author: 'R.schneider101',
+      source: 'https://commons.wikimedia.org/wiki/File:University_College,_Western_University.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'Renowned for its beautiful campus and the elite Ivey Business School. Offers a massive, vibrant student community in London, Ontario.',
     programs: [
       {
@@ -5312,7 +5628,13 @@ export const universities: University[] = [
     acceptanceRate: 59,
     tuition: 32000,
     courses: ['Computer Science', 'Business', 'Interactive Arts', 'Criminology'],
-    image: 'https://images.unsplash.com/photo-1590424558550-9d1a3c773950?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/simon-fraser-university.webp',
+    photoCredit: {
+      author: 'kirsten',
+      source: 'https://commons.wikimedia.org/wiki/File:Academic_quad_at_sfu.jpg',
+      license: 'CC BY-SA 2.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
+    },
     description: 'Consistently ranked as Canada\'s top comprehensive university. Known for its strong co-op programs and stunning campus atop Burnaby Mountain.',
     programs: [
       {
@@ -5368,7 +5690,12 @@ export const universities: University[] = [
     acceptanceRate: 42,
     tuition: 36000,
     courses: ['Computer Science', 'Public Policy', 'Engineering', 'Law'],
-    image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/university-of-ottawa.webp',
+    photoCredit: {
+      author: 'RobCA',
+      source: 'https://commons.wikimedia.org/wiki/File:UOttawa-Tabaret_Hall-2008-05-05.jpg',
+      license: 'Public domain',
+    },
     description: 'The largest bilingual (English-French) university in the world, located in Canada\'s capital. Unbeatable for government co-ops and tech jobs in "Silicon Valley North" (Kanata).',
     programs: [
       {
@@ -5425,7 +5752,12 @@ export const universities: University[] = [
     acceptanceRate: 42,
     tuition: 38000,
     courses: ['Business (Smith)', 'Engineering', 'Health Sciences'],
-    image: 'https://images.unsplash.com/photo-1590424558550-9d1a3c773950?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/queen-s-university.webp',
+    photoCredit: {
+      author: 'GreenCommons',
+      source: 'https://commons.wikimedia.org/wiki/File:Queen%27sDouglas.JPG',
+      license: 'Public domain',
+    },
     description: 'A prestigious, historic university with a fiercely loyal alumni network. The Smith School of Business is one of the top business schools in North America.',
     programs: [
       {
@@ -5482,7 +5814,13 @@ export const universities: University[] = [
     acceptanceRate: 60,
     tuition: 28000,
     courses: ['Marine Biology', 'Computer Science', 'Engineering', 'Medicine'],
-    image: 'https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/dalhousie-university.webp',
+    photoCredit: {
+      author: 'mricon',
+      source: 'https://commons.wikimedia.org/wiki/File:Henri_Hicks_Building,_Dalhousie_University.jpg',
+      license: 'CC BY-SA 2.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
+    },
     description: 'The premier research university of Atlantic Canada. Located in the beautiful coastal city of Halifax, it\'s famous for ocean research and a growing tech sector.',
     programs: [
       {
@@ -5540,7 +5878,13 @@ export const universities: University[] = [
     acceptanceRate: 63,
     tuition: 29000,
     courses: ['Engineering', 'Computer Science', 'Earth Sciences', 'Business'],
-    image: 'https://images.unsplash.com/photo-1519452336696-24ba04cb31ec?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/university-of-victoria.webp',
+    photoCredit: {
+      author: 'Tloren5',
+      source: 'https://commons.wikimedia.org/wiki/File:UVic_Clearihue_Building.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'Located on Vancouver Island, UVic boasts one of the mildest climates in Canada. Known for an extremely robust mandatory Co-op program across engineering and CS.',
     programs: [
       {
@@ -5597,7 +5941,13 @@ export const universities: University[] = [
     acceptanceRate: 59,
     tuition: 40000,
     courses: ['Medicine', 'Health Sciences', 'Engineering', 'Business'],
-    image: 'https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/mcmaster-university.webp',
+    photoCredit: {
+      author: 'Jokehoe',
+      source: 'https://commons.wikimedia.org/wiki/File:McMaster_University_campus.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'Home to one of the most innovative medical schools in the world and an elite engineering faculty. Located in Hamilton, close to the Greater Toronto Area (GTA).',
     programs: [
       {
@@ -5654,7 +6004,12 @@ export const universities: University[] = [
     acceptanceRate: 70,
     tuition: 24000,
     courses: ['Computer Science', 'Software Engineering', 'Fine Arts', 'Business (JMSB)'],
-    image: 'https://images.unsplash.com/photo-1581345914102-140b991b1c74?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/concordia-university.webp',
+    photoCredit: {
+      author: 'MTLskyline',
+      source: 'https://commons.wikimedia.org/wiki/File:JMSB.jpg',
+      license: 'Public domain',
+    },
     description: 'A highly accessible, massive English-speaking university in Montreal. Known for excellent practical engineering programs and the John Molson School of Business.',
     programs: [
       {
@@ -5711,7 +6066,12 @@ export const universities: University[] = [
     acceptanceRate: 65,
     tuition: 33000,
     courses: ['Business (Schulich)', 'Law (Osgoode)', 'Psychology', 'Space Science'],
-    image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/york-university.webp',
+    photoCredit: {
+      author: 'Raysonho @ Open Grid Scheduler / Grid Engine',
+      source: 'https://commons.wikimedia.org/wiki/File:YorkUComputerScienceAndEngineeringBuilding.jpg',
+      license: 'Public domain',
+    },
     description: 'Canada\'s third-largest university, located in Toronto. Globally recognized for its Schulich School of Business and Osgoode Hall Law School.',
     programs: [
       {
@@ -5769,7 +6129,13 @@ export const universities: University[] = [
     acceptanceRate: 73,
     tuition: 28000,
     courses: ['Aerospace Engineering', 'Journalism', 'Computer Science', 'Public Affairs'],
-    image: 'https://images.unsplash.com/photo-1590424558550-9d1a3c773950?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/carleton-university.webp',
+    photoCredit: {
+      author: 'Harleyd613',
+      source: 'https://commons.wikimedia.org/wiki/File:CarletonUniversity2022.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'Located in Ottawa, Carleton is heavily integrated with the Canadian government and tech sector. Renowned for Aerospace Engineering, Journalism, and co-op.',
     programs: [
       {
@@ -5826,7 +6192,13 @@ export const universities: University[] = [
     acceptanceRate: 75,
     tuition: 18000,
     courses: ['Business', 'Computer Science', 'Engineering', 'Nursing'],
-    image: 'https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/university-of-wollongong-in-dubai-uowd.webp',
+    photoCredit: {
+      author: 'Jynorkh',
+      source: 'https://commons.wikimedia.org/wiki/File:UOWD_Campus.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'The first international Australian university in the UAE. Located in Dubai Knowledge Park, offering incredibly strong ties to the local business and tech ecosystems.',
     programs: [
       {
@@ -5887,7 +6259,14 @@ export const universities: University[] = [
     acceptanceRate: 80,
     tuition: 20000,
     courses: ['Engineering', 'Data Science', 'Business', 'Architecture'],
-    image: 'https://images.unsplash.com/photo-1528728329032-2972f65dfb3f?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/heriot-watt-university-dubai.webp',
+    photoCredit: {
+      author: 'Scottish Government',
+      source: 'https://commons.wikimedia.org/wiki/File:FM_opens_new_%C2%A335m_Heriot-Watt_campus_in_Dubai_(6308639976).jpg',
+      license: 'CC BY 2.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/2.0',
+      context: 'Former Dubai campus · 2011',
+    },
     description: 'A prestigious UK university with a massive, state-of-the-art campus in Dubai Knowledge Park. Known globally for its engineering and energy programs.',
     programs: [
       {
@@ -5945,7 +6324,13 @@ export const universities: University[] = [
     acceptanceRate: 85,
     tuition: 16000,
     courses: ['Business', 'Law', 'Psychology', 'Graphic Design'],
-    image: 'https://images.unsplash.com/photo-1512453979436-5a50ce8c8d20?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/middlesex-university-dubai.webp',
+    photoCredit: {
+      author: 'Hafees.a',
+      source: 'https://commons.wikimedia.org/wiki/File:Middlesex_University_Dubai_Campus.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+    },
     description: 'The first overseas campus of Middlesex University London. Highly popular for its affordable tuition, vibrant student life, and generous grants.',
     programs: [
       {
@@ -6002,7 +6387,14 @@ export const universities: University[] = [
     acceptanceRate: 65,
     tuition: 25000,
     courses: ['Business', 'Engineering', 'Media & Communications', 'Architecture'],
-    image: 'https://images.unsplash.com/photo-1582672060624-cbab9401395c?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/american-university-in-dubai-aud.webp',
+    photoCredit: {
+      author: 'Serine Ben Brahim',
+      source: 'https://commons.wikimedia.org/wiki/File:AUD_Training_08.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      context: 'Workshop on campus',
+    },
     description: 'A premium, fully US-accredited university located in the heart of Dubai Media City. Known for producing elite graduates connected to high-level UAE industries.',
     programs: [
       {
@@ -6060,7 +6452,13 @@ export const universities: University[] = [
     acceptanceRate: 60,
     tuition: 30000,
     courses: ['Computer Science', 'Business', 'Education', 'Law'],
-    image: 'https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/university-of-birmingham-dubai.webp',
+    photoCredit: {
+      author: 'Hopkins Architects',
+      source: 'https://commons.wikimedia.org/wiki/File:University_of_Birmingham_Dubai.jpg',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0',
+    },
     description: 'A global top 100 Russell Group university offering the exact same elite UK degree in their stunning, massive smart-campus in Dubai International Academic City.',
     programs: [
       {
@@ -6118,7 +6516,14 @@ export const universities: University[] = [
     acceptanceRate: 70,
     tuition: 22000,
     courses: ['Business', 'Architecture', 'Engineering', 'Cybersecurity'],
-    image: 'https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/canadian-university-dubai-cud.webp',
+    photoCredit: {
+      author: 'Ali_Dubai_2015',
+      source: 'https://commons.wikimedia.org/wiki/File:Canadian_University_Dubai_Graduation.jpeg',
+      license: 'CC0',
+      licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+      context: 'University graduation · 2015',
+    },
     description: 'Located in the heart of City Walk Dubai, offering a unique portal to Canada. CUD allows students to start in Dubai and seamlessly transfer to top Canadian universities.',
     programs: [
       {
@@ -6175,7 +6580,14 @@ export const universities: University[] = [
     acceptanceRate: 85,
     tuition: 12000,
     courses: ['Business', 'Forensic Science', 'Computer Science', 'Nanotechnology'],
-    image: 'https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/amity-university-dubai.webp',
+    photoCredit: {
+      author: 'Mahmoud Farrag',
+      source: 'https://commons.wikimedia.org/wiki/File:Academic_City_-_Dubai_-_United_Arab_Emirates_-_panoramio.jpg',
+      license: 'CC BY 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/3.0',
+      context: 'Dubai Academic City area',
+    },
     description: 'A massive 700,000 sq ft campus in DIAC. Highly popular among South Asian expats for its incredibly affordable fees, huge infrastructure, and incubator programs.',
     programs: [
       {
@@ -6231,7 +6643,13 @@ export const universities: University[] = [
     acceptanceRate: 75,
     tuition: 16000,
     courses: ['Cybersecurity', 'Business', 'Communications', 'Psychology'],
-    image: 'https://images.unsplash.com/photo-1528728329032-2972f65dfb3f?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/murdoch-university-dubai.webp',
+    photoCredit: {
+      author: 'Cezary Filip Krzymowski',
+      source: 'https://commons.wikimedia.org/wiki/File:Murdoch_University_Dubai.jpg',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0',
+    },
     description: 'An Australian university campus located in Dubai Knowledge Park. Offers strong pathway programs and highly recognized double major options.',
     programs: [
       {
@@ -6376,7 +6794,14 @@ export const universities: University[] = [
     acceptanceRate: 65,
     tuition: 19000,
     courses: ['Engineering', 'Business', 'Public Health', 'IT'],
-    image: 'https://images.unsplash.com/photo-1512453979436-5a50ce8c8d20?auto=format&fit=crop&q=80&w=800',
+    image: '/images/universities/abu-dhabi-university-adu-dubai-campus.webp',
+    photoCredit: {
+      author: 'Nowitscorrect',
+      source: 'https://commons.wikimedia.org/wiki/File:Dubai_Internet_City_Amphitheater.jpg',
+      license: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+      context: 'Nearby Dubai Internet City',
+    },
     description: 'One of the UAE\'s top locally-founded universities. While the main campus is in Abu Dhabi, its Dubai campus in Knowledge Park is massively expanding.',
     programs: [
       {

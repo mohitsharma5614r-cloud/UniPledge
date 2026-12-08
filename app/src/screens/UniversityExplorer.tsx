@@ -96,10 +96,11 @@ export default function UniversityExplorer() {
 
       {filtered.length ? (
         <div className="grid grid-cols-1 gap-4 min-[570px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filtered.map((uni) => (
+          {filtered.map((uni, index) => (
             <article key={uni.id} className="up-panel up-university-card relative flex min-w-0 flex-col overflow-hidden">
-              <div className="explorer-card-image aspect-[1.65] overflow-hidden bg-[var(--up-periwinkle)]">
-                <CampusImage src={uni.image} lazy />
+              <div className="explorer-card-image relative aspect-[1.65] overflow-hidden bg-[var(--up-periwinkle)]">
+                <CampusImage src={uni.image} lazy={index >= 4} />
+                {uni.photoCredit?.context && <span className="explorer-photo-context">{uni.photoCredit.context}</span>}
               </div>
               {uni.hasScholarship && <span className="explorer-scholarship">Scholarships</span>}
               <button type="button" className="up-circle explorer-save absolute right-3 top-3 z-10" aria-label={`Save ${uni.name}`} aria-pressed={saved.has(uni.id)} onClick={() => toggleBookmark('university', uni.id)}>
