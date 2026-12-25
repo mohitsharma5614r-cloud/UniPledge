@@ -116,7 +116,7 @@ export default function Settings() {
                       </div>
                       
                       <div className="pt-4">
-                        <p className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-tertiary)' }}>Or choose a preset</p>
+                        <p className="text-xs font-bold mb-3" style={{ color: 'var(--text-tertiary)' }}>Or choose a preset</p>
                         <div className="flex flex-wrap gap-3">
                           {avatarPresets.map(({ name, url }) => (
                             <button 
@@ -207,8 +207,8 @@ export default function Settings() {
                       
                       <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
-                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3" 
-                            style={{ backgroundColor: isUnlocked ? 'rgba(107,70,193,0.1)' : 'var(--surface-secondary)', color: isUnlocked ? '#9333ea' : 'var(--text-secondary)' }}>
+                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-3" 
+                            style={{ backgroundColor: isUnlocked ? 'var(--up-blue-soft)' : 'var(--surface-secondary)', color: isUnlocked ? '#9333ea' : 'var(--text-secondary)' }}>
                             {isUnlocked ? <><Sparkles className="w-3.5 h-3.5" /> PRO Plan</> : 'Free Plan'}
                           </div>
                           <h3 className="text-2xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>{isUnlocked ? 'Private client plan' : 'Basic Features'}</h3>

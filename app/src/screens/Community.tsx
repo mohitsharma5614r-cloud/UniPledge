@@ -1,25 +1,28 @@
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowBigUp, ArrowBigDown, MessageCircle, Share2, Bookmark, Image as ImageIcon, BarChart3, Link2, Send, BadgeCheck, Flame, TrendingUp, Users, Award, Hash, MoreHorizontal, FileText, ChevronRight } from 'lucide-react';
+import { ArrowBigUp, ArrowBigDown, MessageCircle, Share2, Bookmark, Image as ImageIcon, BarChart3, Link2, Send, BadgeCheck, Flame, MoreHorizontal, MessagesSquare, ArrowUpRight } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { channels, communityPosts as initialPosts } from '@/data';
+import PageIntro from '@/components/PageIntro';
+
+const iconButton = 'grid h-10 w-10 place-items-center rounded-full text-[var(--up-graphite)] transition-colors hover:bg-[var(--up-blue-soft)] hover:text-[var(--up-blue)]';
 
 export default function Community() {
   const { activeChannel, setActiveChannel, upvotePost, savePost, addPost, communityPosts } = useAppStore();
   const [newPost, setNewPost] = useState('');
   const [expandedPost, setExpandedPost] = useState<string | null>(null);
+  const composer = useRef<HTMLTextAreaElement>(null);
 
   const posts = communityPosts.length > 0 ? communityPosts : initialPosts;
   const filteredPosts = posts.filter((p) => p.channel === activeChannel);
-
-  const activeChannelData = channels.find(c => c.id === activeChannel);
+  const activeChannelData = channels.find((c) => c.id === activeChannel);
 
   const handlePost = () => {
     if (!newPost.trim()) return;
     addPost({
       id: `new-${Date.now()}`,
-      author: { name: 'Executive Client', avatar: 'EX', username: '@private', isVerified: true, badge: 'Syndicate Member' },
+      author: { name: 'You', avatar: 'YO', username: '@you' },
       channel: activeChannel,
       content: newPost,
       upvotes: 0,
@@ -27,237 +30,153 @@ export default function Community() {
       timestamp: 'Just now',
       userUpvoted: false,
       userSaved: false,
-      tags: ['Intel']
     });
     setNewPost('');
   };
 
   return (
     <div className="up-shell up-interior min-h-screen">
-      <div className="max-w-6xl mx-auto">
-        
-        <header className="up-page-heading">
-          <p className="up-label">Student community</p>
-          <h1 className="up-display">Find your people.</h1>
-          <p>Ask questions and share what you’re learning with other students planning a move abroad.</p>
-        </header>
+      <PageIntro label="Student community" title="Find your people." description="Ask questions and share what you’re learning with other students planning a move abroad." tone="navy" />
 
-        <div className="flex flex-col lg:flex-row gap-8">
-          
-          {/* Left Sidebar - Channels */}
-          <div className="lg:w-64 flex-shrink-0">
-            <div className="sticky top-28 space-y-6">
-              
-              <div className="up-panel p-5">
-                <h3 className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-6 flex items-center gap-2">
-                  <Flame className="w-3.5 h-3.5 text-amber-600" /> Discussion channels
-                </h3>
-                <div className="space-y-1">
-                  {channels.map((ch) => (
-                    <button key={ch.id} aria-pressed={activeChannel === ch.id} onClick={() => setActiveChannel(ch.id)}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 text-left transition-colors group border-l-2 ${activeChannel === ch.id ? 'border-[var(--up-blue)] bg-[#e4edff]' : 'border-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900'}`}>
-                      <div className="flex items-center gap-3">
-                        <span className={`text-xs font-serif font-bold tracking-widest uppercase ${activeChannel === ch.id ? 'text-slate-900 dark:text-white' : 'text-zinc-500 group-hover:text-slate-700 dark:group-hover:text-zinc-300'}`}>
-                          {ch.name}
-                        </span>
-                      </div>
-                      <span className={`text-[9px] font-mono ${activeChannel === ch.id ? 'text-amber-600' : 'text-zinc-400'}`}>
-                        {(ch.memberCount / 1000).toFixed(1)}k
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Premium Promo Box */}
-              <div className="relative overflow-hidden rounded-[22px] bg-[#0a1640] p-6 text-white">
-                <div className="absolute -right-4 -bottom-4 opacity-5"><Award className="w-32 h-32 text-white dark:text-black" /></div>
-                <h3 className="relative z-10 mb-2 font-display text-3xl leading-none">Become a mentor</h3>
-                <p className="relative z-10 mb-4 text-sm leading-relaxed text-[#dce5fc]">Share your experience with students preparing to study abroad.</p>
-                <Link to="/mentors" className="up-button relative z-10 w-full bg-[#fffaf3] text-[#0a1640] hover:bg-[#dce5fc]">
-                  Visit student mentors
-                </Link>
-              </div>
-
+      <div className="grid items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-8">
+        <aside className="min-w-0 space-y-5 lg:sticky lg:top-28">
+          <nav aria-label="Discussion channels" className="lg:rounded-[22px] lg:border lg:border-[var(--up-rule)] lg:p-3">
+            <h2 className="up-title hidden px-3 pb-2 pt-2 !text-base lg:block">Channels</h2>
+            <div className="scrollbar-hide flex gap-2 overflow-x-auto lg:flex-col lg:gap-0.5">
+              {channels.map((channel) => {
+                const isActive = activeChannel === channel.id;
+                return (
+                  <button
+                    type="button"
+                    key={channel.id}
+                    aria-pressed={isActive}
+                    onClick={() => setActiveChannel(channel.id)}
+                    className={`flex min-h-[42px] shrink-0 items-center justify-between gap-3 whitespace-nowrap rounded-full border px-4 text-left text-sm font-semibold transition-colors lg:rounded-xl lg:border-0 lg:px-3 ${isActive ? 'border-[var(--up-blue)] bg-[var(--up-blue)] text-white' : 'border-[var(--up-rule)] text-[var(--up-graphite)] hover:bg-[var(--up-blue-soft)] hover:text-[var(--up-ink)]'}`}
+                  >
+                    {channel.name}
+                    <span className={`hidden text-xs font-medium lg:inline ${isActive ? 'text-white' : 'text-[var(--text-tertiary)]'}`}>{(channel.memberCount / 1000).toFixed(1)}k</span>
+                  </button>
+                );
+              })}
             </div>
+          </nav>
+
+          <div className="hidden rounded-[22px] bg-[var(--up-ink)] p-6 text-white lg:block">
+            <h2 className="text-xl font-bold">Become a mentor</h2>
+            <p className="mb-5 mt-2 text-sm leading-relaxed text-[#d5e1ff]">Share your experience with students preparing to study abroad.</p>
+            <Link to="/mentors" className="up-button up-light w-full">Student mentors <ArrowUpRight size={16} aria-hidden="true" /></Link>
           </div>
+        </aside>
 
-          {/* Main Feed */}
-          <div className="flex-1 min-w-0">
-            
-            {/* Active Channel Header */}
-            {activeChannelData && (
-              <div className="flex items-center justify-between mb-8 border-b border-zinc-200 dark:border-zinc-800 pb-4">
-                <div>
-                  <h2 className="font-display text-3xl leading-none">{activeChannelData.name}</h2>
-                  <p className="text-[10px] font-serif italic text-zinc-500 mt-1">{activeChannelData.memberCount.toLocaleString()} operatives &middot; 342 active now</p>
-                </div>
-                <div className="px-3 py-1 bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-900 text-amber-700 dark:text-amber-500 text-[9px] uppercase tracking-widest font-bold">
-                  Live Feed
-                </div>
-              </div>
-            )}
-
-            {/* Create Post Compose Area */}
-            <div className="up-panel p-6 mb-8">
-              <div className="flex gap-4">
-                <div className="w-10 h-10 flex-shrink-0 flex items-center justify-center text-xs font-serif font-bold text-white bg-slate-900 dark:bg-zinc-800 border border-slate-700">
-                  EX
-                </div>
-                <div className="flex-1">
-                  <textarea
-                    value={newPost}
-                    onChange={(e) => setNewPost(e.target.value)}
-                    aria-label="Write a post"
-                    placeholder={`Share a question or update in ${activeChannelData?.name || 'the community'}…`}
-                    className="w-full bg-transparent text-sm font-serif outline-none resize-none min-h-[60px] text-slate-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600"
-                  />
-                  <div className="flex items-center justify-between mt-4 pt-4 border-t border-zinc-100 dark:border-zinc-900">
-                    <div className="flex gap-3">
-                      {[
-                        { icon: ImageIcon, label: 'Document' },
-                        { icon: BarChart3, label: 'Metrics' },
-                        { icon: Link2, label: 'Cipher' }
-                      ].map((item, i) => (
-                        <button key={i} className="flex items-center gap-1.5 text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-                          <item.icon className="w-4 h-4" />
-                          <span className="text-[10px] uppercase tracking-widest font-bold hidden sm:block">{item.label}</span>
-                        </button>
-                      ))}
-                    </div>
-                    <button type="button" onClick={handlePost} disabled={!newPost.trim()} className="up-button up-button-blue">
-                      Transmit <Send className="w-3 h-3" />
-                    </button>
-                  </div>
-                </div>
-              </div>
+        <div className="min-w-0">
+          {activeChannelData && (
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 className="up-section-title">{activeChannelData.name}</h2>
+              <p className="text-sm text-[var(--up-graphite)]">{activeChannelData.memberCount.toLocaleString()} members</p>
             </div>
+          )}
 
-            {/* Posts Feed */}
-            <AnimatePresence mode="popLayout">
-              <motion.div key={activeChannel} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-6">
-                {filteredPosts.map((post, i) => (
-                  <motion.div key={post.id} layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
-                    className="up-panel group relative overflow-hidden">
-                    
-                    {/* Post Content Area */}
-                    <div className="p-6 md:p-8">
-                      {/* Header */}
-                      <div className="flex items-start justify-between mb-6">
-                        <div className="flex items-center gap-4">
-                          <div className="relative">
-                            <div className="w-12 h-12 flex items-center justify-center text-sm font-serif font-bold text-slate-900 dark:text-white border border-zinc-200 dark:border-zinc-700 bg-[#faf9f6] dark:bg-zinc-900">
-                              {post.author.avatar}
-                            </div>
-                            {post.author.isVerified && (
-                              <div className="absolute -bottom-2 -right-2 bg-white dark:bg-zinc-950 p-0.5">
-                                <BadgeCheck className="w-4 h-4 text-amber-600" />
-                              </div>
-                            )}
-                          </div>
-                          <div>
-                            <div className="flex items-center gap-3 mb-1">
-                              <span className="font-serif font-bold text-sm text-slate-900 dark:text-white">{post.author.name}</span>
-                              {post.author.badge && (
-                                <span className="px-2 py-0.5 border border-amber-200 dark:border-amber-900/50 bg-amber-50 dark:bg-amber-900/10 text-amber-700 dark:text-amber-500 text-[9px] font-bold uppercase tracking-widest">
-                                  {post.author.badge}
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-[10px] font-mono text-zinc-500">{post.author.username} &middot; {post.timestamp}</p>
-                          </div>
-                        </div>
-                        <button className="text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-                          <MoreHorizontal className="w-5 h-5" />
-                        </button>
-                      </div>
-
-                      {/* Tags */}
-                      {(post.tags || post.hot) && (
-                        <div className="flex flex-wrap items-center gap-2 mb-6">
-                          {post.hot && (
-                            <span className="flex items-center gap-1.5 px-2.5 py-1 border border-red-200 dark:border-red-900/30 bg-red-50 dark:bg-red-900/10 text-red-600 dark:text-red-400 text-[9px] font-bold uppercase tracking-widest">
-                              <Flame className="w-3 h-3" /> High Priority Intel
-                            </span>
-                          )}
-                          {post.tags?.map(tag => (
-                            <span key={tag} className="px-2.5 py-1 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 text-[9px] font-bold uppercase tracking-widest">
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      {/* Body */}
-                      <div className="text-sm font-serif leading-loose text-slate-800 dark:text-zinc-300 whitespace-pre-line">
-                        {expandedPost === post.id ? post.content : post.content.slice(0, 300)}
-                        {post.content.length > 300 && expandedPost !== post.id && (
-                          <span className="text-zinc-400">...</span>
-                        )}
-                        {post.content.length > 300 && (
-                          <button onClick={() => setExpandedPost(expandedPost === post.id ? null : post.id)} className="ml-2 text-[10px] font-bold uppercase tracking-widest text-amber-600 hover:text-amber-700 underline underline-offset-4">
-                            {expandedPost === post.id ? 'Collapse Intel' : 'Expand Intel'}
-                          </button>
-                        )}
-                      </div>
-
-                      {post.image && (
-                        <div className="mt-6 border border-zinc-200 dark:border-zinc-800 p-2 bg-[#faf9f6] dark:bg-zinc-900">
-                          <img src={post.image} alt="Classified attachment" className="w-full object-cover max-h-[400px] grayscale hover:grayscale-0 transition-all duration-700" />
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Action Bar */}
-                    <div className="px-6 py-4 flex items-center justify-between border-t border-zinc-100 dark:border-zinc-900 bg-[#faf9f6] dark:bg-zinc-900/50">
-                      <div className="flex items-center gap-4">
-                        <div className="flex items-center border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950">
-                          <button onClick={() => upvotePost(post.id)} className={`flex items-center gap-2 px-3 py-1.5 transition-colors ${post.userUpvoted ? 'text-amber-600 bg-amber-50 dark:bg-amber-900/10' : 'text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-900'}`}>
-                            <ArrowBigUp className={`w-4 h-4 ${post.userUpvoted ? 'fill-current' : ''}`} />
-                            <span className="text-xs font-mono font-bold">{post.upvotes}</span>
-                          </button>
-                          <div className="w-[1px] h-4 bg-zinc-200 dark:bg-zinc-700"></div>
-                          <button className="px-3 py-1.5 text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
-                            <ArrowBigDown className="w-4 h-4" />
-                          </button>
-                        </div>
-
-                        <button className="flex items-center gap-2 px-3 py-1.5 text-zinc-500 hover:text-slate-900 dark:hover:text-white transition-colors">
-                          <MessageCircle className="w-4 h-4" />
-                          <span className="text-xs font-mono font-bold">{post.comments}</span>
-                          <span className="text-[9px] uppercase tracking-widest hidden sm:inline ml-1">Replies</span>
-                        </button>
-                      </div>
-
-                      <div className="flex items-center gap-3">
-                        <button onClick={() => savePost(post.id)} className={`p-2 transition-colors ${post.userSaved ? 'text-amber-600' : 'text-zinc-400 hover:text-slate-900 dark:hover:text-white'}`}>
-                          <Bookmark className={`w-4 h-4 ${post.userSaved ? 'fill-current' : ''}`} />
-                        </button>
-                        <button className="p-2 text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-                          <Share2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-                  </motion.div>
+          <div className="up-panel mb-5 p-4 transition-colors focus-within:border-[var(--up-blue)] sm:p-5">
+            <textarea
+              ref={composer}
+              value={newPost}
+              onChange={(event) => setNewPost(event.target.value)}
+              aria-label="Write a post"
+              placeholder={`Ask a question or share an update in ${activeChannelData?.name || 'the community'}`}
+              className="min-h-[72px] w-full resize-none bg-transparent text-base leading-relaxed text-[var(--up-ink)] outline-none placeholder:text-[var(--text-tertiary)]"
+            />
+            <div className="mt-3 flex items-center justify-between gap-3 border-t border-[var(--up-rule)] pt-3">
+              <div className="flex gap-1">
+                {[
+                  { icon: ImageIcon, label: 'Add image' },
+                  { icon: BarChart3, label: 'Add poll' },
+                  { icon: Link2, label: 'Add link' },
+                ].map((action) => (
+                  <button type="button" key={action.label} aria-label={action.label} title={action.label} className={iconButton}>
+                    <action.icon size={19} aria-hidden="true" />
+                  </button>
                 ))}
-
-                {filteredPosts.length === 0 && (
-                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-20 px-4 border border-dashed border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950">
-                    <div className="w-16 h-16 mx-auto mb-6 flex items-center justify-center border border-zinc-200 dark:border-zinc-800 bg-[#faf9f6] dark:bg-zinc-900">
-                      <FileText className="w-6 h-6 text-zinc-400" strokeWidth={1.5} />
-                    </div>
-                    <h3 className="mb-2 font-display text-3xl leading-none">No posts yet</h3>
-                    <p className="text-sm font-serif italic text-zinc-500 mb-8 max-w-sm mx-auto">Be the first to transmit classified information to the syndicate network.</p>
-                    <button onClick={() => { document.querySelector('textarea')?.focus(); }} className="px-8 py-3 bg-slate-900 dark:bg-white text-white dark:text-black text-[10px] font-bold uppercase tracking-[0.2em] transition-colors hover:bg-slate-800 dark:hover:bg-zinc-200">
-                      Transmit Intel
-                    </button>
-                  </motion.div>
-                )}
-              </motion.div>
-            </AnimatePresence>
+              </div>
+              <button type="button" onClick={handlePost} disabled={!newPost.trim()} className="up-button up-button-blue">
+                Post <Send size={15} aria-hidden="true" />
+              </button>
+            </div>
           </div>
-        </div>
 
+          <AnimatePresence mode="popLayout">
+            <motion.div key={activeChannel} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-5">
+              {filteredPosts.map((post, i) => {
+                const isLong = post.content.length > 300;
+                const isExpanded = expandedPost === post.id;
+                return (
+                  <motion.article key={post.id} layout initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className="up-panel p-5 sm:p-6">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[var(--up-periwinkle)] text-sm font-bold text-[var(--up-ink)]">{post.author.avatar}</span>
+                        <div className="min-w-0">
+                          <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-base font-semibold text-[var(--up-ink)]">
+                            {post.author.name}
+                            {post.author.isVerified && <BadgeCheck size={18} className="fill-[var(--up-blue)] text-white" aria-label="Verified" />}
+                            {post.author.badge && <span className="up-badge up-badge-blue ml-1">{post.author.badge}</span>}
+                          </p>
+                          <p className="text-sm text-[var(--text-tertiary)]">{post.author.username} · {post.timestamp}</p>
+                        </div>
+                      </div>
+                      <button type="button" aria-label="More options" className={iconButton}><MoreHorizontal size={20} aria-hidden="true" /></button>
+                    </div>
+
+                    <div className="mt-4 max-w-[68ch] whitespace-pre-line text-base leading-relaxed text-[#1c2a56]">
+                      {isLong && !isExpanded ? `${post.content.slice(0, 300)}…` : post.content}
+                      {isLong && (
+                        <button type="button" onClick={() => setExpandedPost(isExpanded ? null : post.id)} className="ml-2 text-sm font-semibold text-[var(--up-blue)] underline underline-offset-4">
+                          {isExpanded ? 'Show less' : 'Read more'}
+                        </button>
+                      )}
+                    </div>
+
+                    {post.image && <img src={post.image} alt="" className="mt-5 max-h-[400px] w-full rounded-2xl object-cover" />}
+
+                    {(post.tags || post.hot) && (
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {post.hot && <span className="up-badge up-badge-warn"><Flame size={14} aria-hidden="true" /> Popular</span>}
+                        {post.tags?.map((tag) => <span key={tag} className="up-badge">{tag}</span>)}
+                      </div>
+                    )}
+
+                    <div className="mt-5 flex items-center justify-between border-t border-[var(--up-rule)] pt-3">
+                      <div className="flex items-center gap-2">
+                        <div className="flex items-center rounded-full bg-[#edf3ff]">
+                          <button type="button" aria-label="Upvote" aria-pressed={post.userUpvoted} onClick={() => upvotePost(post.id)} className={`flex min-h-[40px] items-center gap-1.5 rounded-full pl-3 pr-3 text-sm font-semibold transition-colors ${post.userUpvoted ? 'bg-[var(--up-blue)] text-white' : 'text-[var(--up-ink)] hover:bg-[var(--up-periwinkle)]'}`}>
+                            <ArrowBigUp size={19} className={post.userUpvoted ? 'fill-current' : ''} aria-hidden="true" /> {post.upvotes}
+                          </button>
+                          <button type="button" aria-label="Downvote" className={iconButton}><ArrowBigDown size={19} aria-hidden="true" /></button>
+                        </div>
+                        <button type="button" className="flex min-h-[40px] items-center gap-2 rounded-full px-3 text-sm font-semibold text-[var(--up-graphite)] transition-colors hover:bg-[var(--up-blue-soft)] hover:text-[var(--up-blue)]">
+                          <MessageCircle size={18} aria-hidden="true" /> {post.comments}<span className="hidden sm:inline">replies</span>
+                        </button>
+                      </div>
+                      <div className="flex">
+                        <button type="button" aria-label="Save post" aria-pressed={post.userSaved} onClick={() => savePost(post.id)} className={`${iconButton} ${post.userSaved ? '!text-[var(--up-blue)]' : ''}`}>
+                          <Bookmark size={18} className={post.userSaved ? 'fill-current' : ''} aria-hidden="true" />
+                        </button>
+                        <button type="button" aria-label="Share post" className={iconButton}><Share2 size={18} aria-hidden="true" /></button>
+                      </div>
+                    </div>
+                  </motion.article>
+                );
+              })}
+
+              {filteredPosts.length === 0 && (
+                <div className="up-panel px-5 py-14 text-center">
+                  <span className="up-icon-tile mx-auto mb-4"><MessagesSquare size={21} aria-hidden="true" /></span>
+                  <h3 className="up-section-title">No posts yet</h3>
+                  <p className="mx-auto mb-6 mt-2 max-w-sm text-sm text-[var(--up-graphite)]">Start the conversation in this channel.</p>
+                  <button type="button" onClick={() => composer.current?.focus()} className="up-button up-button-blue">Write the first post</button>
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
     </div>
   );

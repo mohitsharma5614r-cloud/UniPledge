@@ -6,12 +6,12 @@ import { Link } from 'react-router-dom';
 import PageIntro from '@/components/PageIntro';
 
 const columns = [
-  { key: 'research', label: 'Research', color: '#9CA3AF' },
+  { key: 'research', label: 'Research', color: '#7f8db8' },
   { key: 'applied', label: 'Applied', color: '#1550f0' },
-  { key: 'under-review', label: 'Under Review', color: '#F59E0B' },
-  { key: 'accepted', label: 'Accepted', color: '#10B981' },
-  { key: 'rejected', label: 'Rejected', color: '#EF4444' },
-  { key: 'enrolled', label: 'Enrolled', color: '#4d78db' },
+  { key: 'under-review', label: 'Under review', color: '#ff8a1f' },
+  { key: 'accepted', label: 'Accepted', color: '#1c9a68' },
+  { key: 'rejected', label: 'Rejected', color: '#c62a3b' },
+  { key: 'enrolled', label: 'Enrolled', color: '#0a1640' },
 ];
 
 export default function ApplicationTracker() {
@@ -45,15 +45,15 @@ export default function ApplicationTracker() {
             const isDropTarget = dragOverCol === col.key;
             return (
               <motion.div key={col.key} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }}
-                className={`up-panel w-[min(275px,80vw)] shrink-0 snap-start p-4 transition-colors ${isDropTarget ? 'ring-2 ring-dashed' : ''}`}
+                className={`up-panel w-[min(250px,78vw)] shrink-0 snap-start p-4 transition-colors ${isDropTarget ? 'ring-2 ring-dashed' : ''}`}
                 style={{ backgroundColor: 'var(--surface-secondary)', outline: isDropTarget ? `2px dashed ${col.color}` : undefined }}
                 onDragOver={(e) => { e.preventDefault(); setDragOverCol(col.key); }}
                 onDragLeave={() => setDragOverCol(null)}
                 onDrop={(e) => { e.preventDefault(); handleDrop(col.key); }}>
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-2 h-2 rounded-full" style={{ backgroundColor: col.color }} />
+                  <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: col.color }} />
                   <h3 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{col.label}</h3>
-                  <span className="ml-auto text-[10px] font-medium px-2 py-0.5 rounded-full" style={{ backgroundColor: 'var(--surface)', color: 'var(--text-secondary)' }}>
+                  <span className="ml-auto text-sm font-semibold px-2.5 py-0.5 rounded-full" style={{ backgroundColor: 'var(--surface)', color: 'var(--text-secondary)' }}>
                     {colApps.length}
                   </span>
                 </div>
@@ -67,14 +67,14 @@ export default function ApplicationTracker() {
                         <GripVertical className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: 'var(--text-tertiary)' }} />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-semibold truncate" style={{ color: 'var(--text-primary)' }}>{app.universityName}</p>
-                          <p className="text-[11px] truncate" style={{ color: 'var(--text-secondary)' }}>{app.course}</p>
+                          <p className="text-xs truncate" style={{ color: 'var(--text-secondary)' }}>{app.course}</p>
                           <div className="flex items-center gap-1 mt-2">
                             <Calendar className="w-3 h-3" style={{ color: 'var(--text-tertiary)' }} />
-                            <span className="text-[10px]" style={{ color: 'var(--text-tertiary)' }}>Due: {app.deadline}</span>
+                            <span className="text-xs" style={{ color: 'var(--text-tertiary)' }}>Due: {app.deadline}</span>
                           </div>
                           <div className="mt-2">
                             <div className="flex items-center justify-between mb-1">
-                              <span className="text-[9px]" style={{ color: 'var(--text-tertiary)' }}>{app.progress}% complete</span>
+                              <span className="text-xs" style={{ color: 'var(--text-tertiary)' }}>{app.progress}% complete</span>
                             </div>
                             <div className="h-1 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--surface-secondary)' }}>
                               <div className="h-full rounded-full transition-all" style={{ width: `${app.progress}%`, backgroundColor: col.color }} />

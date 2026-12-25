@@ -100,14 +100,14 @@ export default function LoanMarketplace() {
           </Link>
         </section>
 
-        <section aria-labelledby="calculator-title" className="rounded-[22px] bg-[#0a1640] p-5 text-[#fffaf3] sm:p-7">
+        <section aria-labelledby="calculator-title" className="rounded-[22px] bg-[#0a1640] p-5 text-white sm:p-7">
           <p className="up-label mb-2 text-[#d3ddff]">Repayment calculator</p>
           <h2 id="calculator-title" className="up-section-title">Estimate your monthly payment</h2>
           <div className="my-6 space-y-5">
             {calculatorFields.map(({ id, label, min, max, step, value, setValue, display }) => (
               <div key={id}>
                 <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-sm">
-                  <label htmlFor={id} className="text-[#dce5fc]">{label}</label>
+                  <label htmlFor={id} className="text-[#e4edff]">{label}</label>
                   <output htmlFor={id} className="font-mono text-xs">{display}</output>
                 </div>
                 <input id={id} type="range" min={min} max={max} step={step} value={value}
@@ -116,12 +116,12 @@ export default function LoanMarketplace() {
             ))}
           </div>
           <div className="border-t border-white/25 pt-4">
-            <p className="up-label text-[#dce5fc]">Estimated monthly payment</p>
+            <p className="up-label text-[#e4edff]">Estimated monthly payment</p>
             <p className="mt-2 font-display text-5xl leading-none" aria-live="polite">₹{Math.round(emi).toLocaleString('en-IN')}</p>
             <dl className="mt-4 grid gap-2 text-sm">
               {[['Principal', amount], ['Estimated interest', totalInterest], ['Estimated total', totalPayment]].map(([label, value]) => (
                 <div key={label} className="flex flex-wrap justify-between gap-x-3 gap-y-1">
-                  <dt className="text-[#dce5fc]">{label}</dt><dd className="font-mono text-xs">₹{Math.round(Number(value)).toLocaleString('en-IN')}</dd>
+                  <dt className="text-[#e4edff]">{label}</dt><dd className="font-mono text-xs">₹{Math.round(Number(value)).toLocaleString('en-IN')}</dd>
                 </div>
               ))}
             </dl>

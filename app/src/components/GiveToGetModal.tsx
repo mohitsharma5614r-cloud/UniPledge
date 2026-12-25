@@ -61,7 +61,7 @@ export function GiveToGetModal() {
           <div className="p-6 pb-0">
             <button 
               onClick={() => !uploading && setShowUnlockModal(false)}
-              className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center transition-colors hover:bg-gray-100 dark:hover:bg-gray-800"
+              aria-label="Close" className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-gray-100 dark:hover:bg-gray-800"
             >
               <X className="w-5 h-5 text-gray-500" />
             </button>
@@ -69,10 +69,10 @@ export function GiveToGetModal() {
               <ShieldAlert className="w-6 h-6 text-blue-500" />
             </div>
             <h2 className="text-2xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>
-              Unlock Consultant Secrets
+              Unlock application tips
             </h2>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              We are building the world's most powerful open-source database for international students. To unlock the hidden tips for this university, you must contribute your own successful SOP or Offer Letter to the network.
+              Share a successful SOP or offer letter to unlock the tips other students have contributed.
             </p>
           </div>
 
@@ -102,7 +102,7 @@ export function GiveToGetModal() {
                           Verifying Document...
                         </>
                       ) : (
-                        'Upload & Unlock'
+                        'Upload and unlock'
                       )}
                     </button>
                   </div>
@@ -112,7 +112,7 @@ export function GiveToGetModal() {
                     <p className="text-sm font-medium mb-1" style={{ color: 'var(--text-primary)' }}>Drag & drop your document</p>
                     <p className="text-xs text-gray-500 mb-4 text-center">Support for PDF, DOCX (Max 10MB)<br/>Personal info is automatically redacted by AI.</p>
                     <label className="cursor-pointer py-2 px-4 rounded-lg text-sm font-medium border transition-colors hover:bg-gray-50 dark:hover:bg-gray-800" style={{ borderColor: 'var(--border)', color: 'var(--text-primary)' }}>
-                      Browse Files
+                      Browse files
                       <input type="file" className="hidden" accept=".pdf,.doc,.docx" onChange={(e) => e.target.files && setFile(e.target.files[0])} />
                     </label>
                   </>
@@ -123,8 +123,8 @@ export function GiveToGetModal() {
                 <div className="w-20 h-20 rounded-full bg-green-500/10 flex items-center justify-center mb-4">
                   <CheckCircle2 className="w-10 h-10 text-green-500" />
                 </div>
-                <h3 className="text-xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>Access Granted!</h3>
-                <p className="text-sm text-center" style={{ color: 'var(--text-secondary)' }}>Your document is verified. All consultant secrets are now unlocked globally.</p>
+                <h3 className="text-xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>Tips unlocked</h3>
+                <p className="text-sm text-center" style={{ color: 'var(--text-secondary)' }}>Thanks for sharing. You can now see every tip.</p>
               </motion.div>
             )}
           </div>

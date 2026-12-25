@@ -307,7 +307,7 @@ export function createFlight(el: FlightElements) {
       const at = ring(loop), next = ring(loop + 0.05);
       const circling = pose(at, [next[0] - at[0], next[1] - at[1], next[2] - at[2]], [(at[0] - gx) * 0.5, 1.6, at[2] * 0.5], narrow ? 0.15 : 0.2);
       const takeoff = pose(
-        narrow ? [half * 0.42 + climb * 0.6, 1.02 + bob * 0.6 + climb * 3, 1.4] : [half * 0.55 + climb * 1.4, -0.9 + bob * 0.6 + climb * 3.6, 1.4],
+        narrow ? [half * 0.42 + climb * 0.6, 0.5 + bob * 0.6 + climb * 3, 1.4] : [half * 0.55 + climb * 1.4, -0.9 + bob * 0.6 + climb * 3.6, 1.4],
         [0.86, 0.4 + climb * 0.5, 0.42], [-0.35 + drift.x * 0.12 + Math.sin(time * 0.7) * 0.04, 0.8, 0.62], narrow ? half * 0.2 : Math.min(0.94, half * 0.168),
       );
       takeoff.p.x += drift.x * 0.28 * (1 - climb);

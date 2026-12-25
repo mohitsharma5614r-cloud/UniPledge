@@ -93,7 +93,7 @@ export default function AIProfileEvaluator() {
               {step === 2 && (
                 <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
                   <h2 className="text-lg font-bold mb-4 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
-                    <MapPin className="w-5 h-5 text-red-500" /> Target Country?
+                    <MapPin className="w-5 h-5 text-red-500" /> Which country?
                   </h2>
                   <div className="grid grid-cols-2 gap-3">
                     {['USA', 'Italy', 'Germany', 'UK', 'Canada', 'Australia'].map((c) => (

@@ -30,8 +30,8 @@ const fundingRoutes: FundingRoute[] = [
     subtitle: 'Free Tuition + Free Meals + Cash Stipend',
     targetAudience: 'Best for: Students from farming, poor, or low-middle class backgrounds.',
     icon: <Landmark className="w-6 h-6" />,
-    color: '#10b981',
-    bgColor: 'rgba(16, 185, 129, 0.1)',
+    color: '#147852',
+    bgColor: 'rgba(20, 120, 82, 0.1)',
     details: {
       overview: 'Italian regional governments provide massive scholarships based PURELY on your family\'s financial situation. Your academic marks (CGPA) do not matter for these funds. If your family income is low, you get the money.',
       keyHacks: [
@@ -53,8 +53,8 @@ const fundingRoutes: FundingRoute[] = [
     subtitle: 'Graduate Assistantships (TA/RA)',
     targetAudience: 'Best for: Academically strong students who cannot afford USA fees.',
     icon: <BookOpen className="w-6 h-6" />,
-    color: '#3b82f6',
-    bgColor: 'rgba(59, 130, 246, 0.1)',
+    color: '#1550f0',
+    bgColor: 'rgba(21, 80, 240, 0.1)',
     details: {
       overview: 'The USA is incredibly expensive, but it offers the best funding system in the world if you are smart. Graduate Assistantships (Teaching or Research) act as a job. In exchange for 20 hours of work per week, the university waives your entire tuition and pays you a salary to live.',
       keyHacks: [
@@ -76,8 +76,8 @@ const fundingRoutes: FundingRoute[] = [
     subtitle: 'No-Collateral International Loans',
     targetAudience: 'Best for: Middle-class students without property to pledge.',
     icon: <BadgePercent className="w-6 h-6" />,
-    color: '#f59e0b',
-    bgColor: 'rgba(245, 158, 11, 0.1)',
+    color: '#9a4d00',
+    bgColor: 'rgba(255, 150, 60, 0.1)',
     details: {
       overview: 'Traditional banks demand property (collateral) or a rich co-signer to give an education loan. International lenders like Prodigy Finance or MPOWER Financing do not. They lend money based purely on your future earning potential after graduation.',
       keyHacks: [
@@ -99,8 +99,8 @@ const fundingRoutes: FundingRoute[] = [
     subtitle: 'Zero Tuition, but High Upfront Proof',
     targetAudience: 'Best for: Students wanting free education but who can secure an initial loan.',
     icon: <Building2 className="w-6 h-6" />,
-    color: '#8b5cf6',
-    bgColor: 'rgba(139, 92, 246, 0.1)',
+    color: '#0b3cc4',
+    bgColor: 'rgba(21, 80, 240, 0.1)',
     details: {
       overview: 'Public universities in Germany charge €0 tuition. However, the German government requires you to deposit €11,904 into a "Blocked Account" before giving you a visa. This proves you can survive for 1 year.',
       keyHacks: [
@@ -122,8 +122,8 @@ const fundingRoutes: FundingRoute[] = [
     subtitle: 'Working Odd-Jobs On-Campus',
     targetAudience: 'Best for: Everyone needing to cover daily living expenses.',
     icon: <Briefcase className="w-6 h-6" />,
-    color: '#ec4899',
-    bgColor: 'rgba(236, 72, 153, 0.1)',
+    color: '#b42432',
+    bgColor: 'rgba(180, 36, 50, 0.1)',
     details: {
       overview: 'If you have zero scholarships and took a loan, you must minimize your living costs. Almost all student visas (F-1, Tier 4, Schengen) allow you to work 20 hours per week part-time.',
       keyHacks: [
@@ -160,22 +160,21 @@ export default function FundingGuide() {
               key={route.id}
               onClick={() => setActiveRoute(route.id)}
               aria-pressed={activeRoute === route.id}
-              className="flex items-start gap-4 p-4 rounded-xl text-left transition-all border"
+              className="flex items-start gap-4 p-4 rounded-2xl text-left transition-colors border"
               style={{
-                backgroundColor: activeRoute === route.id ? route.bgColor : 'var(--surface)',
-                borderColor: activeRoute === route.id ? route.color : 'var(--border)',
-                transform: activeRoute === route.id ? 'scale(1.02)' : 'scale(1)'
+                backgroundColor: activeRoute === route.id ? 'var(--up-blue-soft)' : 'var(--surface)',
+                borderColor: activeRoute === route.id ? 'var(--up-blue)' : 'var(--border)',
               }}
             >
               <div 
                 className="p-3 rounded-lg mt-1"
-                style={{ backgroundColor: activeRoute === route.id ? route.color : 'var(--surface-secondary)', color: activeRoute === route.id ? '#fff' : 'var(--text-secondary)' }}
+                style={{ backgroundColor: activeRoute === route.id ? 'var(--up-blue)' : 'var(--surface-secondary)', color: activeRoute === route.id ? '#fff' : 'var(--up-blue)' }}
               >
                 {route.icon}
               </div>
               <div>
-                <h3 className="font-bold text-lg mb-1" style={{ color: 'var(--text-primary)' }}>{route.title}</h3>
-                <p className="text-sm font-medium" style={{ color: activeRoute === route.id ? route.color : 'var(--text-secondary)' }}>
+                <h3 className="up-title mb-0.5 !text-base" style={{ color: 'var(--text-primary)' }}>{route.title}</h3>
+                <p className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
                   {route.subtitle}
                 </p>
               </div>
@@ -185,7 +184,7 @@ export default function FundingGuide() {
           <div className="mt-6 p-5 rounded-xl border border-dashed" style={{ backgroundColor: 'var(--surface-secondary)', borderColor: 'var(--border)' }}>
             <div className="flex items-center gap-2 mb-2">
               <AlertCircle className="w-5 h-5 text-amber-500" />
-              <h4 className="font-bold" style={{ color: 'var(--text-primary)' }}>Consultant's Warning</h4>
+              <h4 className="font-bold" style={{ color: 'var(--text-primary)' }}>Before you pay anyone</h4>
             </div>
             <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
               Never pay an agent to find you a scholarship. All applications for regional funds, university waivers, and international loans are completely free and done online.
@@ -214,20 +213,20 @@ export default function FundingGuide() {
                   {route.title}
                 </h2>
 
-                <div className="prose prose-lg max-w-none mb-8">
+                <div className="mb-7 max-w-[68ch] leading-relaxed">
                   <p style={{ color: 'var(--text-secondary)' }}>{route.details.overview}</p>
                 </div>
 
                 <div className="grid gap-6">
                   {/* Key Hacks */}
                   <div className="p-5 rounded-xl" style={{ backgroundColor: 'var(--surface-secondary)' }}>
-                    <h4 className="flex items-center gap-2 font-bold text-lg mb-4" style={{ color: 'var(--text-primary)' }}>
+                    <h4 className="flex items-center gap-2 up-title mb-3" style={{ color: 'var(--text-primary)' }}>
                       <CheckCircle2 className="w-5 h-5" style={{ color: route.color }} />
-                      The Secret Hacks
+                      What to know
                     </h4>
                     <ul className="space-y-3">
                       {route.details.keyHacks.map((hack, idx) => (
-                        <li key={idx} className="flex items-start gap-3 text-sm lg:text-base" style={{ color: 'var(--text-secondary)' }}>
+                        <li key={idx} className="flex items-start gap-3 text-[15px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                           <ChevronRight className="w-5 h-5 shrink-0 mt-0.5" style={{ color: route.color }} />
                           <span>{hack}</span>
                         </li>
@@ -236,14 +235,14 @@ export default function FundingGuide() {
                   </div>
 
                   {/* Warnings */}
-                  <div className="p-5 rounded-xl" style={{ backgroundColor: 'rgba(239, 68, 68, 0.05)', borderLeft: '4px solid #ef4444' }}>
-                    <h4 className="flex items-center gap-2 font-bold text-lg mb-4 text-red-600 dark:text-red-400">
+                  <div className="p-5 rounded-xl" style={{ backgroundColor: '#fff1f2' }}>
+                    <h4 className="flex items-center gap-2 up-title mb-3 text-red-600 dark:text-red-400">
                       <AlertCircle className="w-5 h-5" />
-                      Brutal Reality Check
+                      Watch out for
                     </h4>
                     <ul className="space-y-3">
                       {route.details.warnings.map((warning, idx) => (
-                        <li key={idx} className="flex items-start gap-3 text-sm lg:text-base text-red-800 dark:text-red-200">
+                        <li key={idx} className="flex items-start gap-3 text-[15px] leading-relaxed text-red-800 dark:text-red-200">
                           <span className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0 mt-2" />
                           <span>{warning}</span>
                         </li>
@@ -254,8 +253,8 @@ export default function FundingGuide() {
                   {/* Footer Meta */}
                   <div className="grid sm:grid-cols-2 gap-4 mt-4">
                     <div className="p-4 rounded-lg border" style={{ borderColor: 'var(--border)' }}>
-                      <span className="text-xs font-bold uppercase tracking-wider mb-1 block" style={{ color: 'var(--text-secondary)' }}>
-                        Top Providers/Universities
+                      <span className="text-xs font-bold mb-1 block" style={{ color: 'var(--text-secondary)' }}>
+                        Where to look
                       </span>
                       <div className="flex flex-wrap gap-2 mt-2">
                         {route.details.institutions.map((inst, idx) => (
@@ -267,8 +266,8 @@ export default function FundingGuide() {
                     </div>
                     
                     <div className="p-4 rounded-lg border" style={{ borderColor: 'var(--border)' }}>
-                      <span className="text-xs font-bold uppercase tracking-wider mb-1 block" style={{ color: 'var(--text-secondary)' }}>
-                        Critical Timeline
+                      <span className="text-xs font-bold mb-1 block" style={{ color: 'var(--text-secondary)' }}>
+                        When to start
                       </span>
                       <p className="text-sm font-medium mt-2" style={{ color: 'var(--text-primary)' }}>
                         {route.details.timeline}
@@ -278,13 +277,13 @@ export default function FundingGuide() {
 
                   {/* Loan Marketplace CTA */}
                   {route.id === 'loans' && (
-                    <div className="mt-8 p-6 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div className="mt-4 flex rounded-2xl bg-[var(--up-ink)] p-6 text-white flex-col sm:flex-row items-center justify-between gap-6">
                       <div>
-                        <h3 className="text-xl font-bold font-display mb-1">Interactive Loan Marketplace</h3>
-                        <p className="text-white/80 text-sm">Compare Prodigy, MPOWER, and Indian banks. Calculate your EMI instantly.</p>
+                        <h3 className="text-xl font-bold font-display mb-1">Compare education loans</h3>
+                        <p className="text-sm text-[#d5e1ff]">See lenders and work out your monthly payment.</p>
                       </div>
-                      <Link to="/loans" className="whitespace-nowrap px-6 py-3 rounded-xl bg-white text-orange-600 font-bold hover:scale-105 transition-transform flex items-center gap-2 shadow-xl">
-                        Open Marketplace <ExternalLink className="w-4 h-4" />
+                      <Link to="/loans" className="up-button up-light whitespace-nowrap">
+                        Compare loans <ExternalLink className="w-4 h-4" />
                       </Link>
                     </div>
                   )}

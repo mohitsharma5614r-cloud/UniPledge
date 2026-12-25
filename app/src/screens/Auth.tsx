@@ -79,7 +79,7 @@ export default function Auth() {
 
         <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
           <p className="up-label mb-3 text-[var(--up-blue)]">Your UniPledge workspace</p>
-          <h1 className="up-display !text-[clamp(42px,5vw,67px)]">{copy.title}</h1>
+          <h1 className="up-display">{copy.title}</h1>
           <p className="mb-6 mt-3 text-sm text-[var(--up-graphite)]">{copy.description}</p>
 
           {visibleNotice && (

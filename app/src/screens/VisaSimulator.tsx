@@ -89,7 +89,7 @@ export default function VisaSimulator() {
           <div className="absolute top-0 right-0 p-4">
             <div className="flex items-center gap-2 text-xs font-bold text-red-500 bg-red-50 dark:bg-red-950/30 px-3 py-1.5 rounded-full border border-red-100 dark:border-red-900/50">
               <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-              Recording Session
+              Practice session
             </div>
           </div>
           
@@ -97,14 +97,14 @@ export default function VisaSimulator() {
             <Globe className="w-10 h-10 text-blue-600 dark:text-blue-400" />
           </div>
           
-          <h2 className="text-sm font-bold uppercase tracking-widest mb-3" style={{ color: 'var(--text-tertiary)' }}>Visa Officer Asks:</h2>
-          <p className="text-2xl md:text-3xl font-display font-semibold mb-6" style={{ color: 'var(--text-primary)' }}>
+          <h2 className="text-sm font-bold mb-3" style={{ color: 'var(--text-tertiary)' }}>The visa officer asks</h2>
+          <p className="text-xl md:text-2xl font-display font-semibold mb-6" style={{ color: 'var(--text-primary)' }}>
             "{currentQ.question}"
           </p>
           
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-400 border border-amber-100 dark:border-amber-900/50">
-            <AlertCircle className="w-4 h-4" />
-            Officer Intent: {currentQ.intent}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-400 border border-amber-100 dark:border-amber-900/50">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            What they want to know: {currentQ.intent}
           </div>
         </div>
 
@@ -116,11 +116,11 @@ export default function VisaSimulator() {
               className="flex flex-col items-center justify-center p-8">
               <button 
                 onClick={handleStartRecording}
-                className="w-24 h-24 rounded-full bg-[var(--up-blue)] hover:bg-[#0b3cc4] transition-transform hover:scale-105 flex flex-col items-center justify-center gap-2 text-white shadow-[0_0_30px_rgba(79,70,229,0.3)] mb-4"
+                className="w-24 h-24 rounded-full bg-[var(--up-blue)] hover:bg-[#0b3cc4] transition-transform hover:scale-105 flex flex-col items-center justify-center gap-2 text-white shadow-[0_0_30px_rgba(21,80,240,0.3)] mb-4"
               >
                 <Mic className="w-8 h-8" />
               </button>
-              <p className="font-bold text-lg" style={{ color: 'var(--text-primary)' }}>Tap to Answer</p>
+              <p className="font-bold text-lg" style={{ color: 'var(--text-primary)' }}>Tap to answer</p>
               <p className="text-sm" style={{ color: 'var(--text-tertiary)' }}>Speak clearly. Keep it under 30 seconds.</p>
             </motion.div>
           )}
@@ -170,18 +170,18 @@ export default function VisaSimulator() {
                     <AlertTriangle className="w-6 h-6 text-red-600 dark:text-red-500" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-red-600 dark:text-red-400 mb-1">Warning: Immigrant Intent Detected</h3>
+                    <h3 className="text-lg font-bold text-red-600 dark:text-red-400 mb-1">This answer suggests you plan to stay</h3>
                     <p className="text-sm" style={{ color: 'var(--text-primary)' }}>
-                      You said: <span className="italic text-red-600 dark:text-red-400">"...and then I plan to work there to pay off the loan."</span>
+                      You said: <span className="text-red-600 dark:text-red-400">"...and then I plan to work there to pay off the loan."</span>
                     </p>
                     <p className="text-sm mt-2 font-medium" style={{ color: 'var(--text-secondary)' }}>
-                      This is an instant rejection. Never mention working or staying in the US.
+                      Officers often refuse visas for this. Focus on your studies and your plans to return home.
                     </p>
                   </div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800">
-                  <p className="text-xs uppercase font-bold text-emerald-800 dark:text-emerald-500 mb-2">How to answer instead:</p>
+                  <p className="text-xs font-bold text-emerald-800 dark:text-emerald-500 mb-2">Try this instead</p>
                   <p className="text-sm text-emerald-900 dark:text-emerald-300">
                     "I chose this university because Professor X's lab aligns perfectly with my research in AI. After completing my degree, I plan to return to India and join TCS as a Lead Machine Learning Engineer."
                   </p>
@@ -189,10 +189,10 @@ export default function VisaSimulator() {
               </div>
 
               <div className="flex gap-3">
-                <button onClick={() => setStage('idle')} className="flex-1 py-4 rounded-xl font-bold border transition-colors hover:bg-[var(--surface-secondary)] flex items-center justify-center gap-2" style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}>
+                <button onClick={() => setStage('idle')} className="up-button up-button-outline flex-1">
                   <RefreshCw className="w-4 h-4" /> Try Again
                 </button>
-                <button onClick={handleNext} className="flex-1 py-4 rounded-xl font-bold transition-transform hover:scale-[1.02] flex items-center justify-center gap-2" style={{ backgroundColor: 'var(--cta)', color: 'var(--text-primary)' }}>
+                <button onClick={handleNext} className="up-button up-button-blue flex-1">
                   {currentQIndex < questions.length - 1 ? 'Next Question' : 'Finish Session'} <ChevronRight className="w-5 h-5" />
                 </button>
               </div>

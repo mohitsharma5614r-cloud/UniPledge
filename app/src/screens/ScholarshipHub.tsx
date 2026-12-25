@@ -80,11 +80,11 @@ export default function ScholarshipHub() {
         <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div className="up-panel p-5">
             <p className="up-label text-[var(--up-graphite)]">Funding listings</p>
-            <p className="mt-2 font-display text-5xl leading-none">{scholarships.length}</p>
+            <p className="mt-2 font-display text-4xl leading-none">{scholarships.length}</p>
           </div>
           <div className="up-panel p-5">
             <p className="up-label text-[var(--up-graphite)]">Countries covered</p>
-            <p className="mt-2 font-display text-5xl leading-none">{countries.length - 1}</p>
+            <p className="mt-2 font-display text-4xl leading-none">{countries.length - 1}</p>
           </div>
           <div className="up-panel col-span-2 flex flex-wrap items-center justify-between gap-x-3 !border-[#bcccf2] !bg-[#e4edff] px-5 py-2 sm:col-span-1 sm:block sm:py-5">
             <p className="up-label text-[var(--up-blue)]">Applying in Italy?</p>
@@ -151,7 +151,7 @@ export default function ScholarshipHub() {
                             {s.country === 'Italy' ? 'IT' : s.country === 'Germany' ? 'DE' : s.country === 'Canada' ? 'CA' : s.country.substring(0, 2).toUpperCase()}
                           </div>
                           <div>
-                            <h3 className="font-display text-[27px] leading-none" style={{ color: 'var(--text-primary)' }}>{s.name}</h3>
+                            <h3 className="up-title up-title-lg" style={{ color: 'var(--text-primary)' }}>{s.name}</h3>
                             <p className="text-sm mt-0.5" style={{ color: 'var(--text-secondary)' }}>{s.description}</p>
                             <div className="flex flex-wrap items-center gap-3 mt-3 text-xs font-semibold">
                               <span className="flex items-center gap-1" style={{ color: 'var(--text-tertiary)' }}><Calendar className="w-3.5 h-3.5" /> Deadline: {s.deadline}</span>
@@ -182,7 +182,7 @@ export default function ScholarshipHub() {
                                 <div className="absolute top-0 right-0 p-2 opacity-10">
                                   <AlertTriangle className="w-16 h-16" />
                                 </div>
-                                <h4 className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 mb-2 text-amber-800 dark:text-amber-500">
+                                <h4 className="text-xs font-bold flex items-center gap-1.5 mb-2 text-amber-800 dark:text-amber-500">
                                   <AlertTriangle className="w-4 h-4" /> Application advice
                                 </h4>
                                 <div className="relative">
@@ -197,8 +197,8 @@ export default function ScholarshipHub() {
                                       className="absolute inset-0 z-20 flex items-center justify-center cursor-pointer"
                                       onClick={() => setShowUnlockModal(true)}
                                     >
-                                      <div className="bg-black/90 text-white text-xs font-bold px-4 py-2 rounded-full flex items-center gap-2 shadow-lg transform transition-transform hover:scale-105">
-                                        <Lock className="w-3.5 h-3.5" /> Unlock Secret
+                                      <div className="bg-[var(--up-ink)] text-white text-xs font-bold px-4 py-2 rounded-full flex items-center gap-2 shadow-lg transform transition-transform hover:scale-105">
+                                        <Lock className="w-3.5 h-3.5" /> Unlock this tip
                                       </div>
                                     </div>
                                   )}
@@ -230,7 +230,7 @@ export default function ScholarshipHub() {
 
                               <div>
                                 <h4 className="text-sm font-bold flex items-center gap-2 mb-3" style={{ color: 'var(--text-primary)' }}>
-                                  <Banknote className="w-4 h-4 text-emerald-500" /> Granular Financial Breakdown
+                                  <Banknote className="w-4 h-4 text-emerald-500" /> Costs and funding
                                 </h4>
                                 <div className="space-y-2">
                                   {s.financialBreakdown.map((fin, i) => (
@@ -238,7 +238,7 @@ export default function ScholarshipHub() {
                                       <span className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>{fin.label}</span>
                                       <div className="flex items-center gap-3">
                                         <span className="font-display font-bold" style={{ color: 'var(--text-primary)' }}>{fin.amount}</span>
-                                        <span className="text-[10px] uppercase font-bold px-2 py-1 rounded-md w-24 text-center" style={{
+                                        <span className="text-xs font-bold px-2 py-1 rounded-md w-24 text-center" style={{
                                           backgroundColor: fin.type === 'upfront' ? 'rgba(59,130,246,0.1)' : fin.type === 'waiver' ? 'rgba(16,185,129,0.1)' : 'rgba(139,92,246,0.1)',
                                           color: fin.type === 'upfront' ? 'var(--info)' : fin.type === 'waiver' ? 'var(--success)' : '#8b5cf6'
                                         }}>
@@ -260,7 +260,7 @@ export default function ScholarshipHub() {
                                   {s.timeline.map((event, idx) => (
                                     <div key={idx} className="relative pl-5">
                                       <div className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--primary-color)' }}></div>
-                                      <p className="text-xs font-bold uppercase tracking-wider mb-0.5" style={{ color: 'var(--primary-color)' }}>{event.date}</p>
+                                      <p className="text-xs font-bold mb-0.5" style={{ color: 'var(--primary-color)' }}>{event.date}</p>
                                       <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{event.event}</p>
                                     </div>
                                   ))}
@@ -280,7 +280,7 @@ export default function ScholarshipHub() {
                                       <div>
                                         <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{step.title}</p>
                                         <p className="text-xs mt-0.5 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{step.description}</p>
-                                        {step.link && <a href={step.link} target="_blank" rel="noreferrer" className="text-[10px] font-bold text-orange-600 hover:underline mt-1 inline-block">Go to Official Portal \u2192</a>}
+                                        {step.link && <a href={step.link} target="_blank" rel="noreferrer" className="text-xs font-bold text-orange-600 hover:underline mt-1 inline-block">Go to Official Portal \u2192</a>}
                                       </div>
                                     </div>
                                   ))}
@@ -311,11 +311,11 @@ export default function ScholarshipHub() {
                                           <div>
                                             <p className={`font-semibold text-sm ${isDone ? 'line-through text-zinc-500' : ''}`} style={{ color: isDone ? 'var(--text-tertiary)' : 'var(--text-primary)' }}>
                                               {doc.name}
-                                              {doc.isMandatory && !isDone && <span className="ml-2 text-[9px] uppercase font-bold text-red-500 bg-red-50 px-1.5 py-0.5 rounded">Required</span>}
+                                              {doc.isMandatory && !isDone && <span className="ml-2 text-xs font-bold text-red-500 bg-red-50 px-1.5 py-0.5 rounded">Required</span>}
                                             </p>
                                             <div className="mt-2 p-2 rounded bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800">
-                                              <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                                                <span className="font-bold text-zinc-900 dark:text-zinc-300">Strict Format: </span>
+                                              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                                                <span className="font-bold text-zinc-900 dark:text-zinc-300">Format: </span>
                                                 {doc.consultantTip}
                                               </p>
                                             </div>

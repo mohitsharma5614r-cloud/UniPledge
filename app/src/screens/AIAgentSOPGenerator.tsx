@@ -228,7 +228,7 @@ export default function AIAgentSOPGenerator() {
                 <div className="up-icon-tile mx-auto mb-5 !w-14">
                   <FileCheck className="w-6 h-6" strokeWidth={1.5} />
                 </div>
-                <h2 className="mb-4 font-display text-4xl md:text-5xl">Unlock your study plan</h2>
+                <h2 className="up-section-title mb-3 !text-[clamp(24px,2.4vw,32px)]">Unlock your study plan</h2>
                 <p className="mx-auto mb-8 max-w-xl text-sm leading-relaxed text-[var(--up-graphite)]">
                   Generate a plan based on your academic background and destination.
                 </p>
@@ -273,7 +273,7 @@ export default function AIAgentSOPGenerator() {
                   2. Target
                 </button>
                 <button onClick={() => setStep(3)} className={`block w-full rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-colors ${step === 3 ? 'bg-[var(--up-blue-soft)] text-[var(--up-blue)]' : 'text-[var(--up-graphite)] hover:bg-[var(--surface)]'}`}>
-                  3. Capital
+                  3. Budget
                 </button>
               </div>
 
@@ -281,10 +281,10 @@ export default function AIAgentSOPGenerator() {
               <div className="min-w-0 flex-1 p-5 sm:p-8 lg:p-12">
                 {step === 1 && (
                   <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-8">
-                    <h3 className="up-section-title border-b border-[var(--up-rule)] pb-4">Academic & Professional Profile</h3>
+                    <h3 className="up-section-title border-b border-[var(--up-rule)] pb-4">Your profile</h3>
 
                     <div>
-                      <label htmlFor="consultant-background" className="up-form-label">Comprehensive Background</label>
+                      <label htmlFor="consultant-background" className="up-form-label">Your background</label>
                       <textarea id="consultant-background"
                         placeholder="e.g. 8.5 CGPA in Comp Sci, 2 internships, led a robotics team..." value={backgroundInfo} onChange={(e) => setBackgroundInfo(e.target.value)}
                         className="up-input min-h-32 resize-y"
@@ -292,7 +292,7 @@ export default function AIAgentSOPGenerator() {
                     </div>
 
                     <div>
-                      <label htmlFor="consultant-documents" className="up-form-label">Missing Documentation</label>
+                      <label htmlFor="consultant-documents" className="up-form-label">Documents you still need</label>
                       <input id="consultant-documents"
                         type="text" placeholder="e.g. SOP, Motivation Letter, Transcripts" value={missingDocs} onChange={(e) => setMissingDocs(e.target.value)}
                         className="up-input"
@@ -301,7 +301,7 @@ export default function AIAgentSOPGenerator() {
 
                     <div className="pt-4 flex justify-end">
                       <button onClick={() => setStep(2)} className="up-button up-button-blue">
-                        Proceed <ChevronRight className="w-4 h-4" />
+                        Next <ChevronRight className="w-4 h-4" />
                       </button>
                     </div>
                   </motion.div>
@@ -309,36 +309,36 @@ export default function AIAgentSOPGenerator() {
 
                 {step === 2 && (
                   <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-8">
-                    <h3 className="up-section-title border-b border-[var(--up-rule)] pb-4">Target Institution</h3>
+                    <h3 className="up-section-title border-b border-[var(--up-rule)] pb-4">Where you want to study</h3>
                     
                     <div>
-                      <label htmlFor="consultant-university" className="up-form-label">Primary University</label>
+                      <label htmlFor="consultant-university" className="up-form-label">University</label>
                       <select id="consultant-university"
                         value={selectedUniId} onChange={(e) => { setSelectedUniId(e.target.value); setSelectedCourseId(''); }}
                         className="up-input"
                       >
-                        <option value="">Select an Institution...</option>
+                        <option value="">Select a university</option>
                         {universities.map(u => <option key={u.id} value={u.id}>{u.name} ({u.country})</option>)}
                       </select>
                     </div>
 
                     <div>
-                      <label htmlFor="consultant-program" className="up-form-label">Academic Program</label>
+                      <label htmlFor="consultant-program" className="up-form-label">Program</label>
                       <select id="consultant-program"
                         value={selectedCourseId} onChange={(e) => setSelectedCourseId(e.target.value)} disabled={!selectedUniId}
                         className="up-input disabled:opacity-50"
                       >
-                        <option value="">Select a Program...</option>
+                        <option value="">Select a program</option>
                         {availableCourses.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                       </select>
                     </div>
 
                     <div className="flex flex-wrap justify-between gap-3 pt-4">
                       <button onClick={() => setStep(1)} className="up-button up-button-outline">
-                        Previous
+                        Back
                       </button>
                       <button onClick={() => setStep(3)} className="up-button up-button-blue">
-                        Proceed <ChevronRight className="w-4 h-4" />
+                        Next <ChevronRight className="w-4 h-4" />
                       </button>
                     </div>
                   </motion.div>
@@ -346,10 +346,10 @@ export default function AIAgentSOPGenerator() {
 
                 {step === 3 && (
                   <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-8">
-                    <h3 className="up-section-title border-b border-[var(--up-rule)] pb-4">Financial Framework</h3>
+                    <h3 className="up-section-title border-b border-[var(--up-rule)] pb-4">Your budget</h3>
                     
                     <div>
-                      <label htmlFor="consultant-budget" className="up-form-label">Available Capital / Constraints</label>
+                      <label htmlFor="consultant-budget" className="up-form-label">How much can you spend?</label>
                       <input id="consultant-budget"
                         type="text" placeholder="e.g. $30,000 USD maximum, or require full funding..." value={budget} onChange={(e) => setBudget(e.target.value)}
                         className="up-input"
@@ -358,7 +358,7 @@ export default function AIAgentSOPGenerator() {
 
                     <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--up-rule)] pt-6">
                       <button onClick={() => setStep(2)} className="up-button up-button-outline">
-                        Previous
+                        Back
                       </button>
                       
                       <button 
@@ -380,16 +380,13 @@ export default function AIAgentSOPGenerator() {
             <motion.div key="processing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               className="py-32 text-center flex flex-col items-center justify-center">
               
-              <div className="relative w-24 h-24 mb-10">
-                <div className="absolute inset-0 border border-zinc-200 dark:border-zinc-800 rounded-none transform rotate-45" />
-                <div className="absolute inset-0 border border-transparent border-t-amber-500 dark:border-t-amber-600 rounded-none animate-spin" />
-                <div className="absolute inset-0 flex items-center justify-center bg-white dark:bg-black rounded-none">
-                  <ShieldCheck className="w-8 h-8 text-amber-500" strokeWidth={1} />
-                </div>
+              <div className="relative mb-8 grid h-20 w-20 place-items-center">
+                <div className="absolute inset-0 animate-spin rounded-full border-[3px] border-[var(--up-blue-soft)] border-t-[var(--up-blue)]" />
+                <ShieldCheck className="h-8 w-8 text-[var(--up-blue)]" strokeWidth={1.5} />
               </div>
-              
-              <h2 className="text-xl font-serif font-bold mb-4 tracking-widest uppercase text-slate-900 dark:text-white">{processingMsg}</h2>
-              <p className="text-xs max-w-sm mx-auto font-serif italic text-zinc-500">Cross-referencing institutional data constraints...</p>
+
+              <h2 className="text-xl font-bold mb-4 text-slate-900 dark:text-white">{processingMsg}</h2>
+              <p className="text-xs max-w-sm mx-auto text-zinc-500">This can take a minute.</p>
             </motion.div>
           )}
 
@@ -400,37 +397,36 @@ export default function AIAgentSOPGenerator() {
               
               <div className="flex flex-wrap items-center justify-between gap-4 border-b bg-[var(--up-paper)] p-5 sm:p-8">
                 <div>
-                  <h3 className="font-serif font-bold text-xl flex items-center gap-3 tracking-wide text-slate-900 dark:text-white">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600" /> Executive Dossier Ready
+                  <h3 className="font-bold text-xl flex items-center gap-3 text-slate-900 dark:text-white">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600" /> Your study plan is ready
                   </h3>
-                  <p className="text-[10px] font-serif italic tracking-[0.1em] text-zinc-500 uppercase mt-2">Commission completed for {selectedUni?.name}</p>
+                  <p className="text-xs text-zinc-500 mt-2">Prepared for {selectedUni?.name}</p>
                 </div>
-                <button onClick={() => setStage('input')} className="px-6 py-2.5 border border-zinc-200 dark:border-zinc-800 text-[10px] font-bold uppercase tracking-widest hover:bg-white dark:hover:bg-zinc-800 transition-colors text-slate-900 dark:text-white">
-                  New Advisory
+                <button onClick={() => setStage('input')} className="up-button up-button-outline">
+                  Start a new plan
                 </button>
               </div>
 
               <div className="flex flex-col md:flex-row min-h-[700px]">
                 <div className="flex flex-col w-full md:w-64 border-r border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black p-6 gap-2">
                   <button onClick={() => setActiveTab('roadmap')} className={`flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium text-left transition-all ${activeTab === 'roadmap' ? 'border-l-[3px] border-[var(--up-blue)] bg-[var(--up-blue-soft)] text-[var(--up-blue)]' : 'border-l-[3px] border-transparent text-zinc-500 hover:text-slate-900 dark:hover:text-white'}`}>
-                    <Compass className="w-4 h-4" /> Strategic Plan
+                    <Compass className="w-4 h-4" /> Roadmap
                   </button>
                   <button onClick={() => setActiveTab('sop')} className={`flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium text-left transition-all ${activeTab === 'sop' ? 'border-l-[3px] border-[var(--up-blue)] bg-[var(--up-blue-soft)] text-[var(--up-blue)]' : 'border-l-[3px] border-transparent text-zinc-500 hover:text-slate-900 dark:hover:text-white'}`}>
                     <FileText className="w-4 h-4" /> Documents
                   </button>
                   <button onClick={() => setActiveTab('finance')} className={`flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium text-left transition-all ${activeTab === 'finance' ? 'border-l-[3px] border-[var(--up-blue)] bg-[var(--up-blue-soft)] text-[var(--up-blue)]' : 'border-l-[3px] border-transparent text-zinc-500 hover:text-slate-900 dark:hover:text-white'}`}>
-                    <DollarSign className="w-4 h-4" /> Capital & Grants
+                    <DollarSign className="w-4 h-4" /> Costs and funding
                   </button>
                   <button onClick={() => setActiveTab('visa')} className={`flex items-center gap-4 px-4 py-3 rounded-xl text-sm font-medium text-left transition-all ${activeTab === 'visa' ? 'border-l-[3px] border-[var(--up-blue)] bg-[var(--up-blue-soft)] text-[var(--up-blue)]' : 'border-l-[3px] border-transparent text-zinc-500 hover:text-slate-900 dark:hover:text-white'}`}>
-                    <Plane className="w-4 h-4" /> Immigration
+                    <Plane className="w-4 h-4" /> Visa
                   </button>
                 </div>
 
                 <div className="flex-1 p-8 md:p-12 overflow-y-auto bg-white dark:bg-zinc-950" style={{ maxHeight: '800px' }}>
                   {activeTab === 'roadmap' && (
-                    <div className="prose prose-slate dark:prose-invert max-w-none font-serif text-zinc-800 dark:text-zinc-200 leading-relaxed">
-                      <h2 className="font-serif tracking-tight text-3xl">Strategic Execution Plan</h2>
-                      <div className="w-12 h-px bg-amber-500 my-6"></div>
+                    <div className="prose prose-slate dark:prose-invert max-w-none text-zinc-800 dark:text-zinc-200 leading-relaxed">
+                      <h2 className="tracking-tight !mt-0 text-2xl">Your roadmap</h2>
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>
                         {typeof report.roadmap === 'string' ? report.roadmap : JSON.stringify(report.roadmap, null, 2)}
                       </ReactMarkdown>
@@ -440,14 +436,13 @@ export default function AIAgentSOPGenerator() {
                   {activeTab === 'sop' && (
                     <div className="prose prose-slate dark:prose-invert max-w-none">
                       <div className="flex items-center justify-between mb-8 border-b border-zinc-200 dark:border-zinc-800 pb-4">
-                        <h2 className="!my-0 font-serif text-2xl">Drafted Executive Documents</h2>
-                        <button onClick={() => navigator.clipboard.writeText(typeof report.sop === 'string' ? report.sop : JSON.stringify(report.sop))} className="flex items-center gap-2 px-4 py-2 border border-zinc-200 dark:border-zinc-700 text-[10px] uppercase tracking-widest font-bold hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
-                          <Copy className="w-3 h-3" /> Copy Text
+                        <h2 className="!my-0 text-2xl">Statement of purpose</h2>
+                        <button onClick={() => navigator.clipboard.writeText(typeof report.sop === 'string' ? report.sop : JSON.stringify(report.sop))} className="up-button up-button-outline">
+                          <Copy className="w-3 h-3" /> Copy text
                         </button>
                       </div>
                       <div className="relative rounded-2xl border bg-[var(--up-paper)] p-5 md:p-9">
-                        <div className="absolute top-0 right-0 px-3 py-1 bg-zinc-200 dark:bg-zinc-800 text-[9px] uppercase tracking-widest font-bold text-zinc-500">Confidential Draft</div>
-                        <div className="prose prose-slate dark:prose-invert max-w-none font-serif text-[15px] leading-loose text-zinc-900 dark:text-zinc-100">
+                        <div className="prose prose-slate dark:prose-invert max-w-none text-[15px] leading-loose text-zinc-900 dark:text-zinc-100">
                           <ReactMarkdown remarkPlugins={[remarkGfm]}>
                             {typeof report.sop === 'string' ? report.sop : JSON.stringify(report.sop, null, 2)}
                           </ReactMarkdown>
@@ -457,15 +452,13 @@ export default function AIAgentSOPGenerator() {
                   )}
 
                   {activeTab === 'finance' && (
-                    <div className="prose prose-slate dark:prose-invert max-w-none font-serif text-zinc-800 dark:text-zinc-200 leading-relaxed">
-                      <h2 className="font-serif tracking-tight text-3xl">Capital Acquisition Directives</h2>
-                      <div className="w-12 h-px bg-amber-500 my-6"></div>
+                    <div className="prose prose-slate dark:prose-invert max-w-none text-zinc-800 dark:text-zinc-200 leading-relaxed">
+                      <h2 className="tracking-tight !mt-0 text-2xl">Scholarships</h2>
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>
                         {typeof report.scholarships === 'string' ? report.scholarships : JSON.stringify(report.scholarships, null, 2)}
                       </ReactMarkdown>
                       <hr className="my-12 border-zinc-200 dark:border-zinc-800" />
-                      <h2 className="font-serif tracking-tight text-3xl">Fiscal Requirements</h2>
-                      <div className="w-12 h-px bg-amber-500 my-6"></div>
+                      <h2 className="tracking-tight !mt-0 text-2xl">Costs</h2>
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>
                         {typeof report.costs === 'string' ? report.costs : JSON.stringify(report.costs, null, 2)}
                       </ReactMarkdown>
@@ -473,9 +466,8 @@ export default function AIAgentSOPGenerator() {
                   )}
 
                   {activeTab === 'visa' && (
-                    <div className="prose prose-slate dark:prose-invert max-w-none font-serif text-zinc-800 dark:text-zinc-200 leading-relaxed">
-                      <h2 className="font-serif tracking-tight text-3xl">Immigration Protocol</h2>
-                      <div className="w-12 h-px bg-amber-500 my-6"></div>
+                    <div className="prose prose-slate dark:prose-invert max-w-none text-zinc-800 dark:text-zinc-200 leading-relaxed">
+                      <h2 className="tracking-tight !mt-0 text-2xl">Visa steps</h2>
                       <ReactMarkdown remarkPlugins={[remarkGfm]}>
                         {typeof report.visa === 'string' ? report.visa : JSON.stringify(report.visa, null, 2)}
                       </ReactMarkdown>
