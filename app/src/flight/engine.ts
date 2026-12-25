@@ -3,6 +3,7 @@ import { Clouds, createPuffTexture, seeded, type CloudSpec } from './clouds';
 import { Globe } from './globe';
 import { PaperPlane } from './plane';
 import { places } from './places';
+import { Trail } from './trail';
 
 export interface FlightElements {
   root: HTMLElement;
@@ -14,6 +15,8 @@ export interface FlightElements {
   labels: HTMLElement[];
   onLeg(index: number): void;
   onReady(): void;
+  /** Smoothed scroll speed, 0 to 1. */
+  onSpeed(speed: number): void;
 }
 
 // Colours are authored in display space throughout; must run before any Color is parsed.
@@ -31,8 +34,14 @@ const SKIES = {
   hero: sky('#0b45dc', '#3a83ff', '#d3e8ff'),
   orbit: sky('#030b36', '#0a2aa0', '#2f6dfa'),
   route: sky('#4c93ff', '#93c4ff', '#edf6ff'),
+  golden: sky('#5b97f8', '#ffd3aa', '#fff0dc'),
   dusk: sky('#3f7df0', '#a9c8fb', '#ffd2b3'),
 };
+
+// The route runs from morning over the Gulf to golden hour in America.
+const CLOUD_DAY = [new THREE.Color('#ffffff'), new THREE.Color('#8db5f7')];
+const CLOUD_GOLD = [new THREE.Color('#fffaf2'), new THREE.Color('#efb394')];
+const HAZE = [new THREE.Color('#c5dfff'), new THREE.Color('#ffdfc2')];
 
 interface Pose { p: THREE.Vector3; q: THREE.Quaternion; s: number }
 const basis = new THREE.Matrix4();
@@ -99,6 +108,17 @@ export function createFlight(el: FlightElements) {
 
   const globe = new Globe(load('/images/land-mask.webp'));
   const plane = new PaperPlane();
+  const trail = new Trail();
+
+  // --- Wind, only visible at speed.
+  const windGeometry = new THREE.BufferGeometry();
+  windGeometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(Array.from({ length: 46 }, () => {
+    const a = random() * Math.PI * 2, r = 1.6 + random() * 3.4, z = -3 - random() * 16;
+    return [Math.cos(a) * r, Math.sin(a) * r, z, Math.cos(a) * r, Math.sin(a) * r, z - 1.6 - random() * 2];
+  }).flat()), 3));
+  const windMaterial = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, depthWrite: false });
+  const wind = new THREE.LineSegments(windGeometry, windMaterial);
+  wind.frustumCulled = false;
 
   // --- Campuses as large curved prints.
   const printGeometry = new THREE.PlaneGeometry(1, 1, 24, 1);
@@ -146,7 +166,8 @@ export function createFlight(el: FlightElements) {
 
   heroClouds.mesh.renderOrder = 3; routeClouds.mesh.renderOrder = 3; duskClouds.mesh.renderOrder = 1; plane.object.children[0].renderOrder = 2;
   stars.renderOrder = -20;
-  scene.add(stars, heroClouds.mesh, routeClouds.mesh, duskClouds.mesh, globe.object, plane.object, ...prints);
+  trail.mesh.renderOrder = 2; wind.renderOrder = 4;
+  scene.add(trail.mesh, wind, stars, heroClouds.mesh, routeClouds.mesh, duskClouds.mesh, globe.object, plane.object, ...prints);
 
   // --- Layout, read once per resize rather than per frame.
   let width = 1, height = 1, half = 3, narrow = false, ratio = 1;
@@ -200,7 +221,8 @@ export function createFlight(el: FlightElements) {
   const blend = (a: Pose, b: Pose, t: number): Pose => ({ p: a.p.clone().lerp(b.p, t), q: a.q.clone().slerp(b.q, t), s: mix(a.s, b.s, t) });
 
   let y = window.scrollY, last = performance.now(), leg = 0, frame = 0, ready = false, stopped = false;
-  let slow = 0, sampled = 0;
+  let slow = 0, sampled = 0, velocity = 0, act = '', started = 0, nudge = 0, rollLag = 0;
+  const tail = new THREE.Vector3(), rolled = new THREE.Quaternion(), forward = new THREE.Vector3(0, 0, 1);
   const point = new THREE.Vector3(), normal = new THREE.Vector3();
 
   function hideLabels() { el.labels.forEach((label) => { label.style.visibility = 'hidden'; }); }
@@ -223,7 +245,14 @@ export function createFlight(el: FlightElements) {
     const routeEnd = bounds.route[0] + bounds.route[1];
     if (ready && scroll > routeEnd && scroll + height < bounds.arrival[0]) { y = scroll; return; }
 
-    y = Math.abs(scroll - y) > height * 3 ? scroll : y + (scroll - y) * (1 - Math.exp(-dt * 9));
+    const before = y, skipped = Math.abs(scroll - y) > height * 3;
+    y = skipped ? scroll : y + (scroll - y) * (1 - Math.exp(-dt * 9));
+    const measured = skipped || !dt ? 0 : (y - before) / height / dt;
+    velocity += (Math.max(-2.5, Math.min(2.5, measured)) - velocity) * (1 - Math.exp(-dt * 5));
+    const speed = Math.min(1, Math.abs(velocity) / 1.6);
+    el.onSpeed(speed);
+    const lean = pointer.x - drift.x;
+    rollLag += (lean * 0.5 - rollLag) * (1 - Math.exp(-dt * 4));
     drift.x += (pointer.x - drift.x) * (1 - Math.exp(-dt * 3));
     drift.y += (pointer.y - drift.y) * (1 - Math.exp(-dt * 3));
 
@@ -249,9 +278,13 @@ export function createFlight(el: FlightElements) {
 
     camera.position.set(drift.x * 0.22, -drift.y * 0.14, 10);
     camera.rotation.set(0, 0, 0);
+    camera.fov = 35 + (onRoute ? speed * 9 : 0); // Rush of speed between campuses.
+    camera.updateProjectionMatrix();
+    wind.visible = onRoute && speed > 0.15;
     const bob = Math.sin(time * 1.1) * 0.07;
 
     if (early) {
+      el.root.style.setProperty('--sun', '0');
       paint(SKIES.hero, SKIES.orbit, smooth(0.2, 0.95, climb), Math.sin(clamp01(through) * Math.PI));
 
       heroClouds.mesh.position.set(0, -climb * 2.2, climb * 13);
@@ -277,6 +310,16 @@ export function createFlight(el: FlightElements) {
         narrow ? [half * 0.42 + climb * 0.6, 1.02 + bob * 0.6 + climb * 3, 1.4] : [half * 0.55 + climb * 1.4, -0.9 + bob * 0.6 + climb * 3.6, 1.4],
         [0.86, 0.4 + climb * 0.5, 0.42], [-0.35 + drift.x * 0.12 + Math.sin(time * 0.7) * 0.04, 0.8, 0.62], narrow ? half * 0.2 : Math.min(0.94, half * 0.168),
       );
+      takeoff.p.x += drift.x * 0.28 * (1 - climb);
+      takeoff.p.y -= drift.y * 0.2 * (1 - climb);
+      // First seconds: the plane swoops in from behind the headline.
+      started ||= now;
+      const arrive = 1 - (1 - clamp01((now - started - 250) / 2300)) ** 3;
+      if (arrive < 1) {
+        takeoff.p.x -= (1 - arrive) * half * 2.6;
+        takeoff.p.y += (1 - arrive) * -1.6 + Math.sin(arrive * Math.PI) * 0.75;
+        takeoff.p.z -= (1 - arrive) * 7;
+      }
       place(blend(takeoff, circling, smooth(0.42, 1, climb)));
       plane.object.position.y += orbit > 0 ? dive * -4 : 0;
       plane.setFold(1);
@@ -302,7 +345,11 @@ export function createFlight(el: FlightElements) {
       const step = Math.min(places.length - 2, Math.floor(raw));
       const f = raw - step;
       const position = step + mix(f, f * f * (3 - 2 * f), 0.75); // Linger at each campus.
-      paint(SKIES.route, SKIES.route, 0, Math.sin(clamp01(through) * Math.PI));
+      const day = smooth(0.25, 1, travel);
+      paint(SKIES.route, SKIES.golden, day, Math.sin(clamp01(through) * Math.PI));
+      el.root.style.setProperty('--sun', day.toFixed(3));
+      routeClouds.uniforms.uLit.value.lerpColors(CLOUD_DAY[0], CLOUD_GOLD[0], day);
+      routeClouds.uniforms.uShade.value.lerpColors(CLOUD_DAY[1], CLOUD_GOLD[1], day);
 
       const z = -position * LEG + (1 - smooth(0.5, 1, through)) * 9;
       const sway = Math.sin(position * Math.PI) * 0.35;
@@ -323,6 +370,7 @@ export function createFlight(el: FlightElements) {
         const side = i % 2 ? -1 : 1;
         const scale = 0.7; // Focus distance (7) relative to the 10-unit reference plane.
         mesh.visible = true;
+        uniforms.uHaze.value.lerpColors(HAZE[0], HAZE[1], day);
         if (narrow) {
           const w = half * scale * 1.72;
           uniforms.uSize.value.set(w, Math.min(w * 0.95, 1.95));
@@ -333,7 +381,7 @@ export function createFlight(el: FlightElements) {
           const w = Math.min(half * scale * 1.06, 4.4);
           uniforms.uSize.value.set(w, w * 0.68);
           mesh.position.set(side * (half * scale * 0.46 * (1 - 1.3 * smooth(0.05, 1, away)) + Math.max(0, -away) * 1.6), 0.08, 10 - i * LEG - FOCUS);
-          mesh.rotation.set(0, side * -0.3, side * 0.012);
+          mesh.rotation.set(drift.y * 0.04, side * -0.3 + drift.x * 0.07, side * 0.012);
           uniforms.uBend.value = 0.045;
         }
       });
@@ -342,24 +390,40 @@ export function createFlight(el: FlightElements) {
       const w = position * Math.PI, wide = narrow ? 0.42 : 1.25;
       const px = -Math.cos(w) * wide * (narrow ? 1 : 0.55);
       const heading = Math.sin(w) * wide * 0.9;
-      place(pose([px + sway, narrow ? -0.31 + bob * 0.3 : -1.02 + bob * 0.8 + Math.abs(Math.sin(w)) * 0.35, z + 10 - 5], [heading * 0.8, 0.12, -1], [heading * 0.75, 1, 0.15], narrow ? 0.17 : 0.3));
+      wind.position.set(camera.position.x, camera.position.y, z + 10);
+      windMaterial.opacity = smooth(0.15, 1, speed) * 0.5;
+      place(pose([px + sway + drift.x * (narrow ? 0 : 0.34), (narrow ? -0.31 + bob * 0.3 : -1.02 + bob * 0.8 + Math.abs(Math.sin(w)) * 0.35) - drift.y * 0.16, z + 10 - 5 - speed * 0.7], [heading * 0.8, 0.12, -1], [heading * 0.75, 1, 0.15], narrow ? 0.17 : 0.3));
       plane.setFold(1);
       plane.setShade(new THREE.Color('#8fb2f2'));
     } else {
       hideLabels();
       const t = within(bounds.arrival), reveal = enter(bounds.arrival);
       paint(SKIES.dusk, SKIES.dusk, 0, 0);
+      el.root.style.setProperty('--sun', '1');
       duskClouds.mesh.position.set(0, mix(-0.9, 0, reveal) - t * 0.15, t * 1.2);
       const glide = smooth(0, 0.42, t * 0.75 + reveal * 0.12);
       const open = smooth(0.3, 0.82, t);
       const tall = narrow ? 0.62 : Math.min(1.42, half * 0.27);
       const rest: [number, number, number] = narrow ? [0, 0.98, 1] : [half * 0.44, 0.12, 1];
       const arriving = pose([mix(-half * 1.5, rest[0], glide), mix(2.9, rest[1], glide) + bob, mix(-7, 1, glide)], [1, mix(-0.32, 0.25, glide), 0.5], [-0.3, 1, 0.65], tall * 0.85);
-      const letter = pose([rest[0], rest[1] + bob * 0.5, rest[2]], [-0.05 - drift.x * 0.05, 1, -0.05 - drift.y * 0.06], [0.16 * drift.x - 0.12, 0, 1], tall);
+      const letter = pose([rest[0], rest[1] + bob * 0.5, rest[2]], [-0.05 - drift.x * 0.05 + Math.sin(nudge * 14) * nudge * 0.06, 1, -0.05 - drift.y * 0.06], [0.2 * drift.x - 0.12, 0, 1], tall);
       place(blend(arriving, letter, smooth(0.28, 0.72, t)));
       plane.setFold(1 - open);
       plane.setShade(new THREE.Color('#d9b4b4').lerp(new THREE.Color('#b9c9f0'), 0.4));
     }
+
+    nudge = Math.max(0, nudge - dt * 1.4);
+    const flying = !landing || within(bounds.arrival) < 0.3;
+    if (flying) {
+      // Bank into the pointer and flutter with airspeed.
+      plane.object.quaternion.multiply(rolled.setFromAxisAngle(forward, rollLag * 0.9 + Math.sin(time * 13) * speed * 0.05));
+      plane.object.rotateX(-Math.max(-0.16, Math.min(0.16, velocity * 0.09)));
+    }
+    const stage = landing ? 'landing' : onRoute ? 'route' : 'early';
+    if (stage !== act) { act = stage; trail.clear(); }
+    plane.object.updateMatrixWorld(true);
+    if (flying) trail.update(tail.set(0, -0.12, -1.3).applyMatrix4(plane.object.matrixWorld), camera.position, time, plane.object.scale.x * 0.075);
+    else { trail.mesh.visible = false; trail.clear(); }
 
     renderer.render(scene, camera);
     if (!ready) { ready = true; el.onReady(); }
@@ -372,15 +436,16 @@ export function createFlight(el: FlightElements) {
   document.addEventListener('visibilitychange', onVisibility);
   frame = requestAnimationFrame(render);
 
-  return () => {
+  return { setName(name: string) { plane.setName(name); nudge = name ? 1 : 0; }, destroy() {
     stopped = true;
     cancelAnimationFrame(frame);
     observer.disconnect();
     window.removeEventListener('pointermove', onPointer);
     document.removeEventListener('visibilitychange', onVisibility);
-    [heroClouds, routeClouds, duskClouds, globe, plane].forEach((item) => item.dispose());
+    [heroClouds, routeClouds, duskClouds, globe, plane, trail].forEach((item) => item.dispose());
+    windGeometry.dispose(); windMaterial.dispose();
     prints.forEach((mesh) => { mesh.userData.uniforms.uMap.value?.dispose(); (mesh.material as THREE.Material).dispose(); });
     printGeometry.dispose(); puff.dispose(); starGeometry.dispose(); starMaterial.dispose();
     renderer.dispose();
-  };
+  } };
 }

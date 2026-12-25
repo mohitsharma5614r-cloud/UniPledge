@@ -15,7 +15,7 @@ const TRIANGLES = ['A', 'B', 'C', 'A', 'C', 'D', 'A', 'D', 'F', 'A', 'F', 'E'];
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (v: number) => { const t = clamp01(v); return t * t * (3 - 2 * t); };
 
-function drawLetter(texture: THREE.CanvasTexture, canvas: HTMLCanvasElement) {
+function drawLetter(texture: THREE.CanvasTexture, canvas: HTMLCanvasElement, name: string) {
   const c = canvas.getContext('2d')!;
   const face = (weight: number, size: number) => { c.font = `${weight} ${size}px "Mona Sans", sans-serif`; };
   c.fillStyle = '#ffffff';
@@ -29,7 +29,9 @@ function drawLetter(texture: THREE.CanvasTexture, canvas: HTMLCanvasElement) {
   face(700, 46); c.fillText('UniPledge', 194, 166);
   face(750, 104); c.fillText('You got', 92, 392); c.fillText('your offer.', 92, 500);
   face(450, 36); c.fillStyle = '#42507d';
-  c.fillText('Dear student,', 92, 612);
+  const greeting = `Dear ${name || 'student'},`;
+  if (name) { c.fillStyle = '#1550f0'; face(700, 60); face(700, Math.min(60, (60 * 840) / c.measureText(greeting).width)); }
+  c.fillText(greeting, 92, 616);
   c.fillStyle = '#ccd6ee';
   [840, 800, 824, 610, 0, 832, 790, 470].forEach((w, i) => { if (w) c.fillRect(92, 672 + i * 50, w, 13); });
   c.strokeStyle = '#0a1640'; c.lineWidth = 7; c.lineCap = 'round';
@@ -59,15 +61,18 @@ export class PaperPlane {
   private readonly positions = new Float32Array(TRIANGLES.length * 2 * 3);
   private readonly texture: THREE.CanvasTexture;
   private readonly material: THREE.ShaderMaterial;
+  private readonly canvas: HTMLCanvasElement;
+  private name = '';
   private fold = -1;
 
   constructor() {
     const canvas = document.createElement('canvas');
     canvas.width = 1024; canvas.height = 1448;
+    this.canvas = canvas;
     this.texture = new THREE.CanvasTexture(canvas);
     this.texture.anisotropy = 8;
-    drawLetter(this.texture, canvas);
-    void document.fonts.load('700 40px "Mona Sans"').then(() => drawLetter(this.texture, canvas)).catch(() => undefined);
+    drawLetter(this.texture, canvas, '');
+    void document.fonts.load('700 40px "Mona Sans"').then(() => drawLetter(this.texture, canvas, this.name)).catch(() => undefined);
 
     const uv = new Float32Array(TRIANGLES.length * 2 * 2);
     TRIANGLES.forEach((name, i) => {
@@ -105,6 +110,8 @@ export class PaperPlane {
     this.object.add(mesh);
     this.setFold(1);
   }
+
+  setName(name: string) { this.name = name; drawLetter(this.texture, this.canvas, name); }
 
   setShade(color: THREE.Color) { this.material.uniforms.uShade.value.copy(color); }
 

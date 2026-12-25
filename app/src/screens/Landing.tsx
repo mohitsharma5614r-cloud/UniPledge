@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, ChevronDown, MapPin, Plus, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, MapPin, Plus, Search, Volume2, VolumeX } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import DeckArt from '@/flight/DeckArt';
 import { places } from '@/flight/places';
+import type { FlightSound } from '@/flight/sound';
 import './landing.css';
 
 const cities: Record<string, string> = {
@@ -44,6 +45,9 @@ export default function Landing() {
   // Without WebGL, or with reduced motion, the page is a normal document with photos.
   const [still, setStill] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [ready, setReady] = useState(false);
+  const [soundOn, setSoundOn] = useState(false);
+  const sound = useRef<FlightSound | null>(null);
+  const flight = useRef<{ setName(name: string): void; destroy(): void } | null>(null);
 
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -57,15 +61,15 @@ export default function Landing() {
   useEffect(() => {
     if (still) return;
     let cancelled = false;
-    let stopFlight: (() => void) | undefined;
     let stopScroll: (() => void) | undefined;
 
     import('@/flight/engine').then(({ createFlight }) => {
       if (cancelled) return;
-      stopFlight = createFlight({
+      flight.current = createFlight({
         root: root.current!, canvas: canvas.current!, hero: hero.current!, globe: globe.current!, route: route.current!, arrival: arrival.current!,
         labels: labels.current.filter((label) => label !== null),
-        onLeg: (index) => { setLeg(index); if (index >= 0) setReached(index); },
+        onLeg: (index) => { setLeg(index); if (index >= 0) { setReached(index); sound.current?.setLeg(index); } },
+        onSpeed: (speed) => sound.current?.setSpeed(speed),
         onReady: () => setReady(true),
       });
     }).catch(() => { if (!cancelled) setStill(true); });
@@ -95,10 +99,28 @@ export default function Landing() {
       cancelled = true;
       cancelAnimationFrame(pending);
       window.removeEventListener('scroll', onScroll);
-      stopFlight?.();
+      flight.current?.destroy();
+      flight.current = null;
       stopScroll?.();
     };
   }, [still]);
+
+  useEffect(() => {
+    const hush = () => sound.current?.setOn(!document.hidden && soundOn);
+    document.addEventListener('visibilitychange', hush);
+    return () => document.removeEventListener('visibilitychange', hush);
+  }, [soundOn]);
+  useEffect(() => () => { sound.current?.dispose(); sound.current = null; }, []);
+
+  async function toggleSound() {
+    const next = !soundOn;
+    setSoundOn(next);
+    if (next && !sound.current) {
+      const module = await import('@/flight/sound');
+      sound.current ??= new module.FlightSound();
+    }
+    sound.current?.setOn(next);
+  }
 
   function searchUniversities(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -117,6 +139,12 @@ export default function Landing() {
       <div className="fl-sky" aria-hidden="true" />
       <canvas className="fl-canvas" ref={canvas} aria-hidden="true" />
       <div className="fl-veil" aria-hidden="true" />
+
+      {!still && (
+        <button type="button" className="fl-sound" aria-pressed={soundOn} onClick={() => void toggleSound()}>
+          {soundOn ? <Volume2 size={19} aria-hidden="true" /> : <VolumeX size={19} aria-hidden="true" />} Sound
+        </button>
+      )}
 
       <section className="fl-hero" ref={hero} aria-labelledby="landing-title">
         <div className="fl-hero-title">
@@ -174,7 +202,7 @@ export default function Landing() {
             <article key={country} className={`fl-leg${i % 2 ? ' is-right' : ''}`} data-on={still || leg === i || undefined}>
               {still && <img src={image} alt="" loading="lazy" decoding="async" />}
               <div>
-                <h2>{label}</h2>
+                <h2><span>{label}</span></h2>
                 <p>{cities[country]}</p>
                 <Link to={explore(country)} className="up-button fl-dark" tabIndex={still || leg === i ? undefined : -1}>Explore {label} <ArrowUpRight size={18} aria-hidden="true" /></Link>
                 <small>Pictured: {campus}</small>
@@ -222,6 +250,12 @@ export default function Landing() {
           <div>
             <h2 id="landing-cta-title">Your letter is out there</h2>
             <p>Keep your applications and next steps in one place until it lands.</p>
+            {!still && (
+              <div className="fl-name">
+                <label htmlFor="letter-name">Put your name on it</label>
+                <input id="letter-name" type="text" autoComplete="given-name" maxLength={24} placeholder="Your first name" onChange={(event) => flight.current?.setName(event.target.value.trim())} />
+              </div>
+            )}
             <Link to={startPath} className="up-button fl-go">{user ? 'Open your dashboard' : 'Create your account'} <ArrowUpRight size={18} aria-hidden="true" /></Link>
           </div>
         </div>
