@@ -100,7 +100,7 @@ export default function LoanMarketplace() {
           </Link>
         </section>
 
-        <section aria-labelledby="calculator-title" className="rounded-[22px] bg-[#14213e] p-5 text-[#fffaf3] sm:p-7">
+        <section aria-labelledby="calculator-title" className="rounded-[22px] bg-[#0a1640] p-5 text-[#fffaf3] sm:p-7">
           <p className="up-label mb-2 text-[#d3ddff]">Repayment calculator</p>
           <h2 id="calculator-title" className="up-section-title">Estimate your monthly payment</h2>
           <div className="my-6 space-y-5">

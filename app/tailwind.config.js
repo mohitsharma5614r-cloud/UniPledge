@@ -4,6 +4,11 @@ module.exports = {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Mona Sans', 'system-ui', 'sans-serif'],
+        serif: ['Mona Sans', 'system-ui', 'sans-serif'],
+        mono: ['Mona Sans', 'system-ui', 'sans-serif'],
+      },
       colors: {
         border: "var(--border)",
         input: "hsl(var(--input))",

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, Compass } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { FirebaseError } from 'firebase/app';
 import {
@@ -71,16 +71,9 @@ export default function Auth() {
   return (
     <div className="up-shell up-interior">
       <div className="up-panel mx-auto grid max-w-5xl overflow-hidden md:grid-cols-[0.86fr_1fr]">
-        <aside className="relative hidden min-h-[550px] flex-col justify-end overflow-hidden bg-[#14213e] p-9 text-white md:flex lg:p-12">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-20 grid aspect-square w-[34rem] place-items-center rounded-full border border-[#829bd5]/35 bg-[#1d315d]">
-            <div className="grid aspect-square w-[75%] place-items-center rounded-full border border-[#829bd5]/35">
-              <div className="grid aspect-square w-[64%] place-items-center rounded-full border border-[#829bd5]/35">
-                <Compass size={94} strokeWidth={0.65} className="rotate-12 text-[#aebfec]" />
-              </div>
-            </div>
-          </div>
+        <aside className="relative hidden min-h-[550px] flex-col justify-start overflow-hidden bg-[#1550f0] bg-[url('/images/sky.webp')] bg-cover bg-[position:72%_100%] p-9 text-white md:flex lg:p-12">
           <div className="relative">
-            <p className="font-display text-5xl leading-[0.95] lg:text-6xl">The world is<br /><em className="text-[#d3ddff]">your campus.</em></p>
+            <p className="font-display text-5xl leading-[0.95] lg:text-6xl">The world is<br />your campus</p>
           </div>
         </aside>
 

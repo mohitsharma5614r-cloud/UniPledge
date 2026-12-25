@@ -86,7 +86,7 @@ export default function ScholarshipHub() {
             <p className="up-label text-[var(--up-graphite)]">Countries covered</p>
             <p className="mt-2 font-display text-5xl leading-none">{countries.length - 1}</p>
           </div>
-          <div className="up-panel col-span-2 flex flex-wrap items-center justify-between gap-x-3 !border-[#bcccf2] !bg-[#e8edfa] px-5 py-2 sm:col-span-1 sm:block sm:py-5">
+          <div className="up-panel col-span-2 flex flex-wrap items-center justify-between gap-x-3 !border-[#bcccf2] !bg-[#e4edff] px-5 py-2 sm:col-span-1 sm:block sm:py-5">
             <p className="up-label text-[var(--up-blue)]">Applying in Italy?</p>
             <Link to="/mentors" className="up-text-link">Get help with ISEE <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
@@ -147,7 +147,7 @@ export default function ScholarshipHub() {
                     <div className="p-5">
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex items-start gap-4">
-                          <div className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-lg flex-shrink-0" style={{ backgroundColor: '#e8edfa', color: 'var(--primary-color)' }}>
+                          <div className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-lg flex-shrink-0" style={{ backgroundColor: '#e4edff', color: 'var(--primary-color)' }}>
                             {s.country === 'Italy' ? 'IT' : s.country === 'Germany' ? 'DE' : s.country === 'Canada' ? 'CA' : s.country.substring(0, 2).toUpperCase()}
                           </div>
                           <div>

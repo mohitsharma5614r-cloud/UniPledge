@@ -97,7 +97,7 @@ export default function ProfileSetup() {
 
   if (isAnalyzing) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#14213e] p-4">
+      <div className="flex min-h-screen items-center justify-center bg-[#0a1640] p-4">
         <div className="relative w-full max-w-2xl overflow-hidden rounded-[22px] border border-white/20 bg-[#1d315d] p-6 font-mono sm:p-8">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500/0 via-amber-500 to-amber-500/0 opacity-50 animate-pulse"></div>
           <div className="flex items-center gap-3 mb-8 pb-4 border-b border-zinc-800">

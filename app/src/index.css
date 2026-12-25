@@ -6,38 +6,38 @@
 
 @layer base {
   :root {
-    --background: 24 22% 95%;
-    --foreground: 0 0% 14%;
-    --card: 30 33% 98%;
-    --card-foreground: 0 0% 14%;
-    --popover: 30 33% 98%;
-    --popover-foreground: 0 0% 14%;
-    --primary: 223 66% 49%;
+    --background: 0 0% 100%;
+    --foreground: 227 73% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 227 73% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 227 73% 15%;
+    --primary: 224 88% 51%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 30 17% 92%;
-    --secondary-foreground: 0 0% 14%;
-    --muted: 30 17% 92%;
-    --muted-foreground: 24 5% 37%;
-    --accent: 223 66% 89%;
-    --accent-foreground: 223 64% 25%;
+    --secondary: 220 100% 96%;
+    --secondary-foreground: 227 73% 15%;
+    --muted: 220 100% 96%;
+    --muted-foreground: 226 31% 37%;
+    --accent: 219 100% 90%;
+    --accent-foreground: 227 73% 15%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     --border: var(--up-rule);
-    --input: 20 6% 80%;
-    --ring: 223 66% 49%;
+    --input: 221 63% 89%;
+    --ring: 224 88% 51%;
     --radius: 0.75rem;
 
     --canvas: var(--up-paper);
-    --canvas-dark: #173575;
-    --surface: #fcfaf8;
-    --surface-secondary: #eeebe6;
+    --canvas-dark: #0a1640;
+    --surface: #ffffff;
+    --surface-secondary: #eef4ff;
     --primary-color: var(--up-blue);
-    --primary-dark: #1c3e85;
+    --primary-dark: #0b3cc4;
     --cta: var(--up-periwinkle);
     --cta-hover: #bcccf2;
     --text-primary: var(--up-ink);
     --text-secondary: var(--up-graphite);
-    --text-tertiary: #6a6460;
+    --text-tertiary: #5b688f;
     --success: #147852;
     --warning: #975802;
     --danger: #b42432;
@@ -46,7 +46,7 @@
   }
 
   body {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--up-font);
     background-color: var(--canvas);
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
@@ -55,6 +55,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--up-display-font);
+    font-weight: 700;
+    letter-spacing: -0.03em;
   }
 
   * {
@@ -65,10 +67,12 @@
 @layer components {
   .font-display {
     font-family: var(--up-display-font);
+    font-weight: 700;
+    letter-spacing: -0.03em;
   }
 
   .font-body {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--up-font);
   }
 
   .font-mono {
@@ -93,7 +97,7 @@
   }
   .card-hover:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(107,70,193,0.15);
+    box-shadow: 0 12px 40px rgba(10,40,130,0.15);
   }
 
   .scrollbar-hide {
@@ -122,8 +126,8 @@
 }
 
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 8px 30px rgba(107,70,193,0.15); }
-  50% { box-shadow: 0 8px 40px rgba(107,70,193,0.3); }
+  0%, 100% { box-shadow: 0 8px 30px rgba(10,40,130,0.15); }
+  50% { box-shadow: 0 8px 40px rgba(10,40,130,0.3); }
 }
 
 .animate-shimmer {

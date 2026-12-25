@@ -90,7 +90,7 @@ export default function Settings() {
                       <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                         <AccountAvatar src={userProfile.avatar} name={displayName} className="h-20 w-20 border" />
                         <div className="flex flex-col gap-2">
-                          <label className="px-4 py-2 bg-[var(--up-blue)] text-white rounded-xl text-sm font-bold hover:bg-[#2046ae] transition-colors cursor-pointer text-center">
+                          <label className="px-4 py-2 bg-[var(--up-blue)] text-white rounded-xl text-sm font-bold hover:bg-[#0b3cc4] transition-colors cursor-pointer text-center">
                             Upload Custom Photo
                             <input 
                               type="file" 

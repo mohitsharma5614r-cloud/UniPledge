@@ -57,7 +57,7 @@ I am applying to your esteemed Master's program because of your pioneering resea
           {/* Intro Stage */}
           {stage === 'intro' && (
             <motion.div key="intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
-              className="relative overflow-hidden rounded-[22px] bg-[#14213e] p-6 text-center text-white sm:p-8">
+              className="relative overflow-hidden rounded-[22px] bg-[#0a1640] p-6 text-center text-white sm:p-8">
               <div className="absolute top-0 right-0 p-8 opacity-10">
                 <Mic className="w-48 h-48" />
               </div>
@@ -69,7 +69,7 @@ I am applying to your esteemed Master's program because of your pioneering resea
                 <p className="text-[#dce5fc] text-lg mb-8 max-w-lg mx-auto">
                   Hit record and speak for 2-3 minutes. Talk about your childhood, your biggest struggles, your projects, and your ultimate dream. Don't worry about grammar—our AI will structure it into a masterpiece.
                 </p>
-                <button onClick={() => setStage('recording')} className="bg-white text-[#14213e] up-button hover:scale-105 transition-transform flex items-center gap-2 mx-auto shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+                <button onClick={() => setStage('recording')} className="bg-white text-[#0a1640] up-button hover:scale-105 transition-transform flex items-center gap-2 mx-auto shadow-[0_0_40px_rgba(255,255,255,0.3)]">
                   <span className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
                   Start Recording
                 </button>

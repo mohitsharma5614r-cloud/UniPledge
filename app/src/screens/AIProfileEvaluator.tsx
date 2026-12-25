@@ -183,7 +183,7 @@ export default function AIProfileEvaluator() {
           {showResults && !isAnalyzing && (
             <motion.div key="results" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
               
-              <div className="rounded-[22px] bg-[#14213e] p-6 text-white">
+              <div className="rounded-[22px] bg-[#0a1640] p-6 text-white">
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0 backdrop-blur-sm">
                     <Target className="w-6 h-6 text-white" />

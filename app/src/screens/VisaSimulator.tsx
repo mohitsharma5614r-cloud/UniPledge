@@ -116,7 +116,7 @@ export default function VisaSimulator() {
               className="flex flex-col items-center justify-center p-8">
               <button 
                 onClick={handleStartRecording}
-                className="w-24 h-24 rounded-full bg-[var(--up-blue)] hover:bg-[#2046ae] transition-transform hover:scale-105 flex flex-col items-center justify-center gap-2 text-white shadow-[0_0_30px_rgba(79,70,229,0.3)] mb-4"
+                className="w-24 h-24 rounded-full bg-[var(--up-blue)] hover:bg-[#0b3cc4] transition-transform hover:scale-105 flex flex-col items-center justify-center gap-2 text-white shadow-[0_0_30px_rgba(79,70,229,0.3)] mb-4"
               >
                 <Mic className="w-8 h-8" />
               </button>

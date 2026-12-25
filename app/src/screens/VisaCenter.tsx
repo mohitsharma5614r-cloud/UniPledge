@@ -77,7 +77,7 @@ export default function VisaCenter() {
               <div className="space-y-4">
                 {currentGuide.steps.map((step, i) => (
                   <div key={i} className="flex gap-4 p-4 rounded-xl border relative overflow-hidden" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
-                    <div className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0" style={{ backgroundColor: '#e8edfa', color: 'var(--primary-color)' }}>
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0" style={{ backgroundColor: '#e4edff', color: 'var(--primary-color)' }}>
                       {step.step}
                     </div>
                     <div>

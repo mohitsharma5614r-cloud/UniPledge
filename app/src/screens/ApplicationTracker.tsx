@@ -7,7 +7,7 @@ import PageIntro from '@/components/PageIntro';
 
 const columns = [
   { key: 'research', label: 'Research', color: '#9CA3AF' },
-  { key: 'applied', label: 'Applied', color: '#2b59d1' },
+  { key: 'applied', label: 'Applied', color: '#1550f0' },
   { key: 'under-review', label: 'Under Review', color: '#F59E0B' },
   { key: 'accepted', label: 'Accepted', color: '#10B981' },
   { key: 'rejected', label: 'Rejected', color: '#EF4444' },

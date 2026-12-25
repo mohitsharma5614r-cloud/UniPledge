@@ -55,7 +55,7 @@ export default function Community() {
                 <div className="space-y-1">
                   {channels.map((ch) => (
                     <button key={ch.id} aria-pressed={activeChannel === ch.id} onClick={() => setActiveChannel(ch.id)}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 text-left transition-colors group border-l-2 ${activeChannel === ch.id ? 'border-[var(--up-blue)] bg-[#e8edfa]' : 'border-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900'}`}>
+                      className={`w-full flex items-center justify-between px-3 py-2.5 text-left transition-colors group border-l-2 ${activeChannel === ch.id ? 'border-[var(--up-blue)] bg-[#e4edff]' : 'border-transparent hover:bg-zinc-50 dark:hover:bg-zinc-900'}`}>
                       <div className="flex items-center gap-3">
                         <span className={`text-xs font-serif font-bold tracking-widest uppercase ${activeChannel === ch.id ? 'text-slate-900 dark:text-white' : 'text-zinc-500 group-hover:text-slate-700 dark:group-hover:text-zinc-300'}`}>
                           {ch.name}
@@ -70,11 +70,11 @@ export default function Community() {
               </div>
 
               {/* Premium Promo Box */}
-              <div className="relative overflow-hidden rounded-[22px] bg-[#14213e] p-6 text-white">
+              <div className="relative overflow-hidden rounded-[22px] bg-[#0a1640] p-6 text-white">
                 <div className="absolute -right-4 -bottom-4 opacity-5"><Award className="w-32 h-32 text-white dark:text-black" /></div>
                 <h3 className="relative z-10 mb-2 font-display text-3xl leading-none">Become a mentor</h3>
                 <p className="relative z-10 mb-4 text-sm leading-relaxed text-[#dce5fc]">Share your experience with students preparing to study abroad.</p>
-                <Link to="/mentors" className="up-button relative z-10 w-full bg-[#fffaf3] text-[#14213e] hover:bg-[#dce5fc]">
+                <Link to="/mentors" className="up-button relative z-10 w-full bg-[#fffaf3] text-[#0a1640] hover:bg-[#dce5fc]">
                   Visit student mentors
                 </Link>
               </div>
