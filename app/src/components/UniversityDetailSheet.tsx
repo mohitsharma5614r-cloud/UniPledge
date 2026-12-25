@@ -57,7 +57,7 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
             {/* Header Image */}
             <div className="relative h-64 w-full md:h-72">
               <CampusImage key={university.id} src={university.image} />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0a1640]/95 via-[#0a1640]/55 to-transparent" />
               <button 
                 aria-label="Close university details"
                 onClick={onClose}
@@ -77,15 +77,15 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                 </button>
               )}
 
-              <div className="absolute bottom-6 left-6 right-6 text-white z-10">
-                <div className="flex items-center gap-2 text-sm font-medium text-lime-400 mb-2">
+              <div className="absolute inset-x-0 bottom-6 z-10 mx-auto max-w-4xl px-6 text-white md:px-8">
+                <div className="flex items-center gap-2 text-sm font-medium text-white mb-2">
                   <MapPin className="w-4 h-4" />
                   {university.city}, {university.country}
                 </div>
-                <Drawer.Title className="font-display text-4xl md:text-6xl mb-2">
+                <Drawer.Title className="font-display text-3xl md:text-5xl mb-2">
                   {step === 3 && selectedCourse ? selectedCourse.name : university.name}
                 </Drawer.Title>
-                <div className="flex flex-wrap items-center gap-4 text-sm opacity-90 mt-3">
+                <div className="flex flex-wrap items-center gap-4 text-sm mt-3">
                   {step === 3 && selectedCourse ? (
                     <>
                       <span className="flex items-center gap-1"><GraduationCap className="w-4 h-4" /> {selectedCourse.duration}</span>
@@ -119,7 +119,7 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
               {/* STEP 1: Category Selection */}
               {step === 1 && (
                 <div className="space-y-6">
-                  <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed text-lg mb-6">
+                  <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed text-base mb-6">
                     {university.description}
                   </p>
                   <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-4">What do you want to study?</h3>
@@ -185,7 +185,7 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                               <div className="p-2 bg-lime-100 dark:bg-lime-900/30 text-lime-600 dark:text-lime-400 rounded-xl">
                                 <GraduationCap className="w-5 h-5" />
                               </div>
-                              Complete Application Guide
+                              How to apply
                             </div>
                           </Accordion.Trigger>
                         </Accordion.Header>
@@ -196,7 +196,7 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                               <div className="mb-6 p-4 bg-white dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800 space-y-3">
                                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
                                   <div>
-                                    <span className="text-xs text-zinc-500 uppercase font-semibold">Portal</span>
+                                    <span className="text-xs text-zinc-500 font-semibold">Portal</span>
                                     <p className="font-medium text-zinc-900 dark:text-white">
                                       {selectedCourse.detailedInfo.applicationInfo.portalUrl ? (
                                         <a href={selectedCourse.detailedInfo.applicationInfo.portalUrl} target="_blank" rel="noreferrer" className="text-lime-600 dark:text-lime-400 hover:underline inline-flex items-center gap-1">
@@ -208,12 +208,12 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                                     </p>
                                   </div>
                                   <div className="md:text-right">
-                                    <span className="text-xs text-zinc-500 uppercase font-semibold">App Fee</span>
+                                    <span className="text-xs text-zinc-500 font-semibold">App Fee</span>
                                     <p className="font-medium text-zinc-900 dark:text-white">{selectedCourse.detailedInfo.applicationInfo.applicationFee}</p>
                                   </div>
                                 </div>
                                 <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800">
-                                  <span className="text-xs text-zinc-500 uppercase font-semibold mb-1 block">Deadlines</span>
+                                  <span className="text-xs text-zinc-500 font-semibold mb-1 block">Deadlines</span>
                                   <div className="flex flex-wrap gap-2">
                                     {selectedCourse.detailedInfo.applicationInfo.deadlines.map((dl, i) => (
                                       <span key={i} className="inline-block px-2.5 py-1 bg-zinc-100 dark:bg-zinc-800 rounded-md text-sm">
@@ -284,7 +284,7 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                               <div className="p-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-xl">
                                 <FileText className="w-5 h-5" />
                               </div>
-                              Required Documents
+                              Documents you need
                             </div>
                           </Accordion.Trigger>
                         </Accordion.Header>
@@ -307,7 +307,7 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                                     <div>
                                       <h4 className="font-medium text-sm text-zinc-900 dark:text-white flex items-center gap-2">
                                         {doc.name}
-                                        {!doc.isMandatory && <span className="text-[10px] uppercase tracking-wider bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-500">Optional</span>}
+                                        {!doc.isMandatory && <span className="text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-500">Optional</span>}
                                       </h4>
                                       <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">{doc.notes}</p>
                                     </div>
@@ -327,7 +327,7 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                               <div className="p-2 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-xl">
                                 <Banknote className="w-5 h-5" />
                               </div>
-                              Scholarships & Funding
+                              Scholarships and funding
                             </div>
                           </Accordion.Trigger>
                         </Accordion.Header>
@@ -371,7 +371,7 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                               <div className="p-2 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-xl">
                                 <ShieldCheck className="w-5 h-5" />
                               </div>
-                              Visa Process & Pro Tips
+                              Visa steps and tips
                             </div>
                           </Accordion.Trigger>
                         </Accordion.Header>
@@ -383,21 +383,21 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                                 {/* Visa Stats Box (New Format) */}
                                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                                   <div className="p-3 bg-white dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800 text-center">
-                                    <span className="block text-xs text-zinc-500 uppercase mb-1">Financial Proof</span>
+                                    <span className="block text-xs text-zinc-500 mb-1">Financial Proof</span>
                                     <span className="font-semibold text-sm text-zinc-900 dark:text-white">{(selectedCourse.detailedInfo.visaProcess as any).financialProofRequired}</span>
                                   </div>
                                   <div className="p-3 bg-white dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800 text-center">
-                                    <span className="block text-xs text-zinc-500 uppercase mb-1">Processing Time</span>
+                                    <span className="block text-xs text-zinc-500 mb-1">Processing Time</span>
                                     <span className="font-semibold text-sm text-zinc-900 dark:text-white">{(selectedCourse.detailedInfo.visaProcess as any).processingTime}</span>
                                   </div>
                                   <div className="col-span-2 md:col-span-1 p-3 bg-white dark:bg-zinc-950 rounded-xl border border-zinc-200 dark:border-zinc-800 text-center flex flex-col justify-center">
-                                    <span className="block text-xs text-zinc-500 uppercase mb-1">Visa Cost</span>
+                                    <span className="block text-xs text-zinc-500 mb-1">Visa Cost</span>
                                     <span className="font-semibold text-sm text-zinc-900 dark:text-white">{(selectedCourse.detailedInfo.visaProcess as any).cost}</span>
                                   </div>
                                 </div>
 
                                 <div>
-                                  <h4 className="font-semibold text-sm uppercase tracking-wider text-zinc-500 mb-4">Granular Steps</h4>
+                                  <h4 className="font-semibold text-sm text-zinc-500 mb-4">Steps</h4>
                                   <div className="space-y-4">
                                     {selectedCourse.detailedInfo.visaProcess.steps.map((step: any, idx: number) => (
                                       <div key={idx} className="flex gap-3 text-sm">
@@ -418,7 +418,7 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                               </>
                             ) : (
                               <div>
-                                <h4 className="font-semibold text-sm uppercase tracking-wider text-zinc-500 mb-3">Key Steps (Old Format)</h4>
+                                <h4 className="font-semibold text-sm text-zinc-500 mb-3">Key steps</h4>
                                 <ul className="space-y-3">
                                   {selectedCourse.detailedInfo.visaProcess.steps.map((step: any, idx: number) => (
                                     <li key={idx} className="flex items-center gap-3 text-sm text-zinc-700 dark:text-zinc-300">
@@ -434,11 +434,11 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
 
                             <div className="p-5 bg-orange-50 dark:bg-orange-950/30 border border-orange-100 dark:border-orange-900/50 rounded-xl">
                               <h4 className="flex items-center gap-2 font-semibold text-orange-800 dark:text-orange-400 mb-3">
-                                <Lightbulb className="w-5 h-5" /> Pro Tips to Avoid Rejection
+                                <Lightbulb className="w-5 h-5" /> Tips to avoid a refusal
                               </h4>
                               <ul className="space-y-2 relative">
                                 {selectedCourse.detailedInfo.visaProcess.tips.map((tip: string, idx: number) => (
-                                  <li key={idx} className="text-sm text-orange-800/80 dark:text-orange-300/80 leading-relaxed list-disc list-inside transition-all duration-300">
+                                  <li key={idx} className="text-sm text-orange-800 dark:text-orange-300/80 leading-relaxed list-disc list-inside transition-all duration-300">
                                     {tip}
                                   </li>
                                 ))}
@@ -464,7 +464,7 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                                 <div className="p-2 bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 rounded-xl">
                                   <MapPin className="w-5 h-5" />
                                 </div>
-                                Post-Arrival Guide
+                                After you arrive
                               </div>
                             </Accordion.Trigger>
                           </Accordion.Header>
@@ -494,71 +494,33 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                     </div>
                   )}
 
-                  {/* Spacer for Mentor Popup */}
-                  <div className="h-40"></div>
-
-                  {/* Ultra-Minimal Luxury Counsel Popup */}
                   {showMentorPopup && (
-                    <div className="fixed bottom-24 right-4 md:right-auto md:left-1/2 md:translate-x-[200px] w-[calc(100%-2rem)] md:w-[280px] bg-gradient-to-b from-[#fdfbf7] to-[#f4f1ea] rounded-none border-[1.5px] border-[#e6dcc8] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.15)] z-40 animate-in slide-in-from-bottom-10 fade-in duration-500">
-                      
-                      <div className="p-5 relative">
-                        <button onClick={() => setShowMentorPopup(false)} className="absolute top-3 right-3 text-[#a0937d] hover:text-[#5c5443] transition-colors">
-                          <X className="w-4 h-4" />
-                        </button>
-                        
-                        <div className="text-center mb-5 mt-1">
-                          <div className="w-8 h-8 mx-auto border border-[#d4c8b3] rounded-full flex items-center justify-center mb-3 bg-white">
-                            <ShieldCheck className="w-4 h-4 text-[#5c5443]" strokeWidth={1.5} />
-                          </div>
-                          <h3 className="text-[#3c362a] font-serif text-[13px] font-bold tracking-widest uppercase mb-1">
-                            Counsel
-                          </h3>
-                          <div className="w-6 h-[1px] bg-[#d4c8b3] mx-auto my-2"></div>
-                          <p className="text-[#8c7f66] text-[8px] font-serif italic tracking-[0.2em] uppercase">Private Advisory</p>
-                        </div>
-                        
-                        <div className="space-y-3">
-                          <button 
-                            onClick={() => { onClose(); navigate('/ai-consultant'); }}
-                            className="w-full py-3 px-2 border border-[#e6dcc8] hover:border-[#d4c8b3] transition-colors bg-white text-center shadow-sm"
-                          >
-                            <p className="font-serif text-[#3c362a] text-[11px] font-bold tracking-widest uppercase mb-1">Strategy Plan</p>
-                            <p className="text-[9px] text-[#8c7f66] font-serif italic">Unbiased roadmap</p>
-                          </button>
-
-                          <div className="flex items-center gap-3">
-                            <div className="h-[1px] flex-1 bg-[#e6dcc8]"></div>
-                            <span className="text-[8px] uppercase tracking-[0.2em] text-[#a0937d] font-serif">Or</span>
-                            <div className="h-[1px] flex-1 bg-[#e6dcc8]"></div>
-                          </div>
-
-                          <button 
-                            onClick={() => { onClose(); navigate('/mentors'); }}
-                            className="w-full py-3 px-2 border border-[#e6dcc8] hover:border-[#d4c8b3] transition-colors bg-[#faf9f6] text-center shadow-sm"
-                          >
-                            <p className="font-serif text-[#3c362a] text-[11px] font-bold tracking-widest uppercase mb-1">Elite Alumni</p>
-                            <p className="text-[9px] text-[#8c7f66] font-serif italic mb-2">Direct guidance</p>
-                            <span className="inline-block border border-[#e6dcc8] bg-white px-2 py-0.5 text-[8px] uppercase tracking-widest text-[#8c7f66] font-bold">
-                              ₹299 / Session
-                            </span>
-                          </button>
-                        </div>
+                    <div className="relative rounded-[22px] bg-[var(--up-blue-soft)] p-5 sm:p-6">
+                      <button type="button" aria-label="Dismiss" onClick={() => setShowMentorPopup(false)} className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full text-[var(--up-graphite)] hover:bg-white">
+                        <X size={18} aria-hidden="true" />
+                      </button>
+                      <h3 className="up-title up-title-lg pr-10">Want help with this application?</h3>
+                      <p className="mb-4 mt-1 text-sm text-[var(--up-graphite)]">Build a study plan with AI, or talk to a student mentor from ₹299 a session.</p>
+                      <div className="flex flex-wrap gap-2">
+                        <button type="button" onClick={() => { onClose(); navigate('/ai-consultant'); }} className="up-button up-button-blue">Build a study plan</button>
+                        <button type="button" onClick={() => { onClose(); navigate('/mentors'); }} className="up-button up-light">Find a mentor</button>
                       </div>
                     </div>
                   )}
+                  <div className="h-16" />
                 </div>
               )}
             </div>
           </div>
           
           {/* Action Bar (Sticky Bottom) */}
-          <div className="absolute bottom-0 left-0 right-0 p-4 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-t border-zinc-200 dark:border-zinc-800 flex justify-end gap-3 z-50">
-            <button onClick={onClose} className="px-6 py-2.5 rounded-full font-medium text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+          <div className="absolute bottom-0 left-0 right-0 p-4 bg-white/95 backdrop-blur-md border-t border-zinc-200 dark:border-zinc-800 flex justify-end gap-3 z-50">
+            <button onClick={onClose} className="up-button up-button-outline">
               Close
             </button>
             {step === 3 && (
-              <button className="px-6 py-2.5 rounded-full font-medium text-sm bg-lime-500 hover:bg-lime-600 text-zinc-950 transition-colors shadow-lg shadow-lime-500/20">
-                Add to Application Tracker
+              <button className="up-button up-button-blue">
+                Add to tracker
               </button>
             )}
           </div>

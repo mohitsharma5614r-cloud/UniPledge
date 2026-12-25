@@ -65,7 +65,7 @@ export default function Careers() {
                 
                 <div>
                   <div className="flex items-center gap-3 mb-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[var(--primary-color)]">{role.department}</span>
+                    <span className="text-xs font-bold text-[var(--primary-color)]">{role.department}</span>
                   </div>
                   <h3 className="mb-2 font-display text-3xl leading-none" style={{ color: 'var(--text-primary)' }}>{role.title}</h3>
                   <p className="text-sm mb-4" style={{ color: 'var(--text-secondary)' }}>{role.description}</p>

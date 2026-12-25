@@ -83,7 +83,7 @@ export default function Dashboard() {
           <section aria-labelledby="plan-heading" className="relative isolate overflow-hidden rounded-[24px] bg-[#193979] p-6 text-white sm:p-9">
             <Compass size={238} strokeWidth={0.45} className="pointer-events-none absolute -right-14 -top-14 -z-10 rotate-12 text-[#a0b5eb]/50" aria-hidden="true" />
             <p className="up-label mb-4 text-[#d3e2ff]"><Compass size={16} aria-hidden="true" /> Your study plan</p>
-            <h2 id="plan-heading" className="font-display text-[clamp(35px,5vw,57px)] leading-none">
+            <h2 id="plan-heading" className="font-display text-[clamp(26px,2.8vw,37px)] leading-tight">
               {aiDossier ? (userProfile.countryPreference.length ? userProfile.countryPreference.join(', ') : 'Your roadmap is ready.') : 'Find your next step.'}
             </h2>
             <p className="mb-6 mt-4 max-w-[57ch] text-sm leading-relaxed text-[#e2eaff]">
@@ -137,7 +137,7 @@ export default function Dashboard() {
                 {recent.entries.map(({ id, title, date }) => (
                   <li key={id} className="flex gap-3 border-b border-[var(--up-rule)] py-3 last:border-b-0">
                     <FileText size={17} className="shrink-0 text-[var(--up-blue)]" aria-hidden="true" />
-                    <span className="text-sm">{title}<small className="mt-1 block font-mono text-[11px] text-[var(--up-graphite)]">{date}</small></span>
+                    <span className="text-sm">{title}<small className="mt-1 block font-mono text-xs text-[var(--up-graphite)]">{date}</small></span>
                   </li>
                 ))}
               </ul>

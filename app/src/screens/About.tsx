@@ -12,7 +12,7 @@ export default function About() {
   return (
     <div className="up-shell up-interior">
       <PageIntro label="About UniPledge" title="Study abroad with a clearer plan." description="UniPledge brings university research, funding options and application tools together for students planning a degree abroad." tone="navy">
-        <Link to="/explore" className="up-button bg-[#fffaf3] text-[#0a1640] hover:bg-[#dce5fc]">Explore universities <ArrowUpRight size={17} aria-hidden="true" /></Link>
+        <Link to="/explore" className="up-button up-light">Explore universities <ArrowUpRight size={17} aria-hidden="true" /></Link>
       </PageIntro>
 
       <section aria-labelledby="about-mission" className="grid gap-5 md:grid-cols-[1fr_1.15fr]">

@@ -102,7 +102,7 @@ export default function ProfileSetup() {
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500/0 via-amber-500 to-amber-500/0 opacity-50 animate-pulse"></div>
           <div className="flex items-center gap-3 mb-8 pb-4 border-b border-zinc-800">
             <Cpu className="w-6 h-6 text-[#d3ddff]" />
-            <h2 className="text-[#d3ddff] text-sm font-bold uppercase tracking-[0.2em]">Preparing your assessment</h2>
+            <h2 className="text-[#d3ddff] text-sm font-bold">Preparing your assessment</h2>
           </div>
           <div className="space-y-4">
             {logs.map((log, i) => (
@@ -127,30 +127,30 @@ export default function ProfileSetup() {
           <PageIntro label="Study profile" title="Your profile assessment" description="Review suggested universities and next steps for your applications." />
 
           <div className="up-panel mb-5 p-5 sm:p-7">
-            <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500 mb-3">Executive Summary</h3>
-            <p className="text-slate-900 dark:text-zinc-300 font-serif leading-relaxed italic border-l-2 border-amber-500 pl-4">
-              "{dossierResult.executiveSummary}"
+            <h3 className="text-xs font-bold text-zinc-500 mb-3">Summary</h3>
+            <p className="text-slate-900 dark:text-zinc-300 leading-relaxed">
+              {dossierResult.executiveSummary}
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { title: 'Dream (Reach)', border: 'border-amber-600', unis: dossierResult.dreamUniversities },
-              { title: 'Target (Optimal)', border: 'border-slate-800 dark:border-slate-400', unis: dossierResult.targetUniversities },
-              { title: 'Safe (Fallback)', border: 'border-zinc-300 dark:border-zinc-700', unis: dossierResult.safeUniversities },
+              { title: 'Ambitious', border: 'border-amber-600', unis: dossierResult.dreamUniversities },
+              { title: 'Good match', border: 'border-slate-800 dark:border-slate-400', unis: dossierResult.targetUniversities },
+              { title: 'Safe choice', border: 'border-zinc-300 dark:border-zinc-700', unis: dossierResult.safeUniversities },
             ].map((col) => (
               <motion.div key={col.title} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="up-panel flex h-full flex-col overflow-hidden">
-                <div className={`px-5 py-4 border-t-2 ${col.border} bg-[#faf9f6] dark:bg-zinc-900`}>
-                  <span className="text-[10px] font-serif font-bold uppercase tracking-widest text-slate-900 dark:text-white">{col.title}</span>
+                <div className={`px-5 py-4 border-t-2 ${col.border} bg-[#f4f8ff] dark:bg-zinc-900`}>
+                  <span className="text-base font-bold text-slate-900 dark:text-white">{col.title}</span>
                 </div>
                 <div className="p-5 space-y-4 flex-1">
                   {col.unis.map((uni, i) => (
-                    <div key={i} className="flex flex-col gap-2 p-4 border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-black hover:border-slate-300 dark:hover:border-slate-600 transition-colors h-full">
-                      <p className="text-sm font-serif font-bold text-slate-900 dark:text-white leading-tight">{uni.name}</p>
-                      <p className="text-[10px] font-serif italic text-zinc-500 flex-1">{uni.matchReason}</p>
+                    <div key={i} className="flex flex-col gap-2 p-4 rounded-2xl border border-zinc-200 bg-white hover:border-slate-300 dark:hover:border-slate-600 transition-colors h-full">
+                      <p className="text-sm font-bold text-slate-900 dark:text-white leading-tight">{uni.name}</p>
+                      <p className="text-xs text-zinc-500 flex-1">{uni.matchReason}</p>
                       <div className="mt-2 pt-2 border-t border-zinc-100 dark:border-zinc-800 flex justify-between items-center">
-                        <span className="text-[9px] uppercase tracking-widest text-zinc-400 font-bold">Acceptance Rate</span>
-                        <span className="text-[10px] font-mono text-amber-600 font-bold">{uni.acceptanceChance}</span>
+                        <span className="text-xs text-zinc-400 font-bold">Acceptance Rate</span>
+                        <span className="text-xs font-mono text-amber-600 font-bold">{uni.acceptanceChance}</span>
                       </div>
                     </div>
                   ))}
@@ -160,14 +160,14 @@ export default function ProfileSetup() {
           </div>
 
           <div className="mt-16 flex justify-center gap-4 pt-8 border-t border-zinc-200 dark:border-zinc-800">
-            <button onClick={() => setShowResults(false)} className="px-8 py-3 text-xs font-serif font-bold uppercase tracking-widest border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white transition-colors">
-              Re-evaluate
+            <button onClick={() => setShowResults(false)} className="up-button up-button-outline">
+              Edit my answers
             </button>
             <button onClick={() => {
               setAIDossier(dossierResult);
               navigate('/dashboard');
-            }} className="px-10 py-3 text-xs font-serif font-bold uppercase tracking-[0.2em] bg-slate-900 dark:bg-white text-white dark:text-black hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors flex items-center gap-3">
-              Accept Dossier <ArrowRight className="w-4 h-4" />
+            }} className="up-button up-button-blue">
+              Save and continue <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -180,10 +180,10 @@ export default function ProfileSetup() {
       <div className="mx-auto max-w-3xl">
         <PageIntro label="UniPledge setup" title="Build your study profile." description="Tell us where you want to study, your budget and academic background." />
 
-        <ol className="mb-4 grid grid-cols-3 gap-2 text-sm" aria-label="Profile setup steps">
+        <ol className="mb-4 grid grid-cols-[1.25fr_1fr_1.1fr] gap-2 text-sm" aria-label="Profile setup steps">
           {['Destinations', 'Budget', 'Academics'].map((label, index) => (
             <li key={label} aria-current={step === index ? 'step' : undefined}
-              className={`flex min-w-0 flex-wrap items-center gap-2 rounded-xl border p-2 text-xs sm:p-3 sm:text-sm ${step === index ? 'border-[var(--up-blue)] bg-[var(--up-blue-soft)] text-[var(--up-blue)]' : 'bg-[var(--surface)] text-[var(--up-graphite)]'}`}>
+              className={`flex min-w-0 items-center gap-1 whitespace-nowrap rounded-xl border px-2 py-2.5 text-xs font-semibold sm:gap-2 sm:p-3 sm:text-sm ${step === index ? 'border-[var(--up-blue)] bg-[var(--up-blue-soft)] text-[var(--up-blue)]' : 'bg-[var(--surface)] text-[var(--up-graphite)]'}`}>
               <span className="font-mono" aria-hidden="true">{step > index ? <Check size={16} /> : index + 1}</span> {label}
             </li>
           ))}
@@ -193,16 +193,16 @@ export default function ProfileSetup() {
             {step === 0 && (
               <motion.div key="step0" custom={direction} variants={slideVariants} initial="enter" animate="center" exit="exit" transition={{ type: 'spring', stiffness: 300, damping: 30 }}>
                 <h2 className="up-section-title mb-2">Preferred destinations</h2>
-                <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-8 font-serif italic">Select your preferred destination countries.</p>
+                <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-8">Select your preferred destination countries.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {countries.map((c) => (
-                    <button key={c.id} aria-pressed={selectedCountries.includes(c.id)} onClick={() => toggleCountry(c.id)} className={`rounded-xl border p-4 text-left transition-colors ${selectedCountries.includes(c.id) ? 'border-[var(--up-blue)] bg-[var(--up-blue-soft)]' : 'border-zinc-200 dark:border-zinc-800 hover:border-slate-400 dark:hover:border-slate-600'}`}>
+                    <button key={c.id} aria-pressed={selectedCountries.includes(c.id)} onClick={() => toggleCountry(c.id)} className={`rounded-2xl border p-5 text-left transition-colors ${selectedCountries.includes(c.id) ? 'border-[var(--up-blue)] bg-[var(--up-blue-soft)]' : 'border-zinc-200 dark:border-zinc-800 hover:border-slate-400 dark:hover:border-slate-600'}`}>
                       <div className="flex justify-between items-center mb-1">
                         <span className="text-xl">{c.flag}</span>
                         {selectedCountries.includes(c.id) && <Check className="w-4 h-4 text-amber-600" />}
                       </div>
-                      <h3 className="font-bold text-slate-900 dark:text-white font-serif">{c.name}</h3>
-                      <p className="text-[10px] text-zinc-500 uppercase tracking-widest mt-2">{c.desc}</p>
+                      <h3 className="font-bold text-slate-900 dark:text-white">{c.name}</h3>
+                      <p className="mt-1 text-sm text-[var(--up-graphite)]">{c.desc}</p>
                     </button>
                   ))}
                 </div>
@@ -212,11 +212,11 @@ export default function ProfileSetup() {
             {step === 1 && (
               <motion.div key="step1" custom={direction} variants={slideVariants} initial="enter" animate="center" exit="exit" transition={{ type: 'spring', stiffness: 300, damping: 30 }}>
                 <h2 className="up-section-title mb-2">Annual budget</h2>
-                <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-8 font-serif italic">Choose how much you plan to spend per year.</p>
+                <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-8">Choose how much you plan to spend per year.</p>
                 <div className="space-y-6">
                   <div>
                     <div className="flex justify-between mb-4">
-                      <span className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-widest font-serif">Budget</span>
+                      <span className="text-sm font-bold text-slate-900 dark:text-white">Budget</span>
                       <span className="text-amber-600 font-bold">${budget}k / year</span>
                     </div>
                     <input type="range" aria-label="Annual budget" min="0" max="50" step="1" value={budget} onChange={(e) => setBudget(Number(e.target.value))} className="w-full accent-[var(--up-blue)] h-1 bg-zinc-200 dark:bg-zinc-800 appearance-none outline-none" />
@@ -235,27 +235,27 @@ export default function ProfileSetup() {
             {step === 2 && (
               <motion.div key="step2" custom={direction} variants={slideVariants} initial="enter" animate="center" exit="exit" transition={{ type: 'spring', stiffness: 300, damping: 30 }}>
                 <h2 className="up-section-title mb-2">Academic background</h2>
-                <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-8 font-serif italic">Add your grade and language test scores.</p>
+                <p className="text-zinc-500 dark:text-zinc-400 text-sm mb-8">Add your grade and language test scores.</p>
                 <div className="space-y-6">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">10th Grade (%)</label>
+                      <label className="up-form-label">10th Grade (%)</label>
                       <input type="number" aria-label="10th Grade (%)" value={form.tenth} onChange={(e) => setForm({ ...form, tenth: Number(e.target.value) })} className="up-input font-mono" />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">12th Grade (%)</label>
+                      <label className="up-form-label">12th Grade (%)</label>
                       <input type="number" aria-label="12th Grade (%)" value={form.twelfth} onChange={(e) => setForm({ ...form, twelfth: Number(e.target.value) })} className="up-input font-mono" />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-2">IELTS / TOEFL Score</label>
+                    <label className="up-form-label">IELTS / TOEFL Score</label>
                     <input type="number" step="0.5" aria-label="IELTS / TOEFL Score" value={form.ielts} onChange={(e) => setForm({ ...form, ielts: Number(e.target.value) })} className="up-input font-mono" />
                   </div>
-                  <label className="flex items-center gap-3 cursor-pointer p-4 border border-zinc-200 dark:border-zinc-800 hover:bg-[#faf9f6] dark:hover:bg-zinc-900 transition-colors">
+                  <label className="flex items-center gap-3 cursor-pointer p-4 border border-zinc-200 dark:border-zinc-800 hover:bg-[#f4f8ff] transition-colors rounded-xl">
                     <input type="checkbox" checked={form.gapYear} onChange={(e) => setForm({ ...form, gapYear: e.target.checked })} className="w-4 h-4 accent-[var(--up-blue)]" />
                     <div>
-                      <span className="block text-sm font-bold font-serif text-slate-900 dark:text-white">Active Gap Year</span>
-                      <span className="text-[10px] text-zinc-500 uppercase tracking-widest">Currently on an academic break</span>
+                      <span className="block text-sm font-bold text-slate-900 dark:text-white">I’m on a gap year</span>
+                      <span className="text-xs text-zinc-500">You’re taking a break from studying</span>
                     </div>
                   </label>
                 </div>

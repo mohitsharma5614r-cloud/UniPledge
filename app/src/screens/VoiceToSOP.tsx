@@ -58,20 +58,20 @@ I am applying to your esteemed Master's program because of your pioneering resea
           {stage === 'intro' && (
             <motion.div key="intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
               className="relative overflow-hidden rounded-[22px] bg-[#0a1640] p-6 text-center text-white sm:p-8">
-              <div className="absolute top-0 right-0 p-8 opacity-10">
+              <div className="absolute top-0 right-0 p-8 opacity-5">
                 <Mic className="w-48 h-48" />
               </div>
               <div className="relative z-10">
                 <div className="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6 backdrop-blur-md border border-white/20">
                   <Mic className="w-10 h-10 text-white" />
                 </div>
-                <h2 className="text-3xl font-display font-bold mb-4">Ditch the keyboard.</h2>
-                <p className="text-[#dce5fc] text-lg mb-8 max-w-lg mx-auto">
-                  Hit record and speak for 2-3 minutes. Talk about your childhood, your biggest struggles, your projects, and your ultimate dream. Don't worry about grammar—our AI will structure it into a masterpiece.
+                <h2 className="text-3xl font-display font-bold mb-3">Say it out loud</h2>
+                <p className="text-[#e4edff] text-base leading-relaxed mb-8 max-w-lg mx-auto">
+                  Hit record and speak for 2-3 minutes. Talk about your background, your projects and what you want to do next. Don’t worry about grammar, the AI will shape it into a draft.
                 </p>
-                <button onClick={() => setStage('recording')} className="bg-white text-[#0a1640] up-button hover:scale-105 transition-transform flex items-center gap-2 mx-auto shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+                <button onClick={() => setStage('recording')} className="up-button up-light mx-auto">
                   <span className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
-                  Start Recording
+                  Start recording
                 </button>
               </div>
             </motion.div>
@@ -93,10 +93,10 @@ I am applying to your esteemed Master's program because of your pioneering resea
                   <Mic className="w-12 h-12 text-white animate-pulse" />
                 </div>
                 <h2 className="text-2xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Listening...</h2>
-                <p className="text-4xl font-display font-light text-red-500 mb-10 tracking-widest">{formatTime(recordingTime)}</p>
+                <p className="text-4xl font-display text-red-500 mb-10">{formatTime(recordingTime)}</p>
                 
                 <div className="flex flex-col gap-3 max-w-xs mx-auto">
-                  <button onClick={handleStopRecording} className="bg-red-500 text-white px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-red-600 transition-colors">
+                  <button onClick={handleStopRecording} className="up-button bg-red-500 text-white hover:bg-red-600">
                     <Square className="w-5 h-5 fill-current" /> Finish Recording
                   </button>
                   <p className="text-xs" style={{ color: 'var(--text-tertiary)' }}>We automatically remove "umms", "ahhs", and pauses.</p>
@@ -116,11 +116,11 @@ I am applying to your esteemed Master's program because of your pioneering resea
                   <Sparkles className="w-10 h-10 text-indigo-500 animate-pulse" />
                 </div>
               </div>
-              <h2 className="text-2xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>Crafting your masterpiece...</h2>
+              <h2 className="text-2xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>Writing your draft...</h2>
               <div className="space-y-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>✓ Transcribing native audio...</motion.p>
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}>✓ Identifying key life events & achievements...</motion.p>
-                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.5 }}>✓ Applying Stanford/MIT storytelling structures...</motion.p>
+                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.5 }}>✓ Structuring your story...</motion.p>
               </div>
             </motion.div>
           )}
@@ -133,7 +133,7 @@ I am applying to your esteemed Master's program because of your pioneering resea
                 <div className="flex items-center gap-3">
                   <CheckCircle2 className="w-6 h-6 text-emerald-500" />
                   <div>
-                    <h3 className="font-bold text-emerald-700 dark:text-emerald-400">SOP Generated Successfully</h3>
+                    <h3 className="font-bold text-emerald-700 dark:text-emerald-400">Your draft is ready</h3>
                     <p className="text-xs text-emerald-600 dark:text-emerald-500">Your 2m 14s recording was converted into a 300-word draft.</p>
                   </div>
                 </div>
@@ -165,10 +165,10 @@ I am applying to your esteemed Master's program because of your pioneering resea
               </div>
 
               <div className="flex gap-4">
-                <button onClick={() => { setStage('intro'); setRecordingTime(0); }} className="flex-1 py-4 rounded-xl font-bold border" style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}>
+                <button onClick={() => { setStage('intro'); setRecordingTime(0); }} className="up-button up-button-outline flex-1">
                   Start Over
                 </button>
-                <Link to="/counselor" className="flex-1 py-4 rounded-xl font-bold text-center text-white bg-indigo-600 hover:bg-indigo-700 transition-colors">
+                <Link to="/counselor" className="up-button up-button-blue flex-1">
                   Ask AI to refine this
                 </Link>
               </div>

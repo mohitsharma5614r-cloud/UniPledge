@@ -52,10 +52,10 @@ export default function AICounselor() {
   return (
     <div className="up-shell flex h-[calc(100dvh-var(--up-bottom-nav-height))] max-w-5xl flex-col pt-[var(--up-header-height)] lg:h-dvh">
       <header className="mt-4 flex shrink-0 items-center gap-3 rounded-t-2xl bg-[#0a1640] p-4 text-white">
-        <span className="up-icon-tile !bg-white/15 !text-[#dce5fc]"><Sparkles size={20} aria-hidden="true" /></span>
+        <span className="up-icon-tile !bg-white/15 !text-[#e4edff]"><Sparkles size={20} aria-hidden="true" /></span>
         <div>
           <h1 className="font-display text-3xl leading-none">AI Counselor</h1>
-          <p className="mt-1 text-xs text-[#dce5fc]">Ask about studying abroad</p>
+          <p className="mt-1 text-xs text-[#e4edff]">Ask about studying abroad</p>
         </div>
       </header>
 

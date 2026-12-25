@@ -1,10 +1,13 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, Shield, Star, Wifi, WashingMachine, UtensilsCrossed, Wind, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
+import { MapPin, Shield, Star, Wifi, WashingMachine, UtensilsCrossed, Wind, ChevronLeft, ChevronRight, ArrowUpRight, BadgeCheck, Check } from 'lucide-react';
 import { housingListings } from '@/data/housing';
 import PageIntro from '@/components/PageIntro';
 
 const featureIcons: Record<string, React.ElementType> = { Wifi, 'Washing Machine': WashingMachine, Kitchen: UtensilsCrossed, AC: Wind };
+
+const riskLabel = { low: 'Low risk', medium: 'Medium risk', high: 'High risk' };
+const riskBadge = { low: 'up-badge-good', medium: 'up-badge-warn', high: 'up-badge-bad' };
 
 export default function HousingMarketplace() {
   const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
@@ -76,48 +79,38 @@ export default function HousingMarketplace() {
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {filteredListings.length > 0 ? filteredListings.map((listing, i) => (
               <motion.div key={listing.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}
-                className="up-panel up-university-card relative overflow-hidden">
+                className="up-panel up-university-card up-lift relative overflow-hidden">
                 <div className="relative aspect-[1.7] bg-[var(--up-periwinkle)]">
-                  <img src={listing.image} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
-                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1"
-                    style={{ backgroundColor: listing.scamRisk === 'low' ? 'rgba(16,185,129,0.9)' : listing.scamRisk === 'medium' ? 'rgba(245,158,11,0.9)' : 'rgba(239,68,68,0.9)', color: 'white' }}>
-                    <Shield className="w-3 h-3" /> {listing.scamRisk} risk
-                  </div>
+                  <img src={listing.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                  <span className={`up-badge absolute left-3 top-3 ${riskBadge[listing.scamRisk]}`}>
+                    <Shield size={14} aria-hidden="true" /> {riskLabel[listing.scamRisk]}
+                  </span>
                 </div>
-                <div className="p-4">
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <p className="font-display text-xl font-bold" style={{ color: 'var(--text-primary)' }}>&#x20AC;{listing.price}<span className="text-xs font-normal text-[var(--text-tertiary)]">/mo</span></p>
-                      <p className="text-[10px]" style={{ color: 'var(--text-tertiary)' }}>+ &#x20AC;{listing.deposit} deposit</p>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                      <span className="text-xs font-medium">{listing.rating}</span>
-                    </div>
+                <div className="p-5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="text-2xl font-bold text-[var(--up-ink)]">€{listing.price}<span className="text-sm font-medium text-[var(--up-graphite)]"> / month</span></p>
+                    <span className="flex items-center gap-1 text-sm font-semibold text-[var(--up-ink)]">
+                      <Star size={15} className="fill-amber-400 text-amber-400" aria-hidden="true" /> {listing.rating}
+                      <span className="font-medium text-[var(--text-tertiary)]">({listing.reviewCount})</span>
+                    </span>
                   </div>
-                  <h2 className="mt-3 font-display text-3xl leading-none">
+                  <p className="text-sm text-[var(--text-tertiary)]">€{listing.deposit} deposit</p>
+                  <h2 className="up-title mt-3">
                     <button type="button" className="up-card-trigger text-left" onClick={() => { setSelected(listing.id); setImgIndex(0); }}>{listing.title}</button>
                   </h2>
-                  <div className="flex items-center gap-1 mt-1">
-                    <MapPin className="w-3 h-3" style={{ color: 'var(--text-tertiary)' }} />
-                    <span className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>{listing.city}, {listing.country} • {listing.distance}</span>
-                  </div>
-                  <div className="flex gap-2 mt-3">
-                    {listing.features.slice(0, 3).map((f) => {
-                      const Icon = featureIcons[f] || Wifi;
-                      return (
-                        <div key={f} className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--surface-secondary)' }}>
-                          <Icon className="w-4 h-4" style={{ color: 'var(--text-secondary)' }} />
-                        </div>
-                      );
+                  <p className="up-meta mt-1.5"><MapPin size={16} aria-hidden="true" /> {listing.city}, {listing.country}. {listing.distance}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {listing.features.slice(0, 3).map((feature) => {
+                      const Icon = featureIcons[feature] || Check;
+                      return <span key={feature} className="up-badge"><Icon size={14} aria-hidden="true" /> {feature}</span>;
                     })}
                   </div>
-                  <div className="flex items-center justify-between mt-3">
-                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-medium ${listing.landlordVerified ? 'text-emerald-600' : 'text-[var(--text-tertiary)]'}`}
-                      style={{ backgroundColor: listing.landlordVerified ? 'rgba(16,185,129,0.1)' : 'var(--surface-secondary)' }}>
-                      {listing.landlordVerified ? 'Verified Landlord' : 'Unverified'}
+                  <div className="mt-4 flex items-center justify-between border-t border-[var(--up-rule)] pt-3.5 text-sm font-semibold">
+                    <span className={`flex items-center gap-1.5 ${listing.landlordVerified ? 'text-[var(--success)]' : 'text-[var(--up-graphite)]'}`}>
+                      {listing.landlordVerified && <BadgeCheck size={17} aria-hidden="true" />}
+                      {listing.landlordVerified ? 'Verified landlord' : 'Landlord not verified'}
                     </span>
-                    <span className="inline-flex items-center gap-2 text-xs text-[var(--up-graphite)]">{listing.reviewCount} reviews <ArrowUpRight size={16} className="text-[var(--up-blue)]" aria-hidden="true" /></span>
+                    <ArrowUpRight size={18} className="text-[var(--up-blue)]" aria-hidden="true" />
                   </div>
                 </div>
               </motion.div>
@@ -132,8 +125,8 @@ export default function HousingMarketplace() {
           <div className="rounded-2xl overflow-hidden h-96 relative border" style={{ backgroundColor: 'var(--surface-secondary)', borderColor: 'var(--border)' }}>
             <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'linear-gradient(#ccc 1px, transparent 1px), linear-gradient(90deg, #ccc 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
             {filteredListings.map((l, i) => (
-              <button type="button" aria-label={l.title} key={l.id} className="absolute w-10 h-10 rounded-full flex items-center justify-center text-[10px] font-bold text-white cursor-pointer shadow-lg hover:scale-110 transition-transform"
-                style={{ backgroundColor: 'var(--primary-color)', left: `${20 + i * 15}%`, top: `${30 + (i % 3) * 20}%` }}
+              <button type="button" aria-label={l.title} key={l.id} className="absolute min-h-[36px] rounded-full px-3 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105"
+                style={{ backgroundColor: 'var(--primary-color)', left: `${4 + (i * 70) / Math.max(filteredListings.length - 1, 1)}%`, top: `${30 + (i % 3) * 20}%` }}
                 onClick={() => setSelected(l.id)}>
                 &#x20AC;{l.price}
               </button>
@@ -145,15 +138,15 @@ export default function HousingMarketplace() {
         <AnimatePresence>
           {listing && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-end justify-center" onClick={() => setSelected(null)}>
-              <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
+              <div className="absolute inset-0 bg-[#0a1640]/50 backdrop-blur-sm" />
               <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', damping: 25 }}
-                className="relative w-full max-w-lg rounded-t-2xl max-h-[85vh] overflow-y-auto" style={{ backgroundColor: 'var(--surface)' }} onClick={(e) => e.stopPropagation()}>
+                className="relative w-full max-w-lg rounded-t-[26px] sm:mb-6 sm:rounded-[26px] max-h-[85vh] overflow-y-auto" style={{ backgroundColor: 'var(--surface)' }} onClick={(e) => e.stopPropagation()}>
                 <div className="relative h-56">
                   <img src={listing.image} alt="" className="w-full h-full object-cover" />
                   <button type="button" aria-label="Close listing" onClick={() => setSelected(null)} className="absolute top-3 right-3 w-11 h-11 rounded-full bg-white/80 flex items-center justify-center font-bold text-sm text-black">&#x2715;</button>
                   <div className="absolute bottom-3 right-3 flex gap-1">
-                    <button onClick={() => setImgIndex(Math.max(0, imgIndex - 1))} className="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-black"><ChevronLeft className="w-4 h-4" /></button>
-                    <button onClick={() => setImgIndex(imgIndex + 1)} className="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-black"><ChevronRight className="w-4 h-4" /></button>
+                    <button type="button" aria-label="Previous photo" onClick={() => setImgIndex(Math.max(0, imgIndex - 1))} className="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-black"><ChevronLeft className="w-4 h-4" /></button>
+                    <button type="button" aria-label="Next photo" onClick={() => setImgIndex(imgIndex + 1)} className="w-8 h-8 rounded-full bg-white/80 flex items-center justify-center text-black"><ChevronRight className="w-4 h-4" /></button>
                   </div>
                 </div>
                 <div className="p-5">
@@ -162,20 +155,19 @@ export default function HousingMarketplace() {
                     <p className="font-display text-xl font-bold" style={{ color: 'var(--primary-color)' }}>&#x20AC;{listing.price}<span className="text-sm font-normal">/mo</span></p>
                   </div>
                   <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{listing.city}, {listing.country} • {listing.distance}</p>
-                  <div className={`mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium ${listing.scamRisk === 'low' ? 'text-emerald-600' : listing.scamRisk === 'medium' ? 'text-amber-600' : 'text-red-600'}`}
-                    style={{ backgroundColor: listing.scamRisk === 'low' ? 'rgba(16,185,129,0.1)' : listing.scamRisk === 'medium' ? 'rgba(245,158,11,0.1)' : 'rgba(239,68,68,0.1)' }}>
-                    <Shield className="w-4 h-4" /> Scam Risk: {listing.scamRisk}
+                  <div className={`up-badge mt-3 ${riskBadge[listing.scamRisk]}`}>
+                    <Shield className="w-4 h-4" /> {riskLabel[listing.scamRisk]}
                   </div>
                   <div className="mt-4">
-                    <p className="text-xs font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Included Features</p>
+                    <p className="text-sm font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>What’s included</p>
                     <div className="flex flex-wrap gap-2">
                       {listing.features.map((f) => (
                         <span key={f} className="px-3 py-1.5 rounded-full text-xs border bg-[var(--surface-secondary)]" style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}>{f}</span>
                       ))}
                     </div>
                   </div>
-                  <button className="w-full mt-6 py-4 rounded-xl text-sm font-bold transition-transform hover:scale-[1.02] shadow-lg" style={{ backgroundColor: 'var(--cta)', color: 'var(--text-primary)' }}>
-                    Contact Verified Landlord
+                  <button type="button" className="up-button up-button-blue mt-6 w-full">
+                    Contact landlord
                   </button>
                 </div>
               </motion.div>

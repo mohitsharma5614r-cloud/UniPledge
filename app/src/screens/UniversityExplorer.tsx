@@ -97,7 +97,7 @@ export default function UniversityExplorer() {
       {filtered.length ? (
         <div className="grid grid-cols-1 gap-4 min-[570px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((uni, index) => (
-            <article key={uni.id} className="up-panel up-university-card relative flex min-w-0 flex-col overflow-hidden">
+            <article key={uni.id} className="up-panel up-university-card up-lift relative flex min-w-0 flex-col overflow-hidden">
               <div className="explorer-card-image relative aspect-[1.65] overflow-hidden bg-[var(--up-periwinkle)]">
                 <CampusImage src={uni.image} lazy={index >= 4} />
                 {uni.photoCredit?.context && <span className="explorer-photo-context">{uni.photoCredit.context}</span>}
@@ -108,14 +108,14 @@ export default function UniversityExplorer() {
               </button>
               <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
                 <p className="up-label !tracking-wide text-[var(--up-blue)]"><MapPin size={14} className="shrink-0" aria-hidden="true" /> {uni.city}, {uni.country}</p>
-                <h2 className="font-display text-[29px] leading-none">
+                <h2 className="up-title">
                   <button type="button" className="up-card-trigger text-left" onClick={(event) => {
                     detailTrigger.current = event.currentTarget;
                     setSelectedUni(uni.id);
                   }}>{uni.name}</button>
                 </h2>
                 <div className="flex flex-wrap gap-1.5">
-                  {uni.courses.slice(0, 2).map((course) => <span className="rounded-full bg-[var(--surface-secondary)] px-2.5 py-1 text-[11px]" key={course}>{course}</span>)}
+                  {uni.courses.slice(0, 2).map((course) => <span className="up-badge" key={course}>{course}</span>)}
                 </div>
                 <div className="explorer-card-meta">
                   <span><small>Tuition per year</small><strong>{euro.format(uni.tuition)}</strong></span>

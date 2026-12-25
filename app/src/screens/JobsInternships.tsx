@@ -49,7 +49,7 @@ export default function JobsInternships() {
             <div className="flex items-start gap-3">
               <span className="up-icon-tile font-mono text-xs font-medium" aria-hidden="true">{job.logo}</span>
               <div className="min-w-0 flex-1">
-                <h2 className="font-display text-[29px] leading-none">{job.title}</h2>
+                <h2 className="up-title up-title-lg">{job.title}</h2>
                 <p className="mt-1 text-sm text-[var(--up-graphite)]">{job.company}</p>
               </div>
               <button type="button" className="up-circle text-[var(--up-blue)] hover:bg-[var(--up-blue-soft)]" aria-pressed={saved.has(job.id)} aria-label={`Save ${job.title}`} onClick={() => setSaved((previous) => toggleId(previous, job.id))}>

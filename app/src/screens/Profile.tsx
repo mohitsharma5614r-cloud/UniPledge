@@ -26,11 +26,11 @@ export default function Profile() {
           <AccountAvatar src={userProfile.avatar} name={displayName} className="h-14 w-14 border-2 border-white/40 sm:h-20 sm:w-20" />
           <div className="min-w-0 flex-1">
             <p className="up-label mb-2">Your UniPledge profile</p>
-            <h1 className="up-display break-words !text-[clamp(39px,5vw,68px)]">{displayName}</h1>
-            {user?.email && <p className="mt-2 flex min-w-0 items-center gap-2 text-sm text-[#dce5fc]"><Mail size={15} className="shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{user.email}</span></p>}
+            <h1 className="up-display break-words">{displayName}</h1>
+            {user?.email && <p className="mt-2 flex min-w-0 items-center gap-2 text-sm text-[#e4edff]"><Mail size={15} className="shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{user.email}</span></p>}
           </div>
         </div>
-        <Link to={isUnlocked ? '/settings' : '/pricing'} className="up-button shrink-0 bg-[#fffaf3] text-[#0a1640] hover:bg-[#dce5fc]">
+        <Link to={isUnlocked ? '/settings' : '/pricing'} className="up-button shrink-0 up-light">
           <ShieldCheck size={17} aria-hidden="true" /> {isUnlocked ? 'Private client plan' : 'View plans'}
         </Link>
       </header>
