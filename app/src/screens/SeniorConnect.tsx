@@ -30,7 +30,7 @@ export default function SeniorConnect() {
   return (
     <div className="up-shell up-interior">
       <PageIntro label="Student mentors" title="Talk to someone who’s been there." description="Find a mentor by university, course or name. Compare session options before choosing a time." tone="navy">
-        <button type="button" className="up-button bg-[#fffaf3] text-[#14213e] hover:bg-[#dce5fc]" onClick={() => setShowMentorModal(true)}>
+        <button type="button" className="up-button bg-[#fffaf3] text-[#0a1640] hover:bg-[#dce5fc]" onClick={() => setShowMentorModal(true)}>
           Apply as a mentor
         </button>
       </PageIntro>

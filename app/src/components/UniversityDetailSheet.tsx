@@ -61,7 +61,7 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
               <button 
                 aria-label="Close university details"
                 onClick={onClose}
-                className="absolute right-4 top-5 z-20 grid h-11 w-11 place-items-center rounded-full bg-[#14213e]/80 text-white backdrop-blur-md transition-colors hover:bg-[#14213e] focus-visible:outline-white sm:right-6"
+                className="absolute right-4 top-5 z-20 grid h-11 w-11 place-items-center rounded-full bg-[#0a1640]/80 text-white backdrop-blur-md transition-colors hover:bg-[#0a1640] focus-visible:outline-white sm:right-6"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -71,7 +71,7 @@ export function UniversityDetailSheet({ university, onClose }: Props) {
                 <button 
                   aria-label="Back to previous step"
                   onClick={() => setStep((prev) => (prev - 1) as 1 | 2)}
-                  className="absolute left-4 top-5 z-20 grid h-11 w-11 place-items-center rounded-full bg-[#14213e]/80 text-white backdrop-blur-md transition-colors hover:bg-[#14213e] focus-visible:outline-white sm:left-6"
+                  className="absolute left-4 top-5 z-20 grid h-11 w-11 place-items-center rounded-full bg-[#0a1640]/80 text-white backdrop-blur-md transition-colors hover:bg-[#0a1640] focus-visible:outline-white sm:left-6"
                 >
                   <ArrowLeft className="w-5 h-5" />
                 </button>

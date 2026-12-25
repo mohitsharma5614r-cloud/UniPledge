@@ -30,7 +30,7 @@ export default function Profile() {
             {user?.email && <p className="mt-2 flex min-w-0 items-center gap-2 text-sm text-[#dce5fc]"><Mail size={15} className="shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{user.email}</span></p>}
           </div>
         </div>
-        <Link to={isUnlocked ? '/settings' : '/pricing'} className="up-button shrink-0 bg-[#fffaf3] text-[#14213e] hover:bg-[#dce5fc]">
+        <Link to={isUnlocked ? '/settings' : '/pricing'} className="up-button shrink-0 bg-[#fffaf3] text-[#0a1640] hover:bg-[#dce5fc]">
           <ShieldCheck size={17} aria-hidden="true" /> {isUnlocked ? 'Private client plan' : 'View plans'}
         </Link>
       </header>
