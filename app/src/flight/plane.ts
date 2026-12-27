@@ -88,6 +88,7 @@ export class PaperPlane {
       side: THREE.DoubleSide,
       uniforms: {
         uMap: { value: this.texture },
+        uTint: { value: new THREE.Color('#ffffff') },
         uShade: { value: new THREE.Color('#86a8ee') },
         uLight: { value: new THREE.Vector3(-0.45, 0.8, 0.5).normalize() },
       },
@@ -95,14 +96,14 @@ export class PaperPlane {
         varying vec2 vUv; varying vec3 vView;
         void main() { vUv = uv; vec4 p = modelViewMatrix * vec4(position, 1.0); vView = p.xyz; gl_Position = projectionMatrix * p; }`,
       fragmentShader: `
-        uniform sampler2D uMap; uniform vec3 uShade; uniform vec3 uLight;
+        uniform sampler2D uMap; uniform vec3 uTint; uniform vec3 uShade; uniform vec3 uLight;
         varying vec2 vUv; varying vec3 vView;
         void main() {
           // Facet normal, always facing the viewer, so both sides of the sheet are lit.
           vec3 n = normalize(cross(dFdx(vView), dFdy(vView)));
           float lit = smoothstep(-0.35, 0.85, dot(n, uLight));
           vec3 ink = gl_FrontFacing ? texture2D(uMap, vUv).rgb : vec3(0.965, 0.975, 1.0);
-          gl_FragColor = vec4(ink * mix(uShade, vec3(1.0), lit), 1.0);
+          gl_FragColor = vec4(ink * uTint * mix(uShade, vec3(1.0), lit), 1.0);
         }`,
     });
     const mesh = new THREE.Mesh(this.geometry, this.material);
@@ -114,6 +115,8 @@ export class PaperPlane {
   setName(name: string) { this.name = name; drawLetter(this.texture, this.canvas, name); }
 
   setShade(color: THREE.Color) { this.material.uniforms.uShade.value.copy(color); }
+
+  setTint(color: string) { this.material.uniforms.uTint.value.set(color); }
 
   setFold(value: number) {
     const fold = clamp01(value);

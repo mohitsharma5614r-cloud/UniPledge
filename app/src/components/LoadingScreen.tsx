@@ -1,13 +1,11 @@
 export default function LoadingScreen() {
   return (
-    <div className="fixed inset-0 flex items-center justify-center" role="status" aria-label="Loading UniPledge" style={{ backgroundColor: 'var(--canvas)' }}>
-      <div className="text-center">
-        <div className="relative mx-auto mb-4 h-12 w-12">
-          <div className="absolute inset-0 rounded-full border-4 opacity-25" style={{ borderColor: 'var(--primary-color)' }} />
-          <div className="absolute inset-0 animate-spin rounded-full border-4 border-[var(--primary-color)] border-t-transparent" />
-        </div>
-        <p className="font-display text-lg" style={{ color: 'var(--text-primary)' }}>UniPledge</p>
-      </div>
+    <div className="up-loading" role="status" aria-label="Loading UniPledge">
+      <svg viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">
+        <circle cx="60" cy="60" r="44" />
+        <g><path d="M60 5 L51 27 L60 22 Z" fill="#1550f0" transform="rotate(90 60 16)" /><path d="M60 5 L60 22 L69 27 Z" fill="#0b3cc4" transform="rotate(90 60 16)" /></g>
+      </svg>
+      <p className="font-display text-lg">UniPledge</p>
     </div>
   );
 }

@@ -365,3 +365,8 @@
 @media (max-width: 820px) {
   .up-page-intro-navy { background-image: linear-gradient(rgb(21 80 240 / 90%), rgb(21 80 240 / 78%)), url('/images/sky.webp'); }
 }
+
+.up-loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; color: var(--up-ink); background: var(--up-paper); }
+.up-loading circle { fill: none; stroke: #b4cbf8; stroke-width: 2.5; stroke-dasharray: 2 8; stroke-linecap: round; }
+.up-loading g { transform-origin: 60px 60px; animation: up-circle 1.5s cubic-bezier(0.5, 0.2, 0.5, 0.8) infinite; }
+@keyframes up-circle { to { transform: rotate(360deg); } }

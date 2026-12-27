@@ -6,6 +6,18 @@ export function onSphere(lat: number, lon: number, r: number) {
   return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
 }
 
+/** Great-circle route between two surface points, lifted in the middle. */
+export function routeCurve(start: THREE.Vector3, end: THREE.Vector3) {
+  const angle = start.angleTo(end);
+  return new THREE.CatmullRomCurve3(Array.from({ length: 25 }, (_, i) => {
+    const t = i / 24;
+    return new THREE.Vector3()
+      .addScaledVector(start, Math.sin((1 - t) * angle) / Math.sin(angle))
+      .addScaledVector(end, Math.sin(t * angle) / Math.sin(angle))
+      .normalize().multiplyScalar(1.004 + Math.sin(t * Math.PI) * angle * 0.13);
+  }));
+}
+
 /** Unit-radius cut-paper Earth with flight routes. */
 export class Globe {
   readonly object = new THREE.Group();
@@ -65,21 +77,13 @@ export class Globe {
 
     places.forEach(({ lat, lon }) => {
       const end = onSphere(lat, lon, 1.004);
-      const angle = start.angleTo(end);
-      const points = Array.from({ length: 25 }, (_, i) => {
-        const t = i / 24;
-        return new THREE.Vector3()
-          .addScaledVector(start, Math.sin((1 - t) * angle) / Math.sin(angle))
-          .addScaledVector(end, Math.sin(t * angle) / Math.sin(angle))
-          .normalize().multiplyScalar(1.004 + Math.sin(t * Math.PI) * angle * 0.13);
-      });
       const material = keep(new THREE.ShaderMaterial({
-        uniforms: { uDraw: { value: 0 } },
+        uniforms: { uDraw: { value: 0 }, uTone: { value: 1 } },
         vertexShader: 'varying float vT; void main() { vT = uv.x; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-        fragmentShader: 'uniform float uDraw; varying float vT; void main() { if (vT > uDraw) discard; gl_FragColor = vec4(1.0, 0.416, 0.169, 1.0); }',
+        fragmentShader: 'uniform float uDraw; uniform float uTone; varying float vT; void main() { if (vT > uDraw) discard; gl_FragColor = vec4(mix(vec3(0.5, 0.69, 1.0), vec3(1.0, 0.416, 0.169), uTone), 1.0); }',
       }));
       this.routes.push(material);
-      this.spin.add(new THREE.Mesh(keep(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 72, 0.0042, 6)), material));
+      this.spin.add(new THREE.Mesh(keep(new THREE.TubeGeometry(routeCurve(start, end), 72, 0.0042, 6)), material));
       const dot = new THREE.Mesh(dotGeometry, dotMaterial);
       dot.position.copy(end);
       this.dots.push(dot);
@@ -99,6 +103,11 @@ export class Globe {
       route.uniforms.uDraw.value = t * t * (3 - 2 * t) * 1.001;
       this.dots[i].scale.setScalar(0.001 + Math.min(1, Math.max(0, (t - 0.85) / 0.15)));
     });
+  }
+
+  /** Keep one route orange and let the rest fall back to pale blue. */
+  highlight(index: number, amount: number) {
+    this.routes.forEach((route, i) => { route.uniforms.uTone.value += ((i === index ? 1 : 0) - route.uniforms.uTone.value) * amount; });
   }
 
   dispose() { this.disposables.forEach((item) => item.dispose()); }
