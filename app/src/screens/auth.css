@@ -1,0 +1,71 @@
+.gt { position: relative; isolation: isolate; overflow: clip; min-height: 100svh; color: white; background: radial-gradient(80% 60% at 14% -6%, rgb(255 255 255 / 20%), transparent 70%), linear-gradient(180deg, #0b45dc, #2f78fb 50%, #a5caff 82%, #e4f0ff); }
+.gt.is-still { background: linear-gradient(rgb(11 69 220 / 45%), transparent 60%), url('/images/sky.webp') 50% 100% / cover; }
+.gt-canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity 700ms ease; pointer-events: none; }
+.is-ready .gt-canvas { opacity: 1; }
+.gt-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: center; gap: clamp(28px, 5vw, 84px); min-height: 100svh; padding-block: calc(var(--up-header-height) + 24px) 40px; }
+
+.gt-scene { align-self: stretch; display: flex; flex-direction: column; min-width: 0; }
+.gt-line { padding-top: clamp(8px, 4vh, 44px); font: 740 clamp(34px, 4vw, 54px) / 1.02 var(--up-font); font-stretch: 114%; letter-spacing: -0.04em; }
+.gt-line span { display: block; overflow: clip; padding-bottom: 0.18em; margin-bottom: -0.15em; }
+.gt-line i { display: block; font-style: normal; animation: gt-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.gt-line span + span i { animation-delay: 100ms; }
+@keyframes gt-rise { from { transform: translateY(115%); } }
+.gt-slot { flex: 1; min-height: 200px; margin-block: 10px 50px; }
+
+.gt-card-in { min-width: 0; transform-origin: 50% 100%; transform-style: flat; }
+.gt-card { padding: clamp(20px, 2.4vw, 32px); border-radius: 30px; color: var(--up-ink); background: white; box-shadow: 0 40px 90px rgb(10 40 130 / 30%), 0 0 0 7px rgb(255 255 255 / 26%); transition: transform 750ms cubic-bezier(0.5, 0, 0.2, 1), opacity 600ms ease; }
+.is-leaving .gt-card { transform: translateY(26px) scale(0.965); opacity: 0; transition-delay: 320ms; }
+.gt-tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; margin-bottom: 26px; border-radius: 100px; background: #e9f0ff; }
+.gt-tabs a { position: relative; display: grid; place-items: center; min-height: 44px; border-radius: 100px; font: 640 15px / 1.3 var(--up-font); color: var(--up-graphite); transition: color 180ms ease; }
+.gt-tabs a:hover, .gt-tabs a[aria-current] { color: var(--up-ink); }
+.gt-tabs a > span:last-child { position: relative; }
+.gt-tab { position: absolute; inset: 0; border-radius: inherit; background: white; box-shadow: 0 3px 12px rgb(10 40 130 / 15%); }
+.gt-card h1 { font-size: clamp(27px, 2.4vw, 33px); line-height: 1.12; letter-spacing: -0.03em; }
+.gt-about { margin: 7px 0 22px; font-size: 15px; line-height: 1.55; color: var(--up-graphite); }
+
+.gt-field { position: relative; display: flex; align-items: center; gap: 11px; min-height: 54px; margin-top: 7px; padding-inline: 16px 6px; border: 1.5px solid var(--up-rule); border-radius: 16px; background: white; transition: border-color 200ms ease, box-shadow 260ms ease, background-color 200ms ease; }
+.gt-field:hover { border-color: #9dbdff; }
+.gt-field:focus-within { border-color: var(--up-blue); box-shadow: 0 0 0 5px rgb(21 80 240 / 14%); }
+.gt-field > svg { flex: none; color: #5b688f; transition: color 200ms ease, transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.gt-field:focus-within > svg { color: var(--up-blue); transform: rotate(-8deg) scale(1.12); }
+.gt-field input { flex: 1; min-width: 0; height: 50px; background: transparent; font-size: 16px; font-weight: 520; color: var(--up-ink); }
+.gt-field input:focus-visible { outline: none; }
+.gt-field input:-webkit-autofill { box-shadow: 0 0 0 40px white inset; -webkit-text-fill-color: var(--up-ink); }
+.gt-field button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; color: var(--up-graphite); }
+.gt-field button:hover { color: var(--up-blue); background: #eef4ff; }
+/* Room for the focus ring inside the height animation. */
+.gt-clip { overflow: hidden; margin-inline: -7px; padding-inline: 7px; }
+.gt-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; margin-top: 16px; }
+.gt-clip .gt-field { margin-bottom: 7px; }
+.gt-row a, .gt-back a { font-size: 14px; font-weight: 560; color: var(--up-blue); text-decoration: underline; text-underline-offset: 3px; }
+.gt-back { margin-top: 18px; text-align: center; }
+
+.gt-strength { display: flex; align-items: center; gap: 12px; padding-top: 5px; }
+.gt-strength span { flex: 1; height: 6px; overflow: hidden; border-radius: 6px; background: #e1eaff; }
+.gt-strength i { display: block; height: 100%; border-radius: inherit; background: var(--up-blue); transform: scaleX(0); transform-origin: left; transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1), background-color 300ms ease; }
+.gt-strength[data-level='1'] i { transform: scaleX(0.25); background: #d43a48; }
+.gt-strength[data-level='2'] i { transform: scaleX(0.65); }
+.gt-strength[data-level='3'] i { transform: scaleX(1); background: #178a5b; }
+.gt-strength p { font-size: 13.5px; font-weight: 560; color: var(--up-graphite); }
+
+.gt-submit { position: relative; overflow: hidden; width: 100%; min-height: 54px; margin-top: 13px; font-size: 16px; }
+.gt-submit::after { content: ''; position: absolute; inset: 0 auto 0 -45%; width: 34%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 38%), transparent); transform: skewX(-20deg); }
+.gt-submit:hover:not(:disabled)::after { left: 120%; transition: left 720ms ease; }
+.gt-submit svg { transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+.gt-submit:hover svg { transform: translate(3px, -3px); }
+.gt-spin { width: 16px; height: 16px; border: 2.5px solid #a9bff2; border-top-color: var(--up-blue); border-radius: 50%; animation: spin 800ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.gt-or { display: flex; align-items: center; gap: 13px; margin-block: 14px; font-size: 14px; color: var(--up-graphite); }
+.gt-or::before, .gt-or::after { content: ''; flex: 1; height: 1px; background: var(--up-rule); }
+.gt-google { width: 100%; min-height: 52px; font-size: 15px; }
+.gt-google:hover { background: #f1f6ff; border-color: #9dbdff; }
+
+@media (max-width: 860px) {
+  .gt-layout { grid-template-columns: minmax(0, 460px); justify-content: center; align-content: start; gap: 0; min-height: 0; padding-block: calc(var(--up-header-height) + 16px) 60px; }
+  .gt-scene { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .gt-line { padding: 0; font-size: 27px; font-stretch: 105%; }
+  .gt-slot { min-height: 0; height: 150px; margin: 0; }
+  .is-still .gt-slot { height: 84px; }
+  .gt-card { border-radius: 26px; }
+  .gt-tabs { margin-bottom: 20px; }
+}
