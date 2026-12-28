@@ -69,7 +69,7 @@ export default function VisaSimulator() {
   return (
     <div className="up-shell up-interior">
       <div className="mx-auto max-w-3xl">
-        <PageIntro label="Visa interview practice" title="Practice your visa interview." description="Work through common questions for the F-1 US student visa.">
+        <PageIntro level={stage === 'recording' ? 1 : 0} pulse={currentQIndex} scene="mic" label="Visa interview practice" title="Practice your visa interview." description="Work through common questions for the F-1 US student visa.">
           <button type="button" onClick={() => navigate(-1)} className="up-button up-button-outline">
             <ChevronLeft size={17} aria-hidden="true" /> Back
           </button>

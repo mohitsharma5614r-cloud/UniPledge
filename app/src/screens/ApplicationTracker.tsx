@@ -27,7 +27,7 @@ export default function ApplicationTracker() {
 
   return (
     <div className="up-shell up-interior">
-      <PageIntro label="Application tracker" title="My applications" description="Keep an eye on deadlines and move applications through each stage." />
+      <PageIntro scene="clipboard" label="Application tracker" title="My applications" description="Keep an eye on deadlines and move applications through each stage." />
 
       {applications.length === 0 && (
         <section className="up-panel mb-5 p-6 sm:p-8">

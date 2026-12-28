@@ -32,7 +32,7 @@ const openRoles = [
 export default function Careers() {
   return (
     <div className="up-shell up-interior">
-      <PageIntro label="Careers at UniPledge" title="Build for students around the world." description="Help students find universities, understand their options and make a plan for studying abroad." tone="navy" />
+      <PageIntro scene="squad" label="Careers at UniPledge" title="Build for students around the world." description="Help students find universities, understand their options and make a plan for studying abroad." tone="navy" />
 
       {/* Why Join Us */}
       <section className="mb-12">
@@ -42,8 +42,8 @@ export default function Careers() {
             { icon: Coffee, title: 'Remote & Flexible', desc: 'Work from anywhere. We care about what you build, not when or where you log in.' },
             { icon: GraduationCap, title: 'Growth & Equity', desc: 'We are early stage. Join now to get significant equity and grow as the company scales globally.' },
           ].map((perk, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-              className="up-panel p-5 sm:p-7">
+            <motion.div key={i}
+              className="up-panel up-lift p-5 sm:p-7">
               <div className="up-icon-tile mb-4">
                 <perk.icon className="h-5 w-5" aria-hidden="true" />
               </div>

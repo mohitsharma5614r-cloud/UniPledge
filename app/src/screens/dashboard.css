@@ -87,6 +87,7 @@
 .dash-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; height: 100%; min-height: 206px; padding: 20px; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 260ms ease-out, border-color 200ms ease, box-shadow 260ms ease; }
 .dash-card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(260px circle at var(--lx, 50%) var(--ly, 50%), #d3e2ff, transparent 72%); opacity: 0; transition: opacity 260ms ease; }
 .dash-card:hover { border-color: #8fb3ff; box-shadow: 0 24px 50px rgb(10 40 130 / 15%); }
+.dash-card:hover { background-image: none !important; }
 .dash-card:hover::before { opacity: 1; }
 .dash-card-top { display: flex; justify-content: space-between; margin-bottom: 20px; color: var(--up-blue); }
 .dash-card .up-label { color: var(--up-graphite); }

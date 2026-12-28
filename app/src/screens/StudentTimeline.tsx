@@ -1,36 +1,38 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import PageIntro from '@/components/PageIntro';
 import { Heart, MessageCircle, Lightbulb, ChevronRight, Check } from 'lucide-react';
 import { timelineMilestones } from '@/data/channels';
 
 export default function StudentTimeline() {
   const [expandedMilestone, setExpandedMilestone] = useState<string | null>(null);
   const [isFollowing, setIsFollowing] = useState(false);
+  const route = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: route, offset: ['start 65%', 'end 70%'] });
+  const flown = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
+  const planeTop = useTransform(flown, (value) => `${value * 100}%`);
 
   return (
     <div className="up-shell up-interior">
       <div className="max-w-3xl mx-auto">
-        {/* Profile Header */}
-        <div className="up-page-intro-navy px-5 py-7 text-center sm:p-8" style={{ backgroundImage: "linear-gradient(rgb(21 80 240 / 88%), rgb(21 80 240 / 70%)), url('/images/sky.webp')" }}>
-          <img src="/images/mentor-avatar.jpg" alt="Mohit Sharma" className="w-20 h-20 rounded-full mx-auto border-[3px] object-cover" style={{ borderColor: 'rgba(255,255,255,0.3)' }} />
-          <p className="mt-4 font-mono text-sm font-semibold text-white">Student timeline</p>
-          <h1 className="up-display mt-2 ">Mohit Sharma</h1>
-          <p className="mt-2 text-base text-white">University of Padua &middot; Computer Science &middot; Italy</p>
-          <div className="flex items-center justify-center gap-4 mt-2 text-sm font-medium text-white">
-            <span>12 followers</span>
-            <span>3.2K views</span>
-          </div>
-          <button onClick={() => setIsFollowing(!isFollowing)}
-            className={`up-button mt-5 ${isFollowing ? 'up-button-dark' : 'up-light'}`}>
+        <PageIntro
+          scene="mountain" pulse={isFollowing ? 1 : 0} tone="navy" label="Student timeline" title="Mohit Sharma"
+          description={<>University of Padua &middot; Computer Science &middot; Italy<br />12 followers &middot; 3.2K views</>}
+          media={<img src="/images/mentor-avatar.jpg" alt="Mohit Sharma" className="h-16 w-16 shrink-0 rounded-full border-[3px] border-white/40 object-cover sm:h-20 sm:w-20" />}
+        >
+          <button type="button" onClick={() => setIsFollowing(!isFollowing)} className={`up-button ${isFollowing ? 'up-button-dark' : 'up-light'}`}>
             {isFollowing ? <><Check className="w-4 h-4" /> Following</> : 'Follow journey'}
           </button>
-        </div>
+        </PageIntro>
 
         {/* Timeline */}
-        <div className="mt-10 relative">
-          {/* Center line */}
-          <div className="absolute left-[19px] md:left-1/2 md:-translate-x-[1px] top-0 bottom-0 w-0.5" style={{ backgroundColor: 'var(--surface-secondary)' }}>
-            <motion.div className="w-full" style={{ backgroundColor: 'var(--primary-color)' }} initial={{ height: 0 }} whileInView={{ height: '70%' }} viewport={{ once: true }} transition={{ duration: 1.5, ease: 'easeInOut' }} />
+        <div ref={route} className="mt-10 relative overflow-x-clip pb-6">
+          {/* Route: drawn by scrolling, with the plane at its tip */}
+          <div className="absolute left-[19px] md:left-1/2 md:-translate-x-[1px] top-0 bottom-0 w-0.5 bg-[var(--up-periwinkle)]" aria-hidden="true">
+            <motion.div className="h-full w-full origin-top bg-[var(--up-orange)]" style={{ scaleY: flown }} />
+            <motion.svg viewBox="0 0 40 40" className="absolute left-1/2 z-20 -ml-[19px] -mt-[22px] h-[38px] w-[38px] drop-shadow-md" style={{ top: planeTop }}>
+              <path d="M20 38 L5 4 L20 12 Z" fill="#1550f0" /><path d="M20 38 L20 12 L35 4 Z" fill="#0b3cc4" />
+            </motion.svg>
           </div>
 
           <div className="space-y-8">
@@ -41,7 +43,7 @@ export default function StudentTimeline() {
               const isFuture = milestone.status === 'future';
 
               return (
-                <motion.div key={milestone.id} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-50px' }} transition={{ delay: i * 0.1 }}
+                <motion.div key={milestone.id} initial={{ opacity: 0, x: isLeft ? 60 : -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                   className={`flex gap-4 relative ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
 
                   {/* Node */}

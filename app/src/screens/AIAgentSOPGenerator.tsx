@@ -1,3 +1,4 @@
+import PageIntro from '@/components/PageIntro';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, ShieldCheck, FileCheck, FileText, CheckCircle2, DollarSign, Key, Plane, Compass, ChevronRight, Copy } from 'lucide-react';
@@ -213,11 +214,7 @@ export default function AIAgentSOPGenerator() {
     <div className="up-shell up-interior min-h-screen">
       <div className="max-w-5xl mx-auto">
         
-        <header className="up-page-heading">
-          <p className="up-label">AI Consultant</p>
-          <h1 className="up-display">Build your study plan.</h1>
-          <p>Get a roadmap for your applications, draft a statement of purpose and prepare for funding and visa requirements.</p>
-        </header>
+        <PageIntro scene="pencil" label="AI Consultant" title="Build your study plan." description="Get a roadmap for your applications, draft a statement of purpose and prepare for funding and visa requirements." />
 
         <AnimatePresence mode="wait">
           

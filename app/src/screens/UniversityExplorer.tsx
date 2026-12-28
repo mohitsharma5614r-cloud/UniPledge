@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, Bookmark, ChevronDown, Compass, MapPin, Search } from 'lucide-react';
+import { ArrowUpRight, Bookmark, ChevronDown, MapPin, Search } from 'lucide-react';
 import { universities } from '@/data/universities';
 import { UniversityDetailSheet } from '@/components/UniversityDetailSheet';
 import CampusImage from '@/components/CampusImage';
 import { useAppStore } from '@/store/useAppStore';
+import PageIntro from '@/components/PageIntro';
+import { morph, morphName } from '@/lib/morph';
 import './explorer.css';
 
 const countries = Array.from(new Set(universities.map(({ country }) => country))).sort();
@@ -52,12 +54,7 @@ export default function UniversityExplorer() {
 
   return (
     <div className="up-shell up-interior explorer">
-      <header className="explorer-header">
-        <Compass className="explorer-compass" size={230} strokeWidth={0.45} aria-hidden="true" />
-        <p className="up-label">University explorer</p>
-        <h1 className="up-display">Find your place.</h1>
-        <p>Compare programs, tuition and funding across universities abroad.</p>
-      </header>
+      <PageIntro scene="campus" className="explorer-intro" label="University explorer" title="Find your place." description="Compare programs, tuition and funding across universities abroad." tone="navy" />
 
       <div className="up-panel explorer-search p-4 sm:p-5" role="search" aria-label="University search">
         <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(175px,0.28fr)]">
@@ -82,7 +79,7 @@ export default function UniversityExplorer() {
 
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by study area or funding">
           {filters.map((filter) => (
-            <button type="button" className="up-filter" key={filter} aria-pressed={activeFilter === filter} onClick={() => setActiveFilter(filter)}>{filter}</button>
+            <button type="button" className="up-filter" key={filter} aria-pressed={activeFilter === filter} onClick={() => morph(() => setActiveFilter(filter))}>{filter}</button>
           ))}
         </div>
       </div>
@@ -97,7 +94,7 @@ export default function UniversityExplorer() {
       {filtered.length ? (
         <div className="grid grid-cols-1 gap-4 min-[570px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((uni, index) => (
-            <article key={uni.id} className="up-panel up-university-card up-lift relative flex min-w-0 flex-col overflow-hidden">
+            <article key={uni.id} style={morphName(uni.id, index)} className="up-panel up-university-card up-lift relative flex min-w-0 flex-col overflow-hidden">
               <div className="explorer-card-image relative aspect-[1.65] overflow-hidden bg-[var(--up-periwinkle)]">
                 <CampusImage src={uni.image} lazy={index >= 4} />
                 {uni.photoCredit?.context && <span className="explorer-photo-context">{uni.photoCredit.context}</span>}

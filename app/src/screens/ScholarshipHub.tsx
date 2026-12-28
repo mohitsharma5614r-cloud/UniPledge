@@ -1,3 +1,5 @@
+import PageIntro from '@/components/PageIntro';
+import { CountUp } from '@/components/dashboard/motion';
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, ChevronDown, AlertTriangle, ArrowRight, Banknote, Calendar, Circle, FileText, Clock, ShieldCheck, CreditCard, Building2, Lock } from 'lucide-react';
@@ -71,20 +73,16 @@ export default function ScholarshipHub() {
   return (
     <div className="up-shell up-interior">
       <div className="mx-auto max-w-6xl">
-        <header className="up-page-heading">
-          <p className="up-label">Scholarship directory</p>
-          <h1 className="up-display">Fund your next chapter.</h1>
-          <p>Find awards by country, university and course. Compare eligibility, deadlines and application steps.</p>
-        </header>
+        <PageIntro scene="cap" label="Scholarship directory" title="Fund your next chapter." description="Find awards by country, university and course. Compare eligibility, deadlines and application steps." tone="navy" />
 
         <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div className="up-panel p-5">
             <p className="up-label text-[var(--up-graphite)]">Funding listings</p>
-            <p className="mt-2 font-display text-4xl leading-none">{scholarships.length}</p>
+            <p className="mt-2 font-display text-4xl leading-none"><CountUp value={scholarships.length} /></p>
           </div>
           <div className="up-panel p-5">
             <p className="up-label text-[var(--up-graphite)]">Countries covered</p>
-            <p className="mt-2 font-display text-4xl leading-none">{countries.length - 1}</p>
+            <p className="mt-2 font-display text-4xl leading-none"><CountUp value={countries.length - 1} /></p>
           </div>
           <div className="up-panel col-span-2 flex flex-wrap items-center justify-between gap-x-3 !border-[#bcccf2] !bg-[#e4edff] px-5 py-2 sm:col-span-1 sm:block sm:py-5">
             <p className="up-label text-[var(--up-blue)]">Applying in Italy?</p>

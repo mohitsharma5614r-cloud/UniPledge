@@ -5,6 +5,7 @@ import {
   Landmark, BadgePercent, Coins, AlertCircle, ArrowUpRight, CheckCircle2, ExternalLink 
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import PageIntro from '@/components/PageIntro';
 
 type FundingRoute = {
   id: string;
@@ -146,11 +147,7 @@ export default function FundingGuide() {
 
   return (
     <div className="up-shell up-interior min-h-screen">
-      <header className="up-page-heading">
-        <p className="up-label">Funding guide</p>
-        <h1 className="up-display">Make a funding plan.</h1>
-        <p>Compare ways to pay for tuition and living costs, including scholarships, loans and part-time work.</p>
-      </header>
+      <PageIntro scene="coins" level={fundingRoutes.findIndex(({ id }) => id === activeRoute) / (fundingRoutes.length - 1)} label="Funding guide" title="Make a funding plan." description="Compare ways to pay for tuition and living costs, including scholarships, loans and part-time work." tone="navy" />
 
       <div className="grid lg:grid-cols-12 gap-8">
         {/* Left Sidebar: Route Selector */}
@@ -160,7 +157,7 @@ export default function FundingGuide() {
               key={route.id}
               onClick={() => setActiveRoute(route.id)}
               aria-pressed={activeRoute === route.id}
-              className="flex items-start gap-4 p-4 rounded-2xl text-left transition-colors border"
+              className="up-route flex items-start gap-4 p-4 rounded-2xl text-left border"
               style={{
                 backgroundColor: activeRoute === route.id ? 'var(--up-blue-soft)' : 'var(--surface)',
                 borderColor: activeRoute === route.id ? 'var(--up-blue)' : 'var(--border)',

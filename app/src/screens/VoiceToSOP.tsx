@@ -46,7 +46,7 @@ I am applying to your esteemed Master's program because of your pioneering resea
   return (
     <div className="up-shell up-interior">
       <div className="mx-auto max-w-3xl">
-        <PageIntro label="Voice to SOP" title="Start your statement of purpose." description="Speak through your goals and turn those ideas into a draft you can revise.">
+        <PageIntro level={stage === 'recording' ? 1 : 0} scene="mic" label="Voice to SOP" title="Start your statement of purpose." description="Speak through your goals and turn those ideas into a draft you can revise.">
           <button type="button" onClick={() => navigate(-1)} className="up-button up-button-outline">
             <ChevronLeft size={17} aria-hidden="true" /> Back
           </button>

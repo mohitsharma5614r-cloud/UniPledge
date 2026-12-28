@@ -31,7 +31,7 @@ export default function SeniorConnect() {
 
   return (
     <div className="up-shell up-interior">
-      <PageIntro label="Student mentors" title="Talk to someone who’s been there." description="Find a mentor by university, course or name. Compare session options before choosing a time." tone="navy">
+      <PageIntro scene="signpost" label="Student mentors" title="Talk to someone who’s been there." description="Find a mentor by university, course or name. Compare session options before choosing a time." tone="navy">
         <button type="button" className="up-button up-light" onClick={() => setShowMentorModal(true)}>
           Apply as a mentor
         </button>
@@ -53,8 +53,8 @@ export default function SeniorConnect() {
 
         {/* Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
-          {filtered.map((m, i) => (
-            <motion.div key={m.id} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.08 }}
+          {filtered.map((m) => (
+            <motion.div key={m.id}
               className="up-panel up-lift p-5 sm:p-6">
               <div className="flex items-center gap-4">
                 <img src={m.avatar} alt="" className="h-16 w-16 shrink-0 rounded-full bg-[var(--up-periwinkle)] object-cover" />

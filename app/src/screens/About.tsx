@@ -11,7 +11,7 @@ const steps = [
 export default function About() {
   return (
     <div className="up-shell up-interior">
-      <PageIntro label="About UniPledge" title="Study abroad with a clearer plan." description="UniPledge brings university research, funding options and application tools together for students planning a degree abroad." tone="navy">
+      <PageIntro scene="globe" label="About UniPledge" title="Study abroad with a clearer plan." description="UniPledge brings university research, funding options and application tools together for students planning a degree abroad." tone="navy">
         <Link to="/explore" className="up-button up-light">Explore universities <ArrowUpRight size={17} aria-hidden="true" /></Link>
       </PageIntro>
 
@@ -37,7 +37,7 @@ export default function About() {
         <h2 id="about-tools" className="up-section-title mb-5">Tools for each step</h2>
         <div className="grid gap-4 md:grid-cols-3">
           {steps.map(({ icon: Icon, title, description, to }) => (
-            <Link to={to} key={to} className="up-panel flex flex-col gap-3 p-5 hover:!border-[var(--up-blue)] sm:p-6">
+            <Link to={to} key={to} className="up-panel up-lift flex flex-col gap-3 p-5 hover:!border-[var(--up-blue)] sm:p-6">
               <span className="up-icon-tile"><Icon size={22} aria-hidden="true" /></span>
               <h3 className="font-display text-3xl leading-none">{title}</h3>
               <p className="text-sm leading-relaxed text-[var(--up-graphite)]">{description}</p>

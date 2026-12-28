@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { MapPin, Bookmark, Briefcase, Clock, FlaskConical, UserCheck, Check } from 'lucide-react';
 import { jobs } from '@/data/jobs';
 import PageIntro from '@/components/PageIntro';
+import { morph, morphName } from '@/lib/morph';
 
 const tabs = [
   { key: 'internship', label: 'Internships', icon: Briefcase },
@@ -25,11 +26,11 @@ export default function JobsInternships() {
 
   return (
     <div className="up-shell up-interior">
-      <PageIntro label="Jobs and internships" title="Find your next opportunity." description="Browse internships, part-time jobs, research roles and graduate positions for international students." tone="navy" />
+      <PageIntro pulse={applied.size} scene="briefcase" label="Jobs and internships" title="Find your next opportunity." description="Browse internships, part-time jobs, research roles and graduate positions for international students." tone="navy" />
 
       <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Opportunity type">
         {tabs.map(({ key, label, icon: Icon }) => (
-          <button type="button" key={key} aria-pressed={activeTab === key} onClick={() => setActiveTab(key)} className="up-filter inline-flex items-center gap-2">
+          <button type="button" key={key} aria-pressed={activeTab === key} onClick={() => morph(() => setActiveTab(key))} className="up-filter inline-flex items-center gap-2">
             <Icon size={15} aria-hidden="true" /> {label}
           </button>
         ))}
@@ -44,8 +45,8 @@ export default function JobsInternships() {
       )}
 
       <div className="grid gap-4 md:grid-cols-2">
-        {filtered.map((job) => (
-          <article key={job.id} className="up-panel flex min-w-0 flex-col gap-4 p-5 sm:p-6">
+        {filtered.map((job, i) => (
+          <article key={job.id} style={morphName(job.id, i)} className="up-panel up-lift flex min-w-0 flex-col gap-4 p-5 sm:p-6">
             <div className="flex items-start gap-3">
               <span className="up-icon-tile font-mono text-xs font-medium" aria-hidden="true">{job.logo}</span>
               <div className="min-w-0 flex-1">
