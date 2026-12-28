@@ -76,7 +76,7 @@ export function createStage(canvas: HTMLCanvasElement, slotElement: HTMLElement)
         slow = 0; sampled = 0;
       }
     }
-    state.dt = Math.min(0.05, gap / 1000);
+    state.dt = Math.min(0.05, Math.max(0, gap / 1000)); // The first frame can predate wake().
     state.time = now / 1000;
     const follow = damp(3, state.dt);
     state.drift.x += (pointer.x - state.drift.x) * follow;
