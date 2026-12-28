@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, FileText, AlertTriangle, ChevronDown, CheckCircle2, Circle, GraduationCap, Banknote, HelpCircle, ArrowRight, Mic } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import PageIntro from '@/components/PageIntro';
 import { visaGuides } from '@/data/visaGuides';
 
 export default function VisaCenter() {
@@ -22,11 +23,7 @@ export default function VisaCenter() {
   return (
     <div className="up-shell up-interior min-h-screen">
       <div className="mx-auto max-w-6xl">
-        <header className="up-page-heading">
-          <p className="up-label">Student visa guides</p>
-          <h1 className="up-display">Prepare for your visa.</h1>
-          <p>Review application steps, timelines and document checklists by country.</p>
-        </header>
+        <PageIntro scene="passport" level={completedCount / currentGuide.documents.length} label="Student visa guides" title="Prepare for your visa." description="Review application steps, timelines and document checklists by country. Tick off a document and it gets stamped in the passport." tone="navy" />
 
           {/* Country Selector */}
           <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Visa guide country">
@@ -44,20 +41,20 @@ export default function VisaCenter() {
 
         {/* Dynamic Stats Board */}
         <div className="grid md:grid-cols-3 gap-4 mb-8">
-          <div className="p-5 rounded-2xl border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
+          <div className="up-panel p-5">
             <p className="text-sm font-medium mb-1" style={{ color: 'var(--text-tertiary)' }}>Approval rate</p>
             <div className="flex items-baseline gap-2">
               <span className="font-display text-2xl font-bold" style={{ color: 'var(--success)' }}>{currentGuide.approvalProbability}%</span>
               <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>estimate</span>
             </div>
           </div>
-          <div className="p-5 rounded-2xl border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
+          <div className="up-panel p-5">
             <p className="text-sm font-medium mb-1" style={{ color: 'var(--text-tertiary)' }}>Typical timeline</p>
             <div className="flex items-baseline gap-2">
               <span className="font-display text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>{currentGuide.expectedTimeline}</span>
             </div>
           </div>
-          <div className="p-5 rounded-2xl border" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
+          <div className="up-panel p-5">
             <p className="text-sm font-medium mb-1" style={{ color: 'var(--text-tertiary)' }}>Visa fees</p>
             <div className="flex items-baseline gap-2">
               <span className="font-display text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>{currentGuide.totalCost}</span>
@@ -76,7 +73,7 @@ export default function VisaCenter() {
               </h2>
               <div className="space-y-4">
                 {currentGuide.steps.map((step, i) => (
-                  <div key={i} className="flex gap-4 p-4 rounded-xl border relative overflow-hidden" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
+                  <div key={i} className="up-panel flex gap-4 p-4 relative overflow-hidden" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
                     <div className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0" style={{ backgroundColor: '#e4edff', color: 'var(--primary-color)' }}>
                       {step.step}
                     </div>
@@ -114,8 +111,8 @@ export default function VisaCenter() {
                   
                   return (
                     <div key={doc.id} className="rounded-xl border transition-all" style={{ backgroundColor: isDone ? 'rgba(16,185,129,0.05)' : 'var(--surface)', borderColor: isDone ? 'rgba(16,185,129,0.3)' : 'var(--border)' }}>
-                      <div className="p-4 flex items-center justify-between cursor-pointer" onClick={() => setExpandedDocId(isExpanded ? null : doc.id)}>
-                        <div className="flex items-center gap-3">
+                      <div className="p-4 flex items-center justify-between gap-3 cursor-pointer" onClick={() => setExpandedDocId(isExpanded ? null : doc.id)}>
+                        <div className="mr-auto flex items-center gap-3">
                           <button type="button" aria-label={`Mark ${doc.name} as ready`} aria-pressed={isDone} onClick={(e) => toggleDoc(doc.id, e)} className="flex-shrink-0 transition-transform active:scale-90">
                             {isDone ? <CheckCircle2 className="w-6 h-6 text-emerald-500" /> : <Circle className="w-6 h-6 text-zinc-400" />}
                           </button>
@@ -124,6 +121,7 @@ export default function VisaCenter() {
                             {doc.isMandatory && !isDone && <span className="text-sm font-medium text-[var(--danger)]">Required</span>}
                           </div>
                         </div>
+                        {isDone && <span className="up-stamp" aria-hidden="true">Ready</span>}
                         <ChevronDown className={`w-5 h-5 transition-transform text-zinc-400 ${isExpanded ? 'rotate-180' : ''}`} />
                       </div>
                       

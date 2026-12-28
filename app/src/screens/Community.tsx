@@ -36,7 +36,7 @@ export default function Community() {
 
   return (
     <div className="up-shell up-interior min-h-screen">
-      <PageIntro label="Student community" title="Find your people." description="Ask questions and share what you’re learning with other students planning a move abroad." tone="navy" />
+      <PageIntro pulse={communityPosts.length} scene="bubbles" label="Student community" title="Find your people." description="Ask questions and share what you’re learning with other students planning a move abroad." tone="navy" />
 
       <div className="grid items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-8">
         <aside className="min-w-0 space-y-5 lg:sticky lg:top-28">
@@ -109,7 +109,7 @@ export default function Community() {
                 const isLong = post.content.length > 300;
                 const isExpanded = expandedPost === post.id;
                 return (
-                  <motion.article key={post.id} layout initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className="up-panel p-5 sm:p-6">
+                  <motion.article key={post.id} layout initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className="up-panel up-community-post p-5 sm:p-6">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-3">
                         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[var(--up-periwinkle)] text-sm font-bold text-[var(--up-ink)]">{post.author.avatar}</span>

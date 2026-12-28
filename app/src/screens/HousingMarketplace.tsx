@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Shield, Star, Wifi, WashingMachine, UtensilsCrossed, Wind, ChevronLeft, ChevronRight, ArrowUpRight, BadgeCheck, Check } from 'lucide-react';
 import { housingListings } from '@/data/housing';
 import PageIntro from '@/components/PageIntro';
+import { morph, morphName } from '@/lib/morph';
 
 const featureIcons: Record<string, React.ElementType> = { Wifi, 'Washing Machine': WashingMachine, Kitchen: UtensilsCrossed, AC: Wind };
 
@@ -46,7 +47,7 @@ export default function HousingMarketplace() {
 
   return (
     <div className="up-shell up-interior">
-      <PageIntro label="Student housing" title="Find a place to live." description="Browse rental listings by country and city, and compare rent, deposits and included amenities." tone="navy" />
+      <PageIntro scene="house" label="Student housing" title="Find a place to live." description="Browse rental listings by country and city, and compare rent, deposits and included amenities." tone="navy" />
 
       <div className="up-panel mb-6 grid items-end gap-4 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-[1fr_1fr_auto]">
         <div>
@@ -64,7 +65,7 @@ export default function HousingMarketplace() {
         </div>
         <div role="group" aria-label="Listing view" className="flex flex-wrap gap-2 sm:col-span-2 lg:col-span-1">
           {(['list', 'map'] as const).map((view) => (
-            <button type="button" className="up-filter" aria-pressed={viewMode === view} key={view} onClick={() => setViewMode(view)}>
+            <button type="button" className="up-filter" aria-pressed={viewMode === view} key={view} onClick={() => morph(() => setViewMode(view))}>
               {view === 'list' ? 'List' : 'Map'}
             </button>
           ))}
@@ -78,7 +79,7 @@ export default function HousingMarketplace() {
         {viewMode === 'list' ? (
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {filteredListings.length > 0 ? filteredListings.map((listing, i) => (
-              <motion.div key={listing.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }}
+              <motion.div key={listing.id} style={morphName(listing.id, i)}
                 className="up-panel up-university-card up-lift relative overflow-hidden">
                 <div className="relative aspect-[1.7] bg-[var(--up-periwinkle)]">
                   <img src={listing.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
@@ -125,8 +126,8 @@ export default function HousingMarketplace() {
           <div className="rounded-2xl overflow-hidden h-96 relative border" style={{ backgroundColor: 'var(--surface-secondary)', borderColor: 'var(--border)' }}>
             <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'linear-gradient(#ccc 1px, transparent 1px), linear-gradient(90deg, #ccc 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
             {filteredListings.map((l, i) => (
-              <button type="button" aria-label={l.title} key={l.id} className="absolute min-h-[36px] rounded-full px-3 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105"
-                style={{ backgroundColor: 'var(--primary-color)', left: `${4 + (i * 70) / Math.max(filteredListings.length - 1, 1)}%`, top: `${30 + (i % 3) * 20}%` }}
+              <button type="button" aria-label={l.title} key={l.id} className="up-pin absolute min-h-[36px] rounded-full px-3 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105"
+                style={{ animationDelay: `${i * 70}ms`, backgroundColor: 'var(--primary-color)', left: `${4 + (i * 70) / Math.max(filteredListings.length - 1, 1)}%`, top: `${30 + (i % 3) * 20}%` }}
                 onClick={() => setSelected(l.id)}>
                 &#x20AC;{l.price}
               </button>

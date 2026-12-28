@@ -3,6 +3,8 @@ import { ArrowUpRight, Award, ChevronRight, GraduationCap, Globe, LogOut, Mail, 
 import { useAppStore } from '@/store/useAppStore';
 import { useUnlock } from '@/context/UnlockContext';
 import { useAuth } from '@/context/AuthContext';
+import PageIntro from '@/components/PageIntro';
+import { CountUp } from '@/components/dashboard/motion';
 import AccountAvatar from '@/components/AccountAvatar';
 
 export default function Profile() {
@@ -13,27 +15,23 @@ export default function Profile() {
   const preferredCountries = userProfile.countryPreference ?? [];
 
   const stats = [
-    { label: '10th grade', value: `${userProfile.tenthPercent}%`, icon: Award },
-    { label: '12th grade', value: `${userProfile.twelfthPercent}%`, icon: GraduationCap },
+    { label: '10th grade', value: <><CountUp value={userProfile.tenthPercent} />%</>, icon: Award },
+    { label: '12th grade', value: <><CountUp value={userProfile.twelfthPercent} />%</>, icon: GraduationCap },
     { label: 'IELTS', value: userProfile.ieltsScore, icon: Globe },
-    { label: 'Annual budget', value: `$${userProfile.budget}k`, icon: Wallet },
+    { label: 'Annual budget', value: <>$<CountUp value={userProfile.budget} />k</>, icon: Wallet },
   ];
 
   return (
     <div className="up-shell up-interior">
-      <header className="up-page-intro-navy mb-6 flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
-        <div className="flex w-full min-w-0 items-center gap-3 sm:gap-5 md:w-auto md:flex-1">
-          <AccountAvatar src={userProfile.avatar} name={displayName} className="h-14 w-14 border-2 border-white/40 sm:h-20 sm:w-20" />
-          <div className="min-w-0 flex-1">
-            <p className="up-label mb-2">Your UniPledge profile</p>
-            <h1 className="up-display break-words">{displayName}</h1>
-            {user?.email && <p className="mt-2 flex min-w-0 items-center gap-2 text-sm text-[#e4edff]"><Mail size={15} className="shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{user.email}</span></p>}
-          </div>
-        </div>
+      <PageIntro
+        scene="passport" level={0.4} tone="navy" label="Your UniPledge profile" title={displayName}
+        description={user?.email && <span className="flex min-w-0 items-center gap-2"><Mail size={15} className="shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{user.email}</span></span>}
+        media={<AccountAvatar src={userProfile.avatar} name={displayName} className="h-14 w-14 shrink-0 border-2 border-white/40 sm:h-20 sm:w-20" />}
+      >
         <Link to={isUnlocked ? '/settings' : '/pricing'} className="up-button shrink-0 up-light">
           <ShieldCheck size={17} aria-hidden="true" /> {isUnlocked ? 'Private client plan' : 'View plans'}
         </Link>
-      </header>
+      </PageIntro>
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <section className="up-panel p-5 sm:p-7" aria-labelledby="profile-academic">

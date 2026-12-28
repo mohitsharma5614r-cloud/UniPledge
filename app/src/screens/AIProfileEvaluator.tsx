@@ -47,7 +47,7 @@ export default function AIProfileEvaluator() {
   return (
     <div className="up-shell up-interior">
       <div className="mx-auto max-w-3xl">
-        <PageIntro label="AI profile evaluator" title="See how your profile fits." description="Review university suggestions based on your academic background.">
+        <PageIntro level={(step - 1) / 4} pulse={step - 1} scene="compass" label="AI profile evaluator" title="See how your profile fits." description="Review university suggestions based on your academic background.">
           <button type="button" onClick={() => navigate(-1)} className="up-button up-button-outline">
             <ChevronLeft size={17} aria-hidden="true" /> Back
           </button>

@@ -36,8 +36,9 @@ export function CountUp({ value }: { value: number }) {
   const seen = useInView(root, { once: true });
   const reduced = useReducedMotion();
   useEffect(() => {
-    if (!seen || reduced) return;
-    const count = animate(0, value, { duration: 1.1, ease: 'easeOut', onUpdate: (n) => { root.current!.textContent = String(Math.round(n)); } });
+    const node = root.current;
+    if (!node || !seen || reduced) return;
+    const count = animate(0, value, { duration: 1.1, ease: 'easeOut', onUpdate: (n) => { node.textContent = String(Math.round(n)); } });
     return () => count.stop();
   }, [seen, reduced, value]);
   return <span ref={root}>{value}</span>;

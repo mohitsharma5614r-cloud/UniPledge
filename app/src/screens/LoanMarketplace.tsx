@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Landmark, CheckCircle2, ArrowUpRight } from 'lucide-react';
 import { useUnlock } from '@/context/UnlockContext';
 import { Link } from 'react-router-dom';
@@ -34,6 +34,21 @@ const lenders = [
   }
 ];
 
+/** Digits roll to the new amount instead of jumping. */
+function Rolling({ value }: { value: number }) {
+  return (
+    <span className="up-rolling">
+      <span className="sr-only">{value.toLocaleString('en-IN')}</span>
+      {[...value.toLocaleString('en-IN')].map((char, i, all) => {
+        const place = all.length - i; // Keyed from the right, so units stay units.
+        return /\d/.test(char)
+          ? <span key={place} aria-hidden="true" className="up-digit"><i style={{ transform: `translateY(${-Number(char) * 10}%)` }}>{Array.from({ length: 10 }, (_, n) => <b key={n}>{n}</b>)}</i></span>
+          : <span key={place} aria-hidden="true">{char}</span>;
+      })}
+    </span>
+  );
+}
+
 export default function LoanMarketplace() {
   const { isUnlocked } = useUnlock();
   
@@ -57,7 +72,7 @@ export default function LoanMarketplace() {
 
   return (
     <div className="up-shell up-interior">
-      <PageIntro label="Education loans" title="Plan how to pay for your degree." description="Compare education lenders and estimate what monthly repayments could look like." tone="navy" />
+      <PageIntro level={Math.min(1, amount / 15000000)} scene="coins" label="Education loans" title="Plan how to pay for your degree." description="Compare education lenders and estimate what monthly repayments could look like." tone="navy" />
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
         <section aria-labelledby="lenders-title" className="space-y-4">
           <h2 id="lenders-title" className="up-section-title">Education lenders</h2>
@@ -111,13 +126,15 @@ export default function LoanMarketplace() {
                   <output htmlFor={id} className="font-mono text-xs">{display}</output>
                 </div>
                 <input id={id} type="range" min={min} max={max} step={step} value={value}
-                  onChange={(event) => setValue(Number(event.target.value))} className="h-6 w-full cursor-pointer accent-[#bacbff] focus-visible:outline-white" />
+                  onChange={(event) => setValue(Number(event.target.value))} className="h-6 w-full cursor-pointer accent-[#bacbff] focus-visible:outline-white up-range" style={{ '--fill': `${((value - min) / (max - min)) * 100}%` } as CSSProperties} />
               </div>
             ))}
           </div>
           <div className="border-t border-white/25 pt-4">
             <p className="up-label text-[#e4edff]">Estimated monthly payment</p>
-            <p className="mt-2 font-display text-5xl leading-none" aria-live="polite">₹{Math.round(emi).toLocaleString('en-IN')}</p>
+            <p className="mt-2 font-display text-5xl leading-none" aria-live="polite">₹<Rolling value={Math.round(emi)} /></p>
+            <div className="up-split" role="img" aria-label={`Interest is ${Math.round((totalInterest / totalPayment) * 100)}% of everything you repay`}><i style={{ flexGrow: amount }} /><i style={{ flexGrow: totalInterest }} /></div>
+            <p className="text-xs text-[#e4edff]"><b className="font-semibold text-[#ff9a6c]">{Math.round((totalInterest / totalPayment) * 100)}%</b> of what you repay is interest</p>
             <dl className="mt-4 grid gap-2 text-sm">
               {[['Principal', amount], ['Estimated interest', totalInterest], ['Estimated total', totalPayment]].map(([label, value]) => (
                 <div key={label} className="flex flex-wrap justify-between gap-x-3 gap-y-1">

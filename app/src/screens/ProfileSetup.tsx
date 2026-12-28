@@ -124,7 +124,7 @@ export default function ProfileSetup() {
         className="up-shell min-h-screen py-8 sm:py-12">
         <div className="max-w-5xl mx-auto">
           
-          <PageIntro label="Study profile" title="Your profile assessment" description="Review suggested universities and next steps for your applications." />
+          <PageIntro scene="compass" label="Study profile" title="Your profile assessment" description="Review suggested universities and next steps for your applications." />
 
           <div className="up-panel mb-5 p-5 sm:p-7">
             <h3 className="text-xs font-bold text-zinc-500 mb-3">Summary</h3>
@@ -178,7 +178,7 @@ export default function ProfileSetup() {
   return (
     <div className="up-shell min-h-screen py-8 sm:py-12">
       <div className="mx-auto max-w-3xl">
-        <PageIntro label="UniPledge setup" title="Build your study profile." description="Tell us where you want to study, your budget and academic background." />
+        <PageIntro scene="compass" label="UniPledge setup" title="Build your study profile." description="Tell us where you want to study, your budget and academic background." />
 
         <ol className="mb-4 grid grid-cols-[1.25fr_1fr_1.1fr] gap-2 text-sm" aria-label="Profile setup steps">
           {['Destinations', 'Budget', 'Academics'].map((label, index) => (

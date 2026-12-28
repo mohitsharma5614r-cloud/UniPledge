@@ -42,7 +42,7 @@ export default function Settings() {
   return (
     <div className="up-shell up-interior">
       <div className="mx-auto max-w-6xl">
-        <PageIntro label="Your account" title="Settings" description="Manage your profile, notification preferences and plan." />
+        <PageIntro scene="gears" label="Your account" title="Settings" description="Manage your profile, notification preferences and plan." />
 
         <div className="flex flex-col lg:flex-row gap-8">
           

@@ -5,7 +5,7 @@ export default function Privacy() {
   return (
     <div className="up-shell up-interior">
       <div className="mx-auto max-w-4xl">
-        <PageIntro label="UniPledge policies" title="Privacy Policy" description={<>Last updated {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</>} />
+        <PageIntro scene="shield" label="UniPledge policies" title="Privacy Policy" description={<>Last updated {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</>} />
 
         <div className="up-panel up-readable space-y-6 p-5 sm:p-8">
           <section>

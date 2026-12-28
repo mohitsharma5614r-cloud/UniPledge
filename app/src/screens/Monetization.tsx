@@ -111,10 +111,10 @@ export default function Monetization() {
 
   return (
     <div className="up-shell up-interior">
-      <PageIntro label="UniPledge pricing" title="Choose your level of support." description="Start with the university explorer and scholarship listings, or get more guidance for your applications." tone="navy" />
+      <PageIntro scene="passes" label="UniPledge pricing" title="Choose your level of support." description="Start with the university explorer and scholarship listings, or get more guidance for your applications." tone="navy" />
 
       <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-        <section className="up-panel flex flex-col p-6 sm:p-9" aria-labelledby="free-plan">
+        <section className="up-panel up-lift flex flex-col p-6 sm:p-9" aria-labelledby="free-plan">
           <div className="mb-6 border-b border-[var(--up-rule)] pb-5">
             <h2 id="free-plan" className="up-label text-[var(--up-blue)]">Free access</h2>
             <p className="mt-2 font-display text-6xl leading-none">₹0</p>
@@ -128,7 +128,7 @@ export default function Monetization() {
           <Link to="/explore" className="up-button up-button-outline mt-auto w-full">Explore universities</Link>
         </section>
 
-        <section className="up-panel flex flex-col !border-[#bdcbee] !bg-[#e9eefb] p-6 sm:p-9" aria-labelledby="paid-plan">
+        <section className="up-panel up-lift up-featured flex flex-col !bg-[#e9eefb] p-6 sm:p-9" aria-labelledby="paid-plan">
           <div className="mb-6 border-b border-[#bdcbee] pb-5">
             <h2 id="paid-plan" className="up-label text-[var(--up-blue)]">Private client plan</h2>
             <p className="mt-2 flex flex-wrap items-baseline gap-2"><span className="font-display text-6xl leading-none">₹4,999</span><span className="text-sm text-[var(--up-graphite)]">per project</span></p>

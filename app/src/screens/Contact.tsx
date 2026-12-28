@@ -10,6 +10,8 @@ const contactMethods = [
 
 export default function Contact() {
   const [draftOpened, setDraftOpened] = useState(false);
+  const [filled, setFilled] = useState(0);
+  const [sent, setSent] = useState(0);
 
   function openEmailDraft(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -18,12 +20,19 @@ export default function Contact() {
     const body = `${fields.get('message')}\n\nFrom ${fields.get('name')} (${fields.get('email')})`;
     const draft = `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setDraftOpened(true);
+    setSent((count) => count + 1);
     window.location.href = draft;
+  }
+
+  /** The letter slides further out of the envelope as the form fills up. */
+  function countFilled(event: FormEvent<HTMLFormElement>) {
+    const fields = new FormData(event.currentTarget);
+    setFilled(['name', 'email', 'message'].filter((name) => String(fields.get(name) ?? '').trim()).length);
   }
 
   return (
     <div className="up-shell up-interior">
-      <PageIntro label="Contact UniPledge" title="How can we help?" description="Get in touch about your study abroad plans, your UniPledge account or a partnership." />
+      <PageIntro level={filled / 3} pulse={sent} scene="envelope" label="Contact UniPledge" title="How can we help?" description="Get in touch about your study abroad plans, your UniPledge account or a partnership." />
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div className="grid gap-4">
@@ -47,7 +56,7 @@ export default function Contact() {
         <section className="up-panel p-5 sm:p-8" aria-labelledby="contact-message">
           <h2 id="contact-message" className="up-section-title">Write to support</h2>
           <p className="mt-2 text-sm text-[var(--up-graphite)]">We’ll prepare a draft in your email app for you to review and send.</p>
-          <form onSubmit={openEmailDraft} className="mt-5 grid gap-4">
+          <form onSubmit={openEmailDraft} onInput={countFilled} className="mt-5 grid gap-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="contact-name" className="up-form-label">Name</label>

@@ -8,6 +8,7 @@ import LoadingScreen from '@/components/LoadingScreen';
 import { UnlockProvider } from '@/context/UnlockContext';
 import { AuthProvider } from '@/context/AuthContext';
 import ProtectedRoute from '@/components/ProtectedRoute';
+import Ambience from '@/components/Ambience';
 import { GiveToGetModal } from '@/components/GiveToGetModal';
 const Landing = lazy(() => import('@/screens/Landing'));
 const ProfileSetup = lazy(() => import('@/screens/ProfileSetup'));
@@ -49,6 +50,7 @@ function AppLayout({ children, hideFooter = false }: { children: React.ReactNode
       {!hideFooter && <Footer />}
       <MobileBottomNav />
       <GiveToGetModal />
+      <Ambience />
     </div>
   );
 }

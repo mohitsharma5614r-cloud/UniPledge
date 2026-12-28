@@ -5,6 +5,7 @@ import { Plane, Wallet, Calendar, MapPin, Lightbulb, Lock, ChevronDown, Search, 
 import { useUnlock } from '@/context/UnlockContext';
 import { exchangePrograms } from '@/data/exchanges';
 import PageIntro from '@/components/PageIntro';
+import { morph, morphName } from '@/lib/morph';
 
 export default function ExchangePrograms() {
   const { isUnlocked } = useUnlock();
@@ -20,7 +21,7 @@ export default function ExchangePrograms() {
 
   return (
     <div className="up-shell up-interior min-h-screen">
-      <PageIntro label="Exchange programs" title="Go abroad for a while." description="Browse funded short-term programs and check their eligibility and application deadlines." tone="navy" />
+      <PageIntro scene="suitcase" label="Exchange programs" title="Go abroad for a while." description="Browse funded short-term programs and check their eligibility and application deadlines." tone="navy" />
 
       <div className="up-panel mb-6 flex flex-col gap-4 p-4 sm:p-5 md:flex-row md:items-center">
         <div className="relative flex-1">
@@ -36,7 +37,7 @@ export default function ExchangePrograms() {
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Region">
           {['All', 'USA', 'Canada', 'Europe'].map((region) => (
-            <button type="button" key={region} onClick={() => setRegionFilter(region)} aria-pressed={regionFilter === region} className="up-filter">
+            <button type="button" key={region} onClick={() => morph(() => setRegionFilter(region))} aria-pressed={regionFilter === region} className="up-filter">
               {region}
             </button>
           ))}
@@ -49,10 +50,8 @@ export default function ExchangePrograms() {
           return (
             <motion.article
               key={program.id}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.05 }}
-              className="up-panel overflow-hidden"
+              style={morphName(program.id, index)}
+              className="up-panel up-lift overflow-hidden"
             >
               <div className="p-5 sm:p-6">
                 <div className="mb-5 flex items-center justify-between gap-3">
